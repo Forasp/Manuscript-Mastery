@@ -8,17 +8,22 @@
 //   node tools/check_public_exports.js <public bliss.wasm>
 'use strict';
 const fs = require('fs');
+const path = require('path');
 
 // shell/main.cpp's BLISS_DEV_EXPORT functions: keep the two lists in step
 const DEV_ONLY = ['bliss_comp_set', 'bliss_cmd_game', 'bliss_set_sim_paused', 'bliss_set_predict_local',
                   'bliss_scene_new', 'bliss_scene_finish', 'bliss_scene_unload', 'bliss_select_single'];
 
+// The exports by name: the wasm's own (a debug build) and, since a Release link shortens them ("a", "q"),
+// the names bliss.js beside it maps them to (Module["_bliss_x"] = wasmExports["q"])
 function check(file) {
   const names = WebAssembly.Module.exports(new WebAssembly.Module(fs.readFileSync(file))).map(e => e.name);
+  const js = path.join(path.dirname(file), 'bliss.js');
+  if (fs.existsSync(js)) for (const m of fs.readFileSync(js, 'utf8').matchAll(/\b(_bliss_[A-Za-z0-9_]+)\b/g)) names.push(m[1]);
   const has = n => names.includes(n) || names.includes('_' + n);
   const problems = DEV_ONLY.filter(has).map(n => `${n} is exported`);
   if (!has('bliss_public_build')) problems.push('bliss_public_build is not exported (not a bliss runtime?)');
-  return { problems, exports: names.length };
+  return { problems, exports: new Set(names.filter(n => n.startsWith('_bliss_'))).size };
 }
 
 module.exports = { DEV_ONLY, check };
