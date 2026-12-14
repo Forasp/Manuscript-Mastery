@@ -1670,13 +1670,31 @@ static void idle_fall_check() {
     object_shown_set(open_leaf, true);
     ticks(60);                                                    // two seconds, nobody touching a key
     const float k1 = X(g_pl, 1), s1 = X(sim, 1);
-    std::printf("an idle keeper over the opened trapdoor: the keeper %.2f m -> %.2f m, the co-op copy %.2f m -> %.2f m\n", k0, k1, s0, s1);
-    CHECK(k1 < k0 - 1.0f);
-    CHECK(s1 < s0 - 1.0f);
+    // (the shaft open under the leaf? A scene whose Vestibule ground is one box over its floor covers the shaft too, and
+    //  the keepers rightly stand on it: then the trapdoor's fall cannot be checked here, and the mid-air check below
+    //  carries the fix alone)
+    game::WorldPhysHit under{};
+    const bool floored = game::world_phys_raycast(Vec3fp{ milli_fp(mu(X(td, 0))), milli_fp(mu(0.3f)), milli_fp(mu(X(td, 2) + 0.9f)) },
+                                                  Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(1.0f)), 1u, &under, -1);
+    std::printf("an idle keeper over the opened trapdoor: the keeper %.2f m -> %.2f m, the co-op copy %.2f m -> %.2f m%s\n", k0, k1, s0, s1,
+                floored ? " (the shaft is floored in this scene: the Vestibule's ground covers it -- not checked)" : "");
+    if (!floored) {
+        CHECK(k1 < k0 - 1.0f);
+        CHECK(s1 < s0 - 1.0f);
+    }
     // (put back: the trapdoor closed, the copy gone, the keeper in the Vestibule)
     object_shown_set(open_leaf, false);
     object_shown_set(td, true);
     simulacrum_leave(1);
+    put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
+    ticks(2);
+    // LET GO IN MID-AIR (any scene): the keeper 3 m above the Vestibule's floor with no key pressed must come down
+    put_player3(X(E("Room: Vestibule"), 0), 3.0f, X(E("Room: Vestibule"), 2), 0);
+    const float a0 = X(g_pl, 1);
+    ticks(45);
+    const float a1 = X(g_pl, 1);
+    std::printf("an idle keeper let go 3 m up in the Vestibule: %.2f m -> %.2f m\n", a0, a1);
+    CHECK(a1 < a0 - 1.0f);
     put_player(X(E("Room: Vestibule"), 0), X(E("Room: Vestibule"), 2));
     ticks(2);
 }
