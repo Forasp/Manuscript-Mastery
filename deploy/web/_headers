@@ -5,7 +5,10 @@
 # Caching is left at Cloudflare's default (max-age=0, must-revalidate, ETag): pack and dir.json
 # names are not content-hashed, so a long max-age could mix two releases' files.
 # The CSP reports only, until a boot shows no violations. index.html carries an inline config
-# script, hence 'unsafe-inline' for scripts.
+# script, and so does the browser gate at "/" (index.html), hence 'unsafe-inline' for scripts.
+# The gate's splash loads its display font (Cinzel, gate/display.ttf, same origin) through an
+# inline @font-face: font-src 'self' and style-src 'unsafe-inline' cover it. Its browser links
+# are plain links: no CSP entry needed.
 # HTTPS only: manuscriptmastery.app is on the browsers' HSTS preload list (.app), and the header
 # says the same to any client that does not use the list.
 /*

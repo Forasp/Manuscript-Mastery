@@ -8,7 +8,10 @@ Fails (exit 1) on any of:
   - more than 90,000 files (the cap on Workers Paid is 100,000 a version);
   - source maps, Blender/Photoshop sources, or dot-files (the export's .bliss-export marker
     is removed before this runs);
-  - no index.html or _headers; a data/dir.json that does not parse, names a pack the bundle
+  - the pages: index.html must be the browser gate (window.BLISS_GATE going on to play.html, the
+    supported-browsers splash, the game's title); play.html must be the shipped game page
+    (BLISS_SHIPPED, the static packs, the title); no other page (editor.html, game.html, a dev
+    page) ships; no _headers; a data/dir.json that does not parse, names a pack the bundle
     lacks, or puts a member past the end of its pack;
   - a config that names an entrypoint or any binding (the host must stay assets-only: no code,
     nothing metered);
@@ -21,6 +24,18 @@ import re
 import subprocess
 import sys
 
+# the pages that may ship, and what each must contain (markers, not whole pages: the shell may grow)
+PAGES = {
+    'index.html': (('window.BLISS_GATE = ', 'not the browser gate'),
+                   ('"play":"play.html"', 'not a gate that goes on to play.html'),
+                   ('id="bliss-unsupported"', 'missing the supported-browsers splash'),
+                   ('supported browsers', 'missing the splash text'),
+                   ('<title>Manuscript Mastery</title>', 'not titled Manuscript Mastery')),
+    'play.html': (('window.BLISS_SHIPPED = 1', 'not the shipped game page'),
+                  ('window.BLISS_STATIC = ', 'not reading the static packs'),
+                  ('<title>Manuscript Mastery</title>', 'not titled Manuscript Mastery')),
+    '404.html': (),
+}
 MAX_FILE = 25 * 1024 * 1024   # Cloudflare: 25 MiB a file; a file of exactly 25 MiB is refused too
 MAX_FILES = 90_000            # under the 100,000 cap, with room to spare
 FORBIDDEN_EXT = {'.map', '.blend', '.blend1', '.psd', '.kra', '.xcf'}
@@ -62,6 +77,19 @@ def main(argv):
         problems.append(f'{len(files)} files: over {MAX_FILES}')
     if 'index.html' not in files:
         problems.append('no index.html')
+    for rel in files:
+        if rel.lower().endswith(('.html', '.htm')) and rel not in PAGES:
+            problems.append(f'a page other than the gate and the game: {rel} (only {", ".join(PAGES)} ship)')
+    for name, markers in PAGES.items():
+        if name not in files:
+            if name != '404.html':
+                problems.append(f'no {name}')
+            continue
+        with open(os.path.join(root, name), encoding='utf-8', errors='replace') as f:
+            page = f.read()
+        for marker, why in markers:
+            if marker not in page:
+                problems.append(f'{name} is {why} (no {marker!r})')
     if '_headers' not in files:
         problems.append('no _headers (copy deploy/web/_headers into the bundle)')
 

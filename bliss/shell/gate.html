@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bliss</title>
+<!--
+THE BROWSER GATE (2026-12-14; docs/shipping.md > The browser gate). A shipped game's front door: before
+the wasm, the data pack or a single pack is fetched, it checks that this browser can run the engine,
+by FEATURE, never by its name:
+  1. WebAssembly (a minimal module validates);
+  2. WebGPU (navigator.gpu);
+  3. an adapter (requestAdapter, as the engine asks: high-performance, at most 4 s, as rhi_webgpu.js waits);
+  4. a device with what the engine requires (rhi_webgpu.js init: no required features, the default
+     limits: GPU_REQUIRED below; timestamp-query is optional there and is not asked for here);
+  5. a WebGPU canvas configured with the preferred format.
+Pass: the page goes on to the game (window.BLISS_GATE.play, default game.html), with this URL's query
+and hash, at once. Fail: the splash says why, names the browsers that can play, and links to them.
+The game page sends a player back here with ?why=... when WebGPU fails after all (the shipped page
+does not offer its WebGL2 fallback: shell/game.html, gateFallback). The export writes this page as the
+entry (index.html) and the game as window.BLISS_GATE.play (tools/export_static.js, project.json
+"export": { "gate": {...} }). Nothing heavy here: no script but this one; the font is fetched only if
+the splash is shown. Never a spinner ("never a wheel", the game's menus rule): a check takes moments.
+-->
+<style>
+  :root {
+    --g-bg: #060609; --g-panel: rgba(10, 10, 14, .84); --g-border: rgba(212, 178, 106, .38);
+    --g-text: #EFE8D6; --g-high: #F3ECDA; --g-accent: #D4B26A; --g-muted: #D9D1BE; --g-ink: #15130F;
+    --g-display: Georgia, serif; --g-body: Georgia, 'Times New Roman', serif;
+  }
+  html, body { margin: 0; height: 100%; background: var(--g-bg); color: var(--g-text); font-family: var(--g-body); }
+  #bliss-unsupported { display: none; min-height: 100%; box-sizing: border-box; padding: 6vh 20px; align-items: center; justify-content: center; }
+  body.unsupported #bliss-unsupported { display: flex; }
+  .card { max-width: 640px; background: var(--g-panel); border: 1px solid var(--g-border); border-radius: 14px;
+          padding: 34px 38px 30px; line-height: 1.5; font-size: 17px; }
+  .mark { display: block; width: 56px; height: 56px; margin: 0 auto 14px; }
+  h1 { font-family: var(--g-display); font-weight: 600; letter-spacing: 4px; color: var(--g-high); text-align: center;
+       font-size: 30px; margin: 0 0 6px; text-transform: uppercase; }
+  h2 { font-family: var(--g-display); font-weight: 600; letter-spacing: 3px; color: var(--g-accent); text-align: center;
+       font-size: 17px; margin: 0 0 22px; text-transform: uppercase; }
+  p { margin: 0 0 14px; }
+  .why { color: var(--g-muted); font-size: 15px; border-left: 2px solid var(--g-border); padding-left: 12px; }
+  ul.browsers { list-style: none; padding: 0; margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  ul.browsers a { display: inline-block; padding: 7px 14px; border: 1px solid var(--g-border); border-radius: 8px;
+                  color: var(--g-text); text-decoration: none; font-family: var(--g-display); font-weight: 600;
+                  letter-spacing: 1px; font-size: 14px; }
+  ul.browsers a:hover, ul.browsers a:focus { background: rgba(212, 178, 106, .22); }
+  .also { color: var(--g-muted); font-size: 15px; }
+  .hints { color: var(--g-muted); font-size: 14px; margin: 10px 0 18px; padding-left: 18px; }
+  .hints li { margin-bottom: 4px; }
+  .again { text-align: center; margin: 0; }
+  .again a { display: inline-block; padding: 9px 22px; border-radius: 8px; background: var(--g-accent); color: var(--g-ink);
+             text-decoration: none; font-family: var(--g-display); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+  .stamp { margin-top: 16px; text-align: center; font-size: 12px; color: var(--g-muted); opacity: .55; }
+</style>
+</head>
+<body>
+<!-- id="bliss-unsupported" and the words "supported browsers": the deploy's smoke check greps the served "/" for both -->
+<div id="bliss-unsupported" role="main">
+  <div class="card">
+    <svg class="mark" id="mark" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1" fill="none" stroke="#D4B26A" stroke-width="1"/><line x1="8" y1="3" x2="8" y2="13" stroke="#D4B26A" stroke-width="1"/></svg>
+    <h1 id="title">Bliss</h1>
+    <h2>Your browser doesn't support WebGPU</h2>
+    <p><span id="game-name">This game</span> draws with WebGPU, and this browser could not start it:</p>
+    <p class="why" id="why">the check did not finish</p>
+    <p>Only supported browsers can play. The supported browsers are current desktop browsers built on Chromium:</p>
+    <ul class="browsers">
+      <li><a href="https://www.google.com/chrome/" rel="noopener">Google Chrome</a></li>
+      <li><a href="https://www.microsoft.com/edge/download" rel="noopener">Microsoft Edge</a></li>
+      <li><a href="https://www.opera.com/download" rel="noopener">Opera</a></li>
+    </ul>
+    <p class="also">Other Chromium browsers work too. WebGPU is arriving in newer
+      <a href="https://www.mozilla.org/firefox/new/" rel="noopener" style="color:inherit">Firefox</a> and
+      <a href="https://www.apple.com/safari/" rel="noopener" style="color:inherit">Safari</a>: if yours passes this same
+      check, the game opens by itself.</p>
+    <ul class="hints">
+      <li>Turn on hardware acceleration in the browser's settings ("use graphics acceleration when available").</li>
+      <li>Update the graphics driver: browsers block WebGPU on some older GPUs and drivers.</li>
+      <li>On a work or school computer, a policy may turn WebGPU off.</li>
+    </ul>
+    <p class="again"><a id="again" href="?">Check again</a></p>
+    <div class="stamp" id="stamp"></div>
+  </div>
+</div>
+<script>
+'use strict';
+(function () {
+  const CFG = window.BLISS_GATE || {};
+  const PLAY = CFG.play || 'game.html';
+  const TITLE = CFG.title || window.BLISS_GAME_TITLE || document.title;
+  // what the engine asks the device for (shell/rhi_webgpu.js init): nothing beyond the defaults
+  const GPU_REQUIRED = { requiredFeatures: [], requiredLimits: {} };
+  const WAIT_MS = 4000;                                     // rhi_webgpu.js waits as long for an adapter
+  const q = new URLSearchParams(location.search);
+
+  function splash(why) {
+    const t = CFG.theme || {};
+    const r = document.documentElement.style;
+    for (const [k, v] of Object.entries({ background: '--g-bg', panel: '--g-panel', border: '--g-border', text: '--g-text',
+           high: '--g-high', accent: '--g-accent', muted: '--g-muted', ink: '--g-ink' }))
+      if (typeof t[k] === 'string' && t[k]) r.setProperty(v, t[k]);
+    if (CFG.font) {                                         // fetched only now: a passing browser never loads it
+      const fam = CFG.font_family || 'GateDisplay';
+      const s = document.createElement('style');
+      s.textContent = `@font-face { font-family: '${fam}'; src: url('${CFG.font}'); font-weight: 400 900; font-display: swap; }`;
+      document.head.appendChild(s);
+      r.setProperty('--g-display', `'${fam}', Georgia, serif`);
+    }
+    if (CFG.icon) { const m = document.getElementById('mark'); const i = document.createElement('img');
+      i.className = 'mark'; i.src = CFG.icon; i.alt = ''; m.replaceWith(i); }
+    document.title = TITLE + ' — browser not supported';
+    document.getElementById('title').textContent = TITLE;
+    document.getElementById('game-name').textContent = TITLE;
+    document.getElementById('why').textContent = why;
+    if (CFG.build) document.getElementById('stamp').textContent = CFG.build;
+    // "Check again" runs the check without the reason the game sent (and keeps the rest of the query)
+    q.delete('why'); const rest = q.toString();
+    document.getElementById('again').href = location.pathname + (rest ? '?' + rest : '') + location.hash;
+    document.body.classList.add('unsupported');
+    window.BLISS_GATE_RESULT = { ok: false, why };
+  }
+  function play() {
+    window.BLISS_GATE_RESULT = { ok: true };
+    const rest = q.toString();
+    location.replace(PLAY + (rest ? '?' + rest : '') + location.hash);
+  }
+  const within = (p, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(what)), WAIT_MS))]);
+
+  async function check() {
+    if (typeof WebAssembly !== 'object' || !WebAssembly.validate ||
+        !WebAssembly.validate(new Uint8Array([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0])))
+      return 'this browser has no WebAssembly';
+    if (!navigator.gpu || !navigator.gpu.requestAdapter) return 'this browser has no WebGPU (navigator.gpu is missing)';
+    let adapter;
+    try { adapter = await within(navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), 'timeout'); }
+    catch (e) { return e.message === 'timeout' ? 'WebGPU did not answer within 4 seconds (no graphics adapter was offered)'
+                                               : 'WebGPU refused to offer a graphics adapter (' + (e.message || e) + ')'; }
+    if (!adapter) return 'WebGPU offered no graphics adapter: it may be turned off, blocked for this GPU or driver, ' +
+                         'or hardware acceleration is off';
+    let device;
+    try { device = await within(adapter.requestDevice(GPU_REQUIRED), 'timeout'); }
+    catch (e) { return 'the graphics adapter would not start a WebGPU device (' + (e.message === 'timeout' ? 'it did not answer within 4 seconds' : e.message || e) + ')'; }
+    if (!device) return 'the graphics adapter would not start a WebGPU device';
+    try {
+      const ctx = document.createElement('canvas').getContext('webgpu');
+      if (!ctx) throw new Error('no WebGPU canvas context');
+      ctx.configure({ device, format: navigator.gpu.getPreferredCanvasFormat(), alphaMode: 'opaque' });
+      ctx.unconfigure && ctx.unconfigure();
+    } catch (e) { try { device.destroy(); } catch (x) {} return 'WebGPU could not draw to a canvas (' + (e.message || e) + ')'; }
+    try { device.destroy(); } catch (e) { /* gone already: fine */ }
+    return '';
+  }
+
+  if (q.get('why')) { splash(q.get('why')); return; }        // the game page sent the player back
+  check().then(why => why ? splash(why) : play(), e => splash('the check failed (' + (e && e.message || e) + ')'));
+})();
+</script>
+</body>
+</html>

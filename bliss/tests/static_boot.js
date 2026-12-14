@@ -30,9 +30,27 @@ async function staticBoot({ dir, range = true, ticks = 60, timeoutS = 120, shot 
     if (process.env.SB_DEBUG) page.on('console', m => log('  [page] ' + m.text()));
     const t0 = Date.now();
     await page.goto(srv.url + entry);
+    // a GATED export (shell/gate.html as the entry): the gate checks this browser and goes on to the game
+    // page, so the wait outlives one navigation; a gate that shows its splash instead fails here, saying why
+    const deadline = Date.now() + timeoutS * 1000;
+    let waitErr = null;
+    for (;;) {
+      try {
+        await page.waitForFunction(n => (typeof Module === 'object' && Module._bliss_current_tick &&
+          Module._bliss_current_tick() >= n) || (document.body && document.body.classList.contains('unsupported')),
+          ticks, { timeout: Math.max(1000, deadline - Date.now()), polling: 100 });
+        waitErr = null;
+        break;
+      } catch (e) {
+        waitErr = e;
+        if (!/context was destroyed|navigat/i.test(String(e && e.message)) || Date.now() > deadline) break;
+      }
+    }
+    const gateWhy = await page.evaluate(() => document.body && document.body.classList.contains('unsupported')
+      ? (document.getElementById('why') || {}).textContent || 'no reason' : null).catch(() => null);
+    if (gateWhy) problems.push(`the browser gate showed its splash: ${gateWhy}`);
     try {
-      await page.waitForFunction(n => typeof Module === 'object' && Module._bliss_current_tick &&
-        Module._bliss_current_tick() >= n, ticks, { timeout: timeoutS * 1000, polling: 100 });
+      if (waitErr) throw waitErr;
     } catch (e) {
       const tick = await page.evaluate(() => typeof Module === 'object' && Module._bliss_current_tick ? Module._bliss_current_tick() : -1).catch(() => -2);
       problems.push(`did not reach tick ${ticks} in ${timeoutS} s (tick ${tick})`);

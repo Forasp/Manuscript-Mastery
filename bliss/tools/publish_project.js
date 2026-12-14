@@ -310,6 +310,17 @@ if (require.main === module) {
                   (r.sprites ? `; ${r.sprites} project sprites` : '') +
                   (r.clips ? `; ${r.clips} project clips` : '') + ')');
       console.log(`  files: ${r.files_copied} copied, ${r.files_kept} unchanged (left as they were)`);
+      // THE HOST'S PER-FILE CAP (tools/check_file_cap.js): what a host serves is the published
+      // folder and, when it sits beside the engine (bliss.wasm), the engine's folder with it
+      const { checkFileCap, capReport } = require('./check_file_cap.js');
+      const served = fs.existsSync(path.join(path.dirname(r.out), 'bliss.wasm')) ? path.dirname(r.out) : r.out;
+      const over = checkFileCap(served);
+      if (over.length) {
+        for (const l of capReport(served, over)) console.error(l);
+        console.error(`publish failed: ${over.length} served file(s) at or past the host's 25 MiB per-file cap`);
+        process.exit(1);
+      }
+      console.log(`  every served file is under 25 MiB (${served})`);
       process.exit(0);
     })
     .catch(e => { console.error('publish failed: ' + (e.stack || e.message)); process.exit(1); });

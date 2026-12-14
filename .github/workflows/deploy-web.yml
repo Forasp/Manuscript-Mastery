@@ -110,9 +110,9 @@ jobs:
         with:
           path: .git/lfs/objects
           key: lfs-web-${{ steps.key.outputs.hash }}
-      - name: Build the web engine (Release, the game compiled in)
+      - name: Build the web engine (Release, the game compiled in, no developer mode)
         run: |
-          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
+          emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON
           cmake --build build/web -j
       - name: Export the static bundle (packs under 25 MiB)
         env:

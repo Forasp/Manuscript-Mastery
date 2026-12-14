@@ -38,12 +38,8 @@ if (process.argv.includes('--child')) {
       // a game's project.json (--project): its heaps and caps (a published .bsb sits outside it)
       pb.applyProjectBoot(M, arg('project') ? JSON.parse(fs.readFileSync(arg('project'), 'utf8')) : pb.projectJsonForScene(scene), { heaps: 'sim' });
     }
-    // a build that ships its game's data beside the wasm (a data pack): loaded before init, as a page does
-    if (M._bliss_data_pack_expected && M._bliss_data_pack_expected()) {
-      const bytes = fs.readFileSync(path.join(path.dirname(path.resolve(arg('engine'))), 'game_data.bdp'));
-      M.HEAPU8.set(bytes, M._bliss_data_pack_begin(bytes.length));
-      if (M._bliss_data_pack_commit() < 0) throw new Error('the data pack: ' + M.UTF8ToString(M._bliss_data_pack_error()));
-    }
+    // a build that ships its game's data beside the wasm (a data pack): bootEngine has handed it over
+    // already (gunzipped when it is gzipped), before init, as a page does
     if (!M._bliss_init()) throw new Error('engine init failed');
     M._bliss_set_physics_model(arg('model') === 'advanced' ? 1 : 0);
     if (scene.startsWith('pile:')) loadSceneXml(M, pileScene(arg('model') === 'advanced'));

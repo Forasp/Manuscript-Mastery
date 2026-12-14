@@ -46,6 +46,13 @@ if(MM_UNITS_PER_METRE)
     add_compile_definitions(MM_UNITS_PER_METRE=${MM_UNITS_PER_METRE})
 endif()
 
+# The public web build (docs/hosting.md): the developer keys are compiled out, so no browser pref
+# (mm.dev=1) can turn them on. The deploy workflow sets it; local and test builds leave it off.
+option(MM_PUBLIC_BUILD "A build for the public site: no developer mode" OFF)
+if(MM_PUBLIC_BUILD)
+    add_compile_definitions(MM_PUBLIC_BUILD=1)
+endif()
+
 # ---- game logic and data ---------------------------------------------------------------
 # src/logic/ is the engine-agnostic half of the game (call numbers, conditions, puzzles,
 # ledger, curses): compiled into the game AND into the native unit tests.
@@ -88,9 +95,26 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/writing/rooms.md" AND EXISTS "${CMAKE_CUR
     endif()
 endif()
 set(MM_EMBED_CPP "${CMAKE_CURRENT_BINARY_DIR}/generated/mm_data_embed.cpp")
-execute_process(COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/embed_data.py"
-                        "${MM_EMBED_CPP}" "${MM_DATA_DIR}" "${MM_WRITING_DATA_DIR}"
-                COMMAND_ERROR_IS_FATAL ANY)
+# THE WEB BUILD SHIPS ITS DATA BESIDE THE WASM (2026-12-14, the host's 25 MiB per-file cap: embedded,
+# the 35 MB of data made bliss.wasm 37.4 MB). The same files, in the same order and under the same
+# names as the embedded table ("1:" before the writing import's), go into the engine's DATA PACK
+# (bliss/tools/data_pack.py, gzipped: 5.2 MB), copied beside bliss.js as game_data.bdp; the shell hands
+# it over before bliss_init and the catalogue reads it (src/mm_components.cpp, catalog_boot). The web
+# build's embedded table is then empty. Native builds (mm_slice, mm_tests' engine, the editor's
+# native tools) keep the embedded table: they are unchanged.
+if(EMSCRIPTEN)
+    set(MM_DATA_PACK "${CMAKE_CURRENT_BINARY_DIR}/generated/game_data.bdp")
+    execute_process(COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/bliss/tools/data_pack.py" --gzip
+                            --out "${MM_DATA_PACK}" --dir "${MM_DATA_DIR}" --dir "1:@${MM_WRITING_DATA_DIR}" --ext .json
+                    COMMAND_ERROR_IS_FATAL ANY)
+    set(BLISS_DATA_PACK "${MM_DATA_PACK}" CACHE FILEPATH "A game's data pack (.bdp) shipped beside the wasm (web)" FORCE)
+    execute_process(COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/embed_data.py" "${MM_EMBED_CPP}"
+                    COMMAND_ERROR_IS_FATAL ANY)
+else()
+    execute_process(COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/tools/embed_data.py"
+                            "${MM_EMBED_CPP}" "${MM_DATA_DIR}" "${MM_WRITING_DATA_DIR}"
+                    COMMAND_ERROR_IS_FATAL ANY)
+endif()
 
 set(BLISS_EXTRA_GAME_SOURCES "${MM_LOGIC_SOURCES};${MM_EMBED_CPP}" CACHE STRING
     "Manuscript Mastery non-script game sources" FORCE)
