@@ -302,6 +302,10 @@ class Room:
                 cs = [at(pos, yaw, (cx + u * hx, 0, cz + w * hz)) for u in (-1, 1) for w in (-1, 1)]
                 self.avoid.append((min(c[0] for c in cs) - 0.12, min(c[2] for c in cs) - 0.12,
                                    max(c[0] for c in cs) + 0.12, max(c[2] for c in cs) + 0.12))
+        elif colliders and k['colliders'] and mesh in STAIR_TREADS:
+            stair_colliders(mesh, ref)
+            if parent is None and pos[1] < 0.5:
+                self.avoid_proxies(mesh, pos, yaw)
         elif colliders and k['colliders']:
             op({'op': 'collider.from_mesh', 'id': ref})
             if parent is None and pos[1] < 0.5:
@@ -591,6 +595,47 @@ def slot_form(b, row):
     return 'q' if f == 'c' else (f or row)
 
 
+# A BOOK'S SIZE ON A SHELF (FP-11, the playtest 2026-12-13: an oversize book was offered a row too short for it): its
+# height and its depth front to back, standing spine out (a scroll lies front to back), by its mesh's form -- the same
+# table as the game's (src/mm_hands.cpp book_fit_size). A slot is written with its row's clear height and depth
+# (MMSlot clear_h / clear_d; a cubby its width too, clear_w), and the game offers and shelves only what fits
+FORM_SIZE = {'Duodecimo': (0.17, 0.11), 'Octavo': (0.23, 0.15), 'Quarto': (0.30, 0.235), 'Folio': (0.42, 0.29),
+             'Tablet': (0.20, 0.14), 'Scroll': (0.067, 0.365), 'CaseBox': (0.32, 0.24), 'CaseRound': (0.348, 0.148)}
+
+
+def book_mesh(b):
+    if b['id'] in DISPLAY and DISPLAY[b['id']].get('mesh'):
+        return DISPLAY[b['id']]['mesh']
+    if b['id'] in BINDINGS and BINDINGS[b['id']].get('mesh'):
+        return BINDINGS[b['id']]['mesh']
+    cv = COVERS.get(b['id'])
+    if cv and cv.get('mesh'):
+        return cv['mesh']
+    return BLANK.get(call_parts(b['call'])[3] if b.get('call') else '', 'SM_Book_Octavo')
+
+
+def book_size(b):
+    """(height, depth) in metres, standing on a shelf."""
+    m = book_mesh(b)
+    for k, v in FORM_SIZE.items():
+        if k in m:
+            return v
+    return FORM_SIZE['Octavo']
+
+
+def fits_row(b, r, lay):
+    """Does the book stand in this row: its height under the row's clear, its depth within the row's?"""
+    h, d = book_size(b)
+    return h <= r['clear'] + 1e-6 and d <= r.get('depth', lay.get('depth', 1.0)) + 1e-6
+
+
+def slot_clear(r, lay, packed, pitch):
+    c = {'clear_h': round(r['clear'], 4), 'clear_d': round(r.get('depth', lay.get('depth', 0.0)), 4)}
+    if not packed:
+        c['clear_w'] = round(pitch, 4)                    # a cubby's width (a packed row's width is the row's, shared)
+    return c
+
+
 def row_form(b):
     """The bookcase row a book stands in: q (quarto and case), f / t / s (oversize), else o (octavo)."""
     f = call_parts(b['call'])[3]
@@ -652,8 +697,12 @@ class Bays:
         call_rank = {id(b): i for i, b in enumerate(sorted(books, key=call_key))} if shared else {}
         base = order.get('_shared', 0)
         for form_key in sorted({r['form'] for r in lay['rows']}, key=lambda f: 'qofts'.index(f)):
+            # A FORM THIS CASE HAS NO ROW FOR falls back onto its octavo rows only where it FITS them (FP-11: Stray Leaves'
+            # folios stood on the Vestibule's octavo rows, 0.42 m in 0.285); one that does not goes on, never squeezed
+            o_rows = [r for r in lay['rows'] if r['form'] == 'o']
             these = [b for b in books if row_form(b) == form_key or (form_key == 'o' and row_form(b) not in
-                                                                    {r['form'] for r in lay['rows']})]
+                                                                    {r['form'] for r in lay['rows']} and
+                                                                    o_rows and all(fits_row(b, r, lay) for r in o_rows))]
             k = 0
             # ONE RULE, ONE RUN (batch gate 728c7f72: the Vestibule's scroll case took 16 of Stray Leaves' 32 folios on its
             # octavo rows as rule .../f but run vestibule.oversize.o, orders 0-15; the kit oversize case took the other 16 as
@@ -706,7 +755,8 @@ class Bays:
                     nm = 'Shelf Slot'                 # shared: the slot's rule and run say what it is (string budget)
                     runv, ordv = next_slot(these[k])
                     obj(nm, local, {'MMSlot': {'rule': rule(slot_form(these[k], form_key)), 'run': runv, 'order': ordv,
-                                               'radius': round(pitch * 0.6, 3)}}, parent=ref, yaw=0)
+                                               'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}},
+                        parent=ref, yaw=0)
                     if packed:
                         cursor -= book_thickness(these[k]) + 0.004
                     k += 1
@@ -716,7 +766,7 @@ class Bays:
                         runv, ordv = next_slot(these[k])
                         obj('Shelf Slot', (round(cursor - t / 2, 4), r['top'], z_mid),
                             {'MMSlot': {'rule': rule(slot_form(these[k], form_key)), 'run': runv, 'order': ordv,
-                                        'radius': round(pitch * 0.6, 3)}}, parent=ref, yaw=0)
+                                        'radius': round(pitch * 0.6, 3), **slot_clear(r, lay, packed, pitch)}}, parent=ref, yaw=0)
                         cursor -= t + 0.004
                         k += 1
             for bf, c in cnt.items():
@@ -729,6 +779,9 @@ class Bays:
         forms = {r['form'] for r in lay['rows']}
         if 'o' not in forms:
             left += [b for b in books if row_form(b) not in forms]
+        else:                                                 # (and one its octavo rows are too small for: FP-11)
+            o_rows = [r for r in lay['rows'] if r['form'] == 'o']
+            left += [b for b in books if row_form(b) not in forms and not all(fits_row(b, r, lay) for r in o_rows)]
         return left
 
     def lay_of(self, p):
@@ -739,9 +792,11 @@ class Bays:
     def takes(lay, books):
         """The books (in order) one case of this layout leaves over, packed as Bays.fill packs them."""
         forms = {r['form'] for r in lay['rows']}
-        left = []
+        o_rows = [r for r in lay['rows'] if r['form'] == 'o']
+        fits_o = lambda b: bool(o_rows) and all(fits_row(b, r, lay) for r in o_rows)     # (FP-11: as fill falls back)
+        left = [b for b in books if row_form(b) not in forms and 'o' in forms and not fits_o(b)]
         for f in forms:
-            mine = [b for b in books if (row_form(b) if row_form(b) in forms else 'o') == f]
+            mine = [b for b in books if (row_form(b) if row_form(b) in forms else ('o' if fits_o(b) else None)) == f]
             k = 0
             for r in [r for r in lay['rows'] if r['form'] == f]:
                 if f == 's':
@@ -756,6 +811,12 @@ class Bays:
             left += [b for b in books if row_form(b) not in forms]
         rank = {id(b): n for n, b in enumerate(books)}
         return sorted(left, key=lambda b: rank[id(b)])
+
+    def oversize_rows(self, p):
+        """A layout piece (a themed case) with rows for folios, tablets or scrolls."""
+        if not p.get('design') or not p['mesh'].startswith('SM_Bookcase'):
+            return False
+        return any(r['form'] in 'fts' for r in self.lay_of(p)['rows'])
 
     def cases_needed(self, room, idxs, books):
         """How many of these layout cases (in order) the books need, each with its own rows (a re-laid room's designs);
@@ -855,6 +916,11 @@ class Bays:
         # into its free standard cases
         over_more, spill = [], {}
         extra_over = [i for i, p in enumerate(room.L['pieces']) if p['mesh'] == 'SM_Bookcase_Oversize' and i != over_i]
+        # FREE OVERSIZE CASES OF THE RE-LAYOUT (FP-11: the Vestibule's island of four Family_A oversize designs stood empty,
+        # dressing, while six of Stray Leaves' folios had only octavo rows): a themed case with no stratum and rows for
+        # folios, tablets or scrolls is oversize capacity too, after the kit's
+        extra_over += [i for i, p in enumerate(room.L['pieces']) if i != over_i and i not in extra_over and p.get('design') and
+                       p.get('stratum') is None and i not in strata and self.oversize_rows(p)]
         if oversize and over_i is not None and themed:
             # (the re-layout: the oversize designs in turn, each its own rows; then on into free standard cases)
             rest = self.takes(self.lay_of(room.L['pieces'][over_i]), sorted(oversize, key=call_key))
@@ -935,16 +1001,18 @@ class Bays:
                              lambda f: f'shelf:{room.id}/oversize/{f}', lambda f: f'{room.id}.oversize.{f}', order=ov_order)
             refs = list(room.__dict__.get('spill_refs', []))
             for i in over_more:                               # an extra oversize case the stratum pass never saw
-                if i not in strata and room.L['pieces'][i]['mesh'] == 'SM_Bookcase_Oversize':
+                if i not in strata and (room.L['pieces'][i]['mesh'] == 'SM_Bookcase_Oversize' or
+                                        self.oversize_rows(room.L['pieces'][i])):
                     q = room.L['pieces'][i]
                     room.used.add(i)
                     qp = room.E(*q['pos'])
                     refs.append((room.piece(relayout_apply.mesh_of(q), f'{room.title} Oversize Bay case', qp, q['yaw']), qp, q['yaw'],
                                  q['mesh'], self.lay_of(q)))
-            refs.sort(key=lambda t: t[3] != 'SM_Bookcase_Oversize')    # the oversize cases first
+            is_over = lambda t: t[3] == 'SM_Bookcase_Oversize' or any(r['form'] in 'fts' for r in t[4]['rows'])
+            refs.sort(key=lambda t: not is_over(t))                     # the oversize cases first
             # the overflow: on through the other oversize cases (every form, its own rows), then form by form into the
             # free standard cases, each form from a fresh case (Bays.fill puts a form with no row on the octavo rows)
-            while rest and refs and refs[0][3] == 'SM_Bookcase_Oversize':
+            while rest and refs and is_over(refs[0]):
                 ref2, pos2, yaw2, _m, lay2 = refs.pop(0)
                 rest = self.fill(name + ' case', ref2, pos2, yaw2, rest, lay2,
                                  lambda f: f'shelf:{room.id}/oversize/{f}', lambda f: f'{room.id}.oversize.{f}', order=ov_order)
@@ -1423,6 +1491,66 @@ def COLLIDER_PROXIES(mesh):
         except (OSError, ValueError):
             _PROXIES[mesh] = []
     return _PROXIES[mesh]
+
+
+# THE KEEPER WALKS THE RAMP, A THING RESTS ON THE TREADS (FP-4, the playtest 2026-12-12: a candlestick dropped on the
+# stair stood sunk in a step, its feet out of the riser; the flight's one collider is a wedge under the step noses, half a
+# riser below the front of every tread). The ramp stays for the keeper (his sweep and his ground ray, MASK_STATIC: layer
+# 0) on an immovable body whose mask leaves out the items' layer (31: every item's RigidBody); the steps are a second
+# immovable body on layer 30, one box a step, that the items meet and the keeper's queries do not. The kit's stair (art/
+# kit_spec.json): climbs +Z from its origin, `steps` treads of `going`, `rise` high, `width` wide.
+STAIR_TREADS = {'SM_Stair_Grand_3m': (2.4, 3.0, 18, 0.3), 'SM_Stair_Straight': (1.2, 3.0, 17, 0.28)}
+ITEM_LAYER, TREAD_LAYER = 31, 30
+
+
+def bitmask(bits):
+    """A RigidBody mask (a bit set, signed 32-bit) as an op value: the op multiplies every number by 1000."""
+    v = bits & 0xFFFFFFFF
+    return (v - (1 << 32) if v >= 1 << 31 else v) / 1000
+
+
+def ramp_toe(c):
+    """The kit's ramp wedge with a TOE (FP-4, the stair probe 2026-12-14: the wedge runs under the step noses, so its
+    foot is a riser-high lip at the first nose and the keeper popped up 16.7 cm onto it in one frame). The slope through
+    the noses is carried on down to the floor, a toe of lip / slope in front of the flight (0.32 m on the grand stair,
+    0.30 m on the straight one), so the keeper walks on. The hull (micrometres, its own frame: the foot at +z, the floor
+    at -y) becomes a three-sided prism; its box half grows to hold the toe. Returns (hull string, half)."""
+    pts = [int(v) for v in c['hull'].split('|')[0].split()]
+    P = [pts[i:i + 3] for i in range(0, len(pts), 3)]
+    xs = sorted({p[0] for p in P}); x0, x1 = xs[0], xs[-1]
+    zf, zb = max(p[2] for p in P), min(p[2] for p in P)          # the foot's z, the top's z
+    yb = min(p[1] for p in P)                                     # the floor
+    yt = max(p[1] for p in P if p[2] == zb)                       # the top of the flight
+    lip = max(p[1] for p in P if p[2] == zf)                      # the foot's lip (the first nose)
+    if lip <= yb:
+        return c['hull'], c['half']
+    toe = round((lip - yb) * (zf - zb) / (yt - lip))              # carried down the same slope to the floor
+    zt = zf + toe
+    V = [(x0, yb, zt), (x0, yt, zb), (x0, yb, zb), (x1, yb, zt), (x1, yt, zb), (x1, yb, zb)]
+    F = [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (0, 2, 5, 3)]   # sides, slope, back, floor: wound outward
+    hull = ' '.join(f'{v[0]} {v[1]} {v[2]}' for v in V) + ' | ' + ', '.join(' '.join(map(str, f)) for f in F)
+    half = [c['half'][0], c['half'][1], round(max(abs(zt), abs(zb)) / 1e6, 4)]
+    return hull, half
+
+
+def stair_colliders(mesh, ref):
+    W, R, n, go = STAIR_TREADS[mesh]
+    r = R / n
+    proxies = COLLIDER_PROXIES(mesh)
+    ramp = [c for c in proxies if c['name'].endswith('_Ramp')]
+    op({'op': 'collider.from_mesh', 'id': ref, 'colliders': [c for c in proxies if not c['name'].endswith('_Ramp')]})
+    for c in ramp:
+        hull, half = ramp_toe(c)
+        obj(c['name'], c['pos'], {'Collider': {'shape': 3, 'half_x': half[0], 'half_y': half[1], 'half_z': half[2]},
+                                  'ConvexHull': {'points': hull},
+                                  'RigidBody': {'mass': 0, 'layer': 0, 'mask': bitmask(~(1 << ITEM_LAYER)), 'start_asleep': 1}},
+            parent=ref, rot=c.get('rot'))
+    treads = newref('Stair Treads')
+    obj('Stair Treads', (0, 0, 0), {'RigidBody': {'mass': 0, 'friction': 0.6, 'layer': TREAD_LAYER / 1000, 'start_asleep': 1}},
+        parent=ref, ref=treads)
+    for i in range(n):                                   # a riser-high slab a step: the tread's top (i + 1) r
+        obj(f'Tread {i + 1}', (0, (i + 0.5) * r, (i + 0.5) * go),
+            {'Collider': {'shape': 1, 'half_x': round(W / 2, 4), 'half_y': round(r / 2, 4), 'half_z': round(go / 2, 4)}}, parent=treads)
 
 
 def rot2(x, z, deg):

@@ -448,7 +448,10 @@ def build_tier_stair(coll, rise=1.5, W=1.2, steps=8, going=0.3):
         y = i * going
         mm.add_cylinder_between(bm, (x, y, i * r), (x, y, i * r + 0.95), 0.02, 6, WOOD, caps=False)
     ob = finish('SM_Stair_Tier_1_5m', bm, coll, smooth_angle=10)
-    mm.collider_hull('COL_Stair_Tier_1_5m', [Vector((xx, y, z)) for xx in (-W / 2, W / 2) for y, z in ((0, 0), (L, rise), (L, 0), (0, r))], coll)
+    # the collider runs under the step noses; its foot is carried down the same slope to the floor (a toe of
+    # r * L / (rise - r) before the first riser), so a keeper walks on instead of popping up a riser (FP-4, 2026-12-14)
+    toe = r * L / (rise - r)
+    mm.collider_hull('COL_Stair_Tier_1_5m', [Vector((xx, y, z)) for xx in (-W / 2, W / 2) for y, z in ((-toe, 0), (L, rise), (L, 0))], coll)
     mm.socket('SOCKET_StairTop', (0, L, rise), coll, rise=rise, run=L)
     return ob
 

@@ -44,9 +44,12 @@ def main():
                     mods.add(n.module.split('.')[0])
                 if n.level:
                     mods |= {a.name for a in n.names}
-        # files loaded by path (importlib spec_from_file_location / runpy)
-        for m in re.findall(r"['\"]([A-Za-z0-9_]+)\.py['\"]", src):
-            mods.add(m)
+        # files loaded by path into this process (importlib spec_from_file_location / runpy / exec).
+        # A script only handed to Blender (`blender --python x.py`) runs in Blender's own process:
+        # that is not linking, so a path that is only passed along is not a use.
+        if re.search(r'spec_from_file_location|runpy\.|\bexec\(|__import__\(|import_module\(', src):
+            for m in re.findall(r"['\"]([A-Za-z0-9_]+)\.py['\"]", src):
+                mods.add(m)
         info[f] = (licence(src), bool(mods & BPY), {m for m in mods if m in by_name})
     for f, (lic, uses_bpy, local) in info.items():
         if uses_bpy and lic != 'GPL-3.0-or-later':

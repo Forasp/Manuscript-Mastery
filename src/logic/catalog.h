@@ -191,6 +191,23 @@ struct PuzzleDef {
     int step_count = 0;
 };
 
+// THE OBJECTIVES (design ruling, 2026-12-13: "an objective system for player progression ... a light tutorial to the new player";
+// project/data/objectives.json): one at a time, in the file's order, each done when its condition holds (the condition
+// graph, conditions.h). The house's, shared by every body (LibraryState.objectives_done); each pays its effects once
+enum ObjectiveProgress : uint8_t { OP_NONE = 0, OP_BOOKS_FOUND = 1, OP_BOOKS_SHELVED = 2 };
+struct ObjectiveDef {
+    char id[40] = {};
+    uint32_t hash = 0;                 // fact_hash(id): what a save keeps
+    char text[160] = {};               // the HUD's line ("Shelve ten books where they belong")
+    char done_text[160] = {};          // the note as it completes ("" : the HUD says the line, done)
+    int32_t when = -1;                 // condition root
+    bool tutorial = false;             // the first lessons (a save from before the objectives skips past what it has done)
+    ObjectiveProgress progress = OP_NONE;   // a count the HUD shows beside the line ("3 / 10"), with `goal`
+    int32_t goal = 0;
+    Effect effects[4];                 // paid once, as it completes (as a puzzle's)
+    int effect_count = 0;
+};
+
 // THINGS YOU USE (data "uses") and RECIPES AT A STATION (data "recipes"): what happens when a
 // keeper uses an MMUse object. A use is the object's own (the cot, a thread drawer, the glue-pot);
 // a recipe belongs to a station (the bindery press) and wants inputs lying on it.
@@ -422,6 +439,10 @@ struct Catalog {
     DoorDef doors[DOOR_CAP];
     int door_count = 0;
     int find_door_hash(uint32_t h) const { for (int i = 0; i < door_count; ++i) if (doors[i].hash == h) return i; return -1; }
+    static constexpr int OBJECTIVE_CAP = 96;
+    ObjectiveDef objectives[OBJECTIVE_CAP];
+    int objective_count = 0;
+    int find_objective_hash(uint32_t h) const { for (int i = 0; i < objective_count; ++i) if (objectives[i].hash == h) return i; return -1; }
     static constexpr int ACTION_CAP = 128;
     ActionDef actions[ACTION_CAP];
     int action_count = 0;
@@ -568,6 +589,10 @@ bool catalog_load_all(Catalog& cat, const DataFile* files, int n, char* err);
 // nothing changes (bounded). `solved` is a bitset over puzzle indices. Returns how many solved
 // this call; their indices go to `out` (up to cap).
 int puzzles_step(const Catalog& cat, const Facts& f, uint32_t* solved_bits, int words, int* out, int cap);
+// THE OBJECTIVES: the first not done (`done`: id hashes, 0 empty), -1 all done; and the step: while the first not done
+// holds, it is recorded done (its index into out), at most `max` -- a chain already met completes at once
+int objective_first_open(const Catalog& cat, const int32_t* done, int cap);
+int objectives_advance(const Catalog& cat, const Facts& f, int32_t* done, int cap, int* out, int max);
 inline bool bit_get(const uint32_t* b, int i) { return (b[i >> 5] >> (i & 31)) & 1u; }
 inline void bit_set(uint32_t* b, int i) { b[i >> 5] |= 1u << (i & 31); }
 

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: CC-BY-NC-4.0
+# Response headers for the web game on Cloudflare (docs/hosting.md). Copied into the bundle root
+# by the deploy workflow. No COOP/COEP: the engine uses no threads, so it gains nothing from
+# cross-origin isolation (bliss/docs/shipping.md, Hosting it yourself).
+# Caching is left at Cloudflare's default (max-age=0, must-revalidate, ETag): pack and dir.json
+# names are not content-hashed, so a long max-age could mix two releases' files.
+# The CSP reports only, until a boot shows no violations. index.html carries an inline config
+# script, hence 'unsafe-inline' for scripts.
+# HTTPS only: manuscriptmastery.app is on the browsers' HSTS preload list (.app), and the header
+# says the same to any client that does not use the list.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; font-src 'self' data:

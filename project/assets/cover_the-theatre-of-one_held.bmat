@@ -1,0 +1,30 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_map": "cover_the-theatre-of-one_held.webp",
+ "normal_map": "cover_the-theatre-of-one_normal.avif",
+ "normal_scale": 1.0,
+ "orm_map": "cover_the-theatre-of-one_orm.avif",
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  1,
+  1,
+  1
+ ],
+ "emissive_strength": 3.0,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/held_covers.py",
+ "held_of": "the-theatre-of-one",
+ "blank": "SM_Book_Octavo",
+ "emissive_map": "cover_the-theatre-of-one_emissive.webp"
+}

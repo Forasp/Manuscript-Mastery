@@ -222,9 +222,12 @@ const game = {
     }
     return true;
   }, e),
+  // (THE UI BAND TOO, bliss 90f1abf: a scene whose HUD is marked ui="1" keeps it in [ui_base, ui_high), past high_index --
+  //  mm_debug_ui_base / mm_debug_ui_high; every scan of names or HUD texts walks both ranges)
   hud: page => page.evaluate(() => {
     const out = [];
-    for (let e = 0; e <= (Module._bliss_high_index ? Module._bliss_high_index() : 40000); e++) {
+    const ends = [[0, Module._bliss_high_index ? Module._bliss_high_index() : 40000]].concat(Module._mm_debug_ui_high ? [[Module._mm_debug_ui_base(), Module._mm_debug_ui_high() - 1]] : []);
+    for (const [a, b] of ends) for (let e = a; e <= b; e++) {
       const p = Module._bliss_ui_text(e);
       if (p) { const s = UTF8ToString(p); if (s) out.push(s); }
     }
@@ -238,7 +241,8 @@ const game = {
   // the first entity of each name (or every active one with `active`)
   ids: (page, names) => page.evaluate(names => {
     const out = {};
-    for (let e = 0; e <= (Module._bliss_high_index ? Module._bliss_high_index() : 40000); e++) {
+    const ends = [[0, Module._bliss_high_index ? Module._bliss_high_index() : 40000]].concat(Module._mm_debug_ui_high ? [[Module._mm_debug_ui_base(), Module._mm_debug_ui_high() - 1]] : []);
+    for (const [a, b] of ends) for (let e = a; e <= b; e++) {
       const n = UTF8ToString(Module._bliss_object_name(e));
       if (names.includes(n) && out[n] === undefined) out[n] = e;
     }
@@ -285,7 +289,8 @@ const game = {
   }, [type, value]),
   activeNamed: (page, name) => page.evaluate(name => {
     const out = [];
-    for (let e = 0; e <= (Module._bliss_high_index ? Module._bliss_high_index() : 40000); e++)
+    const ends = [[0, Module._bliss_high_index ? Module._bliss_high_index() : 40000]].concat(Module._mm_debug_ui_high ? [[Module._mm_debug_ui_base(), Module._mm_debug_ui_high() - 1]] : []);
+    for (const [a, b] of ends) for (let e = a; e <= b; e++)
       if (UTF8ToString(Module._bliss_object_name(e)) === name && Module._bliss_object_active(e)) out.push(e);
     return out;
   }, name),

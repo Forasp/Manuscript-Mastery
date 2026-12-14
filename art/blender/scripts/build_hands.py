@@ -464,20 +464,42 @@ def P(R_, L_):
 LOW = pose((0.21, -0.20, 0.32), d=(-0.2, 0.15, 1), n=(0.45, 1, 0.1), curl=0.35, thumb=0.2)          # at rest, just in view
 OUT = pose((0.24, -0.46, 0.20), d=(0, -0.8, 0.6), n=(0.5, 0.6, 0.4), curl=0.4, thumb=0.2)          # dropped out of view
 IDLE = P(LOW, OUT)
-BOOK = {'s': (0.15, 0.23, 0.032), 'l': (0.24, 0.30, 0.04)}         # a held book: width, depth, thickness (m)
+BOOK = {'s': (0.15, 0.23, 0.032), 'l': (0.24, 0.30, 0.04),         # a held book: width, depth, thickness (m)
+        'd': (0.105, 0.17, 0.028), 'q': (0.235, 0.30, 0.04), 'f': (0.29, 0.42, 0.04), 't': (0.14, 0.20, 0.03)}
+# EVERY HELD FORM GRIPPED (FP-14, the playtest 2026-12-12: "should just hold it with hands"; the lead: each form visibly
+# gripped, the hands touching it): s and l were the only stack holds, octavo-wide (0.23 m across) and between a quarto and
+# a folio (0.36), so a tablet (0.20) or a duodecimo (0.17) hung 15-30 mm off both palms and a folio (0.42) ran 30 mm into
+# them. Each form now has its own: d duodecimo, q quarto, f folio, t tablet (s stays the octavo's, l the old large
+# hold's), on its own socket (STACK_SOCKET), and the scroll its own grip (scroll_hold, SOCKET_Scroll)
+FORM_SIZES = ('d', 'q', 'f', 't')
+STACK_SOCKET = {'s': 'SOCKET_Stack', 'l': 'SOCKET_Stack_L', 'd': 'SOCKET_Stack_D', 'q': 'SOCKET_Stack_Q',
+                'f': 'SOCKET_Stack_F', 't': 'SOCKET_Stack_T'}
+SIZE_NAME = {'s': 'octavo', 'l': 'quarto or folio (the one large hold, before the per-form holds)', 'd': 'duodecimo',
+             'q': 'quarto', 'f': 'folio', 't': 'tablet'}
 
 
 # the stack lies across both palms: its length (the books' height, spines toward the eye) runs across the view
-SPAN = {'s': 0.23, 'l': 0.36}                                       # across: an octavo's height; between a quarto's and a folio's
-STACK_C = {'s': (0.02, -0.115, 0.40), 'l': (0.02, -0.125, 0.46)}    # the stack's bottom-face centre (right, up, forward), one book
+SPAN = {'s': 0.23, 'l': 0.36, 'd': 0.17, 'q': 0.30, 'f': 0.42, 't': 0.20}  # across: the book's height (l: between a quarto and a folio)
+STACK_C = {'s': (0.02, -0.115, 0.40), 'l': (0.02, -0.125, 0.46),    # the stack's bottom-face centre (right, up, forward), one book
+           'd': (0.02, -0.112, 0.38), 'q': (0.02, -0.122, 0.44), 'f': (0.02, -0.128, 0.48), 't': (0.02, -0.115, 0.39)}
 # each further book: the stack this much lower and this much further out (by size). The view's vertical half-angle is ~25 deg
 # (80 horizontal at 16:9): the bottom book (the palms) wants ~18 deg down, the top ~4 deg under the crosshair (a book is
 # 3.2 / 4 cm thick), and the stack within 0.6 m of the eye (e2e_hands' hold check)
-STACK_DROP = {'s': 0.012, 'l': 0.020}
-STACK_PUSH = {'s': 0.035, 'l': 0.025}
+STACK_DROP = {'s': 0.012, 'l': 0.020, 'd': 0.012, 'q': 0.020, 'f': 0.020, 't': 0.012}
+STACK_PUSH = {'s': 0.035, 'l': 0.025, 'd': 0.035, 'q': 0.025, 'f': 0.025, 't': 0.035}
 HOLD_D = (-0.15, 0.12, 1)                                           # fingers forward along the stack's end (mirrored for the left)
 HOLD_N = (1, -0.35, 0.05)                                           # the backs of the hands outward: palms on the ends
-PALM_IN = {'s': -0.008, 'l': -0.008}                                # palm surface just outside the stack's end
+PALM_IN = {k: -0.008 for k in SPAN}                                 # palm surface just outside the stack's end
+# THE SCROLL (SM_Vol_Scroll_*: a roll lying along its local Y, radius, body length, knob length, knob radius; origin at the
+# base centre): lying across the view in both hands, held as a rolled map is carried, an overhand grip inside its knobs:
+# each palm on the roll's near top, the backs of the hands toward the eye, the fingers over the top and down its far
+# side, the thumb under it from the near side (the digits are fitted to the roll). (A first try held it palms up from
+# below: the hands all but hid under it and the thumbs came through its front)
+SCROLL = (0.032, 0.30, 0.03, 0.014)
+SCROLL_C = (0.02, -0.10, 0.38)                                      # the roll's axis, its middle (right, up, forward)
+SCROLL_GRIP = 0.085                                                 # each palm's middle this far either side of it
+SCROLL_D = (-0.2, 0.75, 0.65)                                       # fingers up and forward over the roll, a little in
+SCROLL_N = (0.25, 0.55, -0.8)                                       # the back of the hand toward the eye, a little up and out
 LETTER_SIZE = (0.10, 0.15)                                          # SM_Doc_*: width, height (m)
 
 
@@ -513,6 +535,18 @@ def hold(size, n):
         palm = (c[0] + sx * half, c[1] + 0.012 - sag, c[2] - 0.015)
         out[side] = pose(wrist_under(palm, HOLD_D, HOLD_N, side), d=HOLD_D, n=HOLD_N,
                          curl=(0.2, 0.3, 0.3, 0.32, 0.36), spread=0.1, thumb=0.35)
+    return out
+
+
+def scroll_hold():
+    """An overhand grip: each palm on the roll's near top, SCROLL_GRIP either side of its middle, so the fingers reach
+    over it and down its far side (their curls: fitted, art/trials/fp_arms/fp_rig.py)."""
+    R_ = SCROLL[0]
+    out = {}
+    for side, sx in (('R', 1), ('L', -1)):
+        palm = (SCROLL_C[0] + sx * SCROLL_GRIP, SCROLL_C[1] + 0.006, SCROLL_C[2] - R_ - 0.006)
+        out[side] = pose(wrist_under(palm, SCROLL_D, SCROLL_N, side), d=SCROLL_D, n=SCROLL_N,
+                         curl=(0.6, 0.7, 0.72, 0.75, 0.78), spread=0.05, thumb=0.8)
     return out
 
 
@@ -562,11 +596,13 @@ def make_clips():
     breathe = lambda p, k: P(with_(p['R'], w=(p['R']['w'][0], p['R']['w'][1] + 0.004 * k, p['R']['w'][2])),
                              with_(p['L'], w=(p['L']['w'][0], p['L']['w'][1] + 0.004 * k, p['L']['w'][2])))
     clip('idle_empty', [(1, IDLE), (48, breathe(IDLE, 1)), (96, IDLE)], loop=True, use='nothing held: the right hand rests at the lower edge')
-    for size in ('s', 'l'):
+    for size in ('s', 'l') + FORM_SIZES:
         for n in (1, 2, 3, 4):
             h = hold(size, n)
             clip(f'hold_{size}{n}', [(1, h), (36, breathe(h, 1)), (72, h)], loop=True,
-                 use=f'a stack of {n} {"octavo or duodecimo" if size == "s" else "quarto or folio"} book(s) on SOCKET_Stack')
+                 use=f'a stack of {n} {SIZE_NAME[size]}(s) on {STACK_SOCKET[size]}')
+    hs = scroll_hold()
+    clip('hold_scroll', [(1, hs), (36, breathe(hs, 1)), (72, hs)], loop=True, use='a scroll across both hands on SOCKET_Scroll')
     h1 = hold('s', 1)
     up, let = reach_poses()
     clip('reach_shelve', [(1, h1), (12, P(up, h1['L'])), (18, P(let, h1['L'])), (22, P(let, h1['L'])), (36, h1)],
@@ -688,12 +724,20 @@ def sockets(rig, coll, M):
     # hand_L (which stays under the stack while the right hand shelves). Book k: offset (t_below + t/2, -h/2, 0) in
     # glTF/engine terms (+X up, +Y left, +Z toward the eye), rotation 0.
     book_rot = Matrix((U, F, U.cross(F))).transposed()
-    for name, size in (('SOCKET_Stack', 's'), ('SOCKET_Stack_L', 'l')):
+    for size, name in STACK_SOCKET.items():
         Hm = solve_pose(hold(size, 1))
         st = in_pose('hand_L', Hm, mat4(book_rot, V(*STACK_C[size])))
         sock(name, 'hand_L', st.translation, st.to_3x3(),
              holds=f'the held stack (hold_{size}1..4): zero rotation; book k at (t_below + t/2, -h/2, 0) in the socket frame '
                    '(+X up, +Y to the left, +Z toward the eye); the spines face the eye')
+    # the scroll: its frame IS the roll lying across the hands (SM_Vol_Scroll_*: length along local Y, to the keeper's left;
+    # local Z up; origin at the base centre, the roll's lowest line under its middle), on hand_L; attach with zero offset
+    # and rotation
+    Sm = solve_pose(scroll_hold())
+    roll = Matrix((F, -R, U)).transposed()
+    sc = in_pose('hand_L', Sm, mat4(roll, V(*SCROLL_C) - U * SCROLL[0]))
+    sock('SOCKET_Scroll', 'hand_L', sc.translation, sc.to_3x3(),
+         holds='a scroll (hold_scroll): zero offset and rotation; it lies across the hands, its tag end (-Y) to the keeper\'s right')
     # a letter (SM_Doc_*: flat in XY, origin at the sheet's centre, written on its -Z side, top toward -Y) upright in the right hand, facing the eye
     Lm = solve_pose(letter_hold())
     hR = Lm['hand_R']; hY, hZ = hR.to_3x3().col[1], hR.to_3x3().col[2]
@@ -732,9 +776,9 @@ def rig_json(clips):
                 "camera at the origin looking -Y, up +Z, the keeper's right -X; in the engine the camera's own frame "
                 "(forward -Z, up +Y, right +X). See docs/hands-spec.md.",
         'mesh': 'SK_KeeperHands', 'fps': FPS, 'bones': BONES,
-        'sockets': {'SOCKET_Stack': 'hand_L', 'SOCKET_Stack_L': 'hand_L', 'SOCKET_Letter': 'hand_R', 'SOCKET_Book': 'hand_R', 'SOCKET_Grip_R': 'middle_02_R', 'SOCKET_Flame': 'index_03_R',
+        'sockets': {**{v: 'hand_L' for v in STACK_SOCKET.values()}, 'SOCKET_Scroll': 'hand_L', 'SOCKET_Letter': 'hand_R', 'SOCKET_Book': 'hand_R', 'SOCKET_Grip_R': 'middle_02_R', 'SOCKET_Flame': 'index_03_R',
                     'SOCKET_Cast_R': 'hand_R', 'SOCKET_Cast_L': 'hand_L', 'SOCKET_View': 'root'},
-        'book_sizes_m': {'s': dict(zip(('width', 'depth', 'thickness'), BOOK['s'])), 'l': dict(zip(('width', 'depth', 'thickness'), BOOK['l']))},
+        'book_sizes_m': {k: dict(zip(('width', 'depth', 'thickness'), v)) for k, v in BOOK.items()},
         'clips': {n: {'frames': CLIPS[n]['keys'][-1][0], 'seconds': round(CLIPS[n]['keys'][-1][0] / FPS, 2), 'loop': CLIPS[n]['loop'],
                       'events': CLIPS[n]['events'], 'use': CLIPS[n]['use']} for n in clips},
     }

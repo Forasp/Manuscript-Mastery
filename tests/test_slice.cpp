@@ -2180,6 +2180,150 @@ int main() {
         ticks(1);                                                  // (the load's pending fold of absent copies runs now)
         CHECK(!flag("bag"));
     }
+    // ---- A BOOK ONLY WHERE IT FITS (FP-11, the playtest 2026-12-13: a folio was offered and shelved on an octavo row).
+    // Every slot's clear space (MMSlot clear_h / clear_d / clear_w, from author_slice) takes the book whose home it is: no
+    // book's home is too small for it. And a folio held at an empty slot too short for it is refused (it stays in the
+    // hands, the slot empty). The world is put back after
+    {
+        using namespace game;
+        auto& comps = W_comps();
+        int sized = 0, homes = 0, misfit = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i)
+            sized += static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i))->clear_h > 0 ? 1 : 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n; ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            const int home = shelf_home_slot(e);
+            if (home < 0) continue;
+            ++homes;
+            if (!slot_fits(home, e)) {
+                if (misfit < 8) std::printf("  (FP-11: %s's home is too small for it)\n", catalog().items[I(e)->cat].id);
+                ++misfit;
+            }
+        }
+        CHECK_EQ(misfit, 0);
+        int folio = -1, small = -1;
+        for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && folio < 0; ++i) {
+            const int e = comps.instance_entity(u32(T.item), i);
+            i32 h = 0, d = 0, w = 0;
+            if (I(e)->mode == IM_LOOSE && book_fit_size(e, &h, &d, &w) && h >= 400) folio = e;
+        }
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n && small < 0; ++i) {
+            const auto* s = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
+            const int se = comps.instance_entity(u32(T.slot), i);
+            if (s->occupant < 0 && s->clear_h > 0 && s->clear_h < UM(400) && in_world(se)) small = se;
+        }
+        bool refused = false;
+        if (sized && folio >= 0 && small >= 0) {
+            const int before = bliss_snapshot_write();
+            const std::vector<unsigned char> as_was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (before > 0 ? before : 0));
+            CHECK(!slot_fits(small, folio));
+            if (P(g_pl)->held >= 0) { world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(1); }
+            go_to(small);
+            hands_take(P(g_pl), g_pl, folio, true);
+            world_cmd_game(OP_PLACE, g_pl, small, 0, 0, 0);
+            ticks(2);
+            refused = P(g_pl)->held == folio && S(small)->occupant < 0;
+            CHECK(refused);
+            load_scene();
+            std::memcpy(bliss_snapshot_buffer(), as_was.data(), as_was.size());
+            CHECK(bliss_snapshot_restore(before));
+            g_pl = E("Librarian");
+            ticks(1);
+        }
+        std::printf("a book only where it fits: %d of %d slots sized; %d books' homes, %d too small; a folio at a short slot %s\n",
+                    sized, int(comps.instance_count(u32(T.slot))), homes, misfit,
+                    !sized ? "(the scene has no sizes yet)" : refused ? "refused" : "NOT refused");
+        CHECK(sized > 0);                                          // (the scene is authored with them)
+    }
+    // ---- THE OBJECTIVES AND MARK SHELF (design ruling, 2026-12-13; project/data/objectives.json). At New Game the first is the first
+    // book (the letter in hand is no book), and the HUD has its line. Ten books taken up and shelved home: the tutorial is
+    // done in the director's order (each one note), every keeper knows Mark Shelf, and the route's first objective is current. Mark
+    // Shelf marks a shelf at its slot or at a book on it, moves to another, and comes off cast again on the marked one. The
+    // world is put back after.
+    {
+        using namespace game;
+        CHECK(catalog().objective_count >= 3);
+        CHECK(find_object("HUD Objective") >= 0 && find_object("HUD Objective Note") >= 0);
+        const int first = objective_current();
+        CHECK(first >= 0 && !std::strcmp(catalog().objectives[first].id, "tutorial.first-book"));
+        const int before = bliss_snapshot_write();
+        CHECK(before > 0);
+        const std::vector<unsigned char> as_was(bliss_snapshot_buffer(), bliss_snapshot_buffer() + (before > 0 ? before : 0));
+        auto& comps = W_comps();
+        const int here = room_idx_at(world_pos(g_pl));
+        const int serial0 = objective_serial();
+        int shelved = 0;
+        for (int pass = 0; pass < 2 && shelved < 10; ++pass)           // (this room's books first, then any)
+            for (u32 i = 0, n = comps.instance_count(u32(T.item)); i < n && shelved < 10; ++i) {
+                const int e = comps.instance_entity(u32(T.item), i);
+                const ItemState* it = I(e);
+                if (!it || it->cat < 0 || !catalog().items[it->cat].is_book || it->mode != IM_LOOSE) continue;
+                if (pass == 0 && room_idx_at(world_pos(e)) != here) continue;
+                const int home = shelf_home_slot(e);
+                if (home < 0 || !S(home) || S(home)->occupant >= 0 || (I(e)->flags & IF_SHELVE_CLAIMED)) continue;
+                if (P(g_pl)->held >= 0) { world_cmd_game(OP_PLACE, g_pl, -1, 0, 0, 0); ticks(1); }
+                if (!hands_take(P(g_pl), g_pl, e, true)) continue;
+                if (hands_shelve(g_pl, e, home) && (I(e)->flags & IF_SHELVE_CLAIMED)) ++shelved;
+                ticks(1);
+            }
+        CHECK_EQ(shelved, 10);
+        ticks(T10(12));                                            // (the objectives step twice a second)
+        const LibraryState* lib = library();
+        int tut_done = 0;
+        for (int k = 0; k < 3; ++k)
+            for (int j = 0; j < 96 && lib; ++j) tut_done += lib->objectives_done[j] == i32(catalog().objectives[k].hash) ? 1 : 0;
+        CHECK_EQ(tut_done, 3);
+        CHECK(objective_serial() - serial0 >= 3);                  // each its own note
+        const int now = objective_current();
+        CHECK(now > 2 || now == -1);
+        int knowing = 0, bodies = 0;
+        for (u32 i = 0, n = comps.instance_count(u32(T.player)); i < n; ++i) {
+            ++bodies;
+            SpellView sv = spell_view(static_cast<PlayerState*>(comps.instance_state(u32(T.player), i)));
+            knowing += spells_knows(sv, fact_hash("mark")) ? 1 : 0;
+        }
+        CHECK(bodies > 0 && knowing == bodies);
+        // MARK SHELF: at a slot (its shelf), at a book on another shelf (moved), again on it (off)
+        const u32 mark = fact_hash("mark");
+        // (two of this room's shelf slots on different shelves; the second shelf's target is a book on it when there is one,
+        //  else the slot itself -- fp-tests on e2007d8a: the Vestibule had no two shelved books on two shelves at this point)
+        int slot_a = -1, slot_b = -1;
+        for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n && (slot_a < 0 || slot_b < 0); ++i) {
+            const int se = comps.instance_entity(u32(T.slot), i);
+            const SlotState* ss = S(se);
+            if (!ss || ss->clear_h <= 0 || room_idx_at(world_pos(se)) != here) continue;   // (a shelf slot: it has a row)
+            if (slot_a < 0) slot_a = se;
+            else if (!same_shelf_row(slot_a, se)) slot_b = se;
+        }
+        const int book_b = slot_b >= 0 && S(slot_b)->occupant >= 0 ? S(slot_b)->occupant : slot_b;
+        CHECK(slot_a >= 0 && slot_b >= 0);
+        if (slot_a >= 0 && slot_b >= 0) {
+            go_to(slot_a);
+            world_cmd_game(OP_CAST, g_pl, int(mark), slot_a, 0, 0);
+            ticks(2);
+            CHECK(P(g_pl)->mark_slot >= 0 && same_shelf_row(P(g_pl)->mark_slot, slot_a));
+            ticks(T10(6));                                         // "Mark a shelf." is done: the route's first is current
+            const int after_mark = objective_current();
+            CHECK(after_mark > 3 || after_mark == -1);
+            go_to(book_b);
+            world_cmd_game(OP_CAST, g_pl, int(mark), book_b, 0, 0);
+            ticks(2);
+            CHECK(P(g_pl)->mark_slot >= 0 && same_shelf_row(P(g_pl)->mark_slot, slot_b));
+            world_cmd_game(OP_CAST, g_pl, int(mark), book_b, 0, 0);
+            ticks(2);
+            CHECK_EQ(P(g_pl)->mark_slot, -1);
+        }
+        std::printf("objectives: %d of %d; first %s; ten books shelved, the tutorial %d/3 done (%d notes), now %s; Mark Shelf known "
+                    "by %d of %d keepers, marked and moved and taken off\n", catalog().objective_count, catalog().objective_count,
+                    first >= 0 ? catalog().objectives[first].id : "-", tut_done, objective_serial() - serial0,
+                    now >= 0 ? catalog().objectives[now].id : "(all done)", knowing, bodies);
+        load_scene();
+        std::memcpy(bliss_snapshot_buffer(), as_was.data(), as_was.size());
+        CHECK(bliss_snapshot_restore(before));
+        g_pl = E("Librarian");
+        ticks(1);
+        CHECK(objective_current() == first);
+    }
 
     if (!triage) {
     SECTION("a joiner dropping in WHILE the host carries a book (e2e_coop4, 2026...");
@@ -5634,7 +5778,14 @@ static int old_saves_load() {
             std::fclose(fp);
         }
         const std::string name = f.filename().string();
-        if (data.size() < 64) { std::printf("  (old save %s: %zu bytes -- not a save; an LFS pointer not pulled?)\n", name.c_str(), data.size()); CHECK(false); continue; }
+        // A Git LFS pointer (the fixture was never fetched) is told apart from a corrupt save by its content,
+        // not its size: pointers are ~130 bytes. Fetch them with: git lfs pull --include="tests/fixtures/saves/*.sav"
+        static const char kLfsPointer[] = "version https://git-lfs";
+        if (data.size() >= sizeof(kLfsPointer) - 1 && std::memcmp(data.data(), kLfsPointer, sizeof(kLfsPointer) - 1) == 0) {
+            std::printf("  (old save %s: fixture not fetched (LFS pointer): run git lfs pull --include=\"tests/fixtures/saves/*.sav\")\n", name.c_str());
+            CHECK(false); continue;
+        }
+        if (data.size() < 64) { std::printf("  (old save %s: %zu bytes -- too short to be a save)\n", name.c_str(), data.size()); CHECK(false); continue; }
         CHECK(load_scene());
         const int built_rooms = int(comps.instance_count(u32(T.room)));   // (the house as this build makes it: 32 today)
         const bool ok = bliss_deserialize_now(data.data(), int(data.size())) != 0;
@@ -5682,6 +5833,28 @@ static int old_saves_load() {
         // (checkpoint 40, the Chandlery, and the one after the ending have the player's lamps lit: the renamed ones must come
         //  back lit -- the lead, 2026-12-11)
         if (plain && (name.find("-40-") != std::string::npos || name.find("after-ending") != std::string::npos)) CHECK(plain_lit > 0);
+        // A PLAYER'S SHELVED BOOKS STAY SHELVED (the lead, 2026-12-14): what the save had on its shelves, it has after the load,
+        // re-homed or shelved again in its room where the layout moved -- but for the six Stray Leaves folios FP-11 moved
+        // (nowhere their size fits in their room, if no place is free)
+        std::printf("  (old save %s: shelved %d before the load, %d after; put right %d before, %d after; %d re-homed, %d shelved "
+                    "again in their room, %d set loose)\n", name.c_str(), rep.shelved_before, rep.shelved_after, rep.correct_before,
+                    rep.correct_after, rep.rehomed, rep.reshelved, rep.loosened);
+        CHECK(rep.correct_after >= rep.correct_before);             // (the lead: every book put right stays put right)
+        CHECK(rep.shelved_after >= rep.shelved_before - 6);
+        CHECK(rep.loosened <= 6);
+        // THE OBJECTIVES CAUGHT UP (save version 4): a save from before them past the tutorial (checkpoint 40, the Chandlery,
+        // and the one after the ending) has the tutorial done and Mark Shelf known; the start's has the first book still to do
+        {
+            const int cur = objective_current();
+            const bool knows_mark = p && spells_knows(spell_view(const_cast<PlayerState*>(p)), fact_hash("mark"));
+            std::printf("  (old save %s: %d objectives caught up, now %s; Mark Shelf %s)\n", name.c_str(), rep.objectives_caught_up,
+                        cur >= 0 ? catalog().objectives[cur].id : "(all done)", knows_mark ? "known" : "not known");
+            if (rep.from < 4 && (name.find("-40-") != std::string::npos || name.find("after-ending") != std::string::npos)) {
+                CHECK(rep.objectives_caught_up >= 3 && (cur > 2 || cur < 0));
+                CHECK(knows_mark);
+            }
+            if (name.find("-01-start") != std::string::npos) CHECK(cur >= 0 && cur <= 2);
+        }
         ticks(300);
         const int bad1 = disagree();
         CHECK_EQ(bad1, 0);

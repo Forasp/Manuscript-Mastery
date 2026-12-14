@@ -23,9 +23,10 @@ const r = L.reporter();
     const show = async label => {
       // only text that is SHOWN: the node and every parent visible (UIF_VISIBLE = field 0)
       const hud = await p.evaluate(() => {
-        const out = [], n = Module._bliss_high_index ? Module._bliss_high_index() + 1 : 40000;
+        const out = [];
+        const ends = [[0, Module._bliss_high_index ? Module._bliss_high_index() : 40000]].concat(Module._mm_debug_ui_high ? [[Module._mm_debug_ui_base(), Module._mm_debug_ui_high() - 1]] : []);   // (the UI band too)
         const shown = e => { for (let k = e, d = 0; k >= 0 && d < 64; k = Module._bliss_ui_parent(k), d++) if (!Module._bliss_ui_alive(k) || Module._bliss_ui_get(k, 0) < 0.5) return false; return true; };
-        for (let e = 0; e < n; e++) { if (!Module._bliss_ui_alive(e)) continue; const q = Module._bliss_ui_text(e); const s = q ? UTF8ToString(q) : ''; if (s && shown(e)) out.push(s); }
+        for (const [a, b] of ends) for (let e = a; e <= b; e++) { if (!Module._bliss_ui_alive(e)) continue; const q = Module._bliss_ui_text(e); const s = q ? UTF8ToString(q) : ''; if (s && shown(e)) out.push(s); }
         return out;
       });
       console.log(`${label}: tick ${await p.evaluate(() => Module._bliss_current_tick())}; HUD (${hud.length}): ${hud.map(s => s.slice(0, 40)).join(' | ')}`);

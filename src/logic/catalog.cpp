@@ -791,6 +791,43 @@ bool load_puzzles(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
     return true;
 }
 
+// "objectives": [{id, text, done_text?, when, tutorial?, progress?: "books_found" | "books_shelved", goal?, effects?}]
+bool load_objectives(Catalog& cat, const JDoc& d, const JVal* arr, char* err) {
+    if (!arr) return true;
+    for (const JVal* c = d.first(arr); c; c = d.next(c)) {
+        if (cat.objective_count >= Catalog::OBJECTIVE_CAP) { std::snprintf(err, 256, "too many objectives"); return false; }
+        ObjectiveDef& o = cat.objectives[cat.objective_count];
+        o = ObjectiveDef{};
+        copy(o.id, sizeof(o.id), d.str(c, "id"));
+        if (!o.id[0]) { std::snprintf(err, 256, "an objective without an id"); return false; }
+        o.hash = fact_hash(o.id);
+        if (cat.find_objective_hash(o.hash) >= 0) { std::snprintf(err, 256, "objective %s defined twice", o.id); return false; }
+        copy(o.text, sizeof(o.text), d.str(c, "text"));
+        if (!o.text[0]) { std::snprintf(err, 256, "objective %s: needs a \"text\"", o.id); return false; }
+        copy(o.done_text, sizeof(o.done_text), d.str(c, "done_text"));
+        if (!d.get(c, "when")) { std::snprintf(err, 256, "objective %s: needs a \"when\" condition", o.id); return false; }
+        char cerr[128];
+        o.when = cond_compile(cat.conds, cat.names, cat.ledger, d, d.get(c, "when"), cerr);
+        if (o.when < 0) { std::snprintf(err, 256, "objective %s: %s", o.id, cerr); return false; }
+        o.tutorial = d.flag(c, "tutorial", false);
+        const char* pg = d.str(c, "progress", "");
+        if (!*pg) o.progress = OP_NONE;
+        else if (!std::strcmp(pg, "books_found")) o.progress = OP_BOOKS_FOUND;
+        else if (!std::strcmp(pg, "books_shelved")) o.progress = OP_BOOKS_SHELVED;
+        else { std::snprintf(err, 256, "objective %s: progress is books_found or books_shelved", o.id); return false; }
+        o.goal = int32_t(d.num(c, "goal", 0));
+        if (o.progress != OP_NONE && o.goal <= 0) { std::snprintf(err, 256, "objective %s: a progress needs a goal", o.id); return false; }
+        PuzzleDef tmp{};                                   // (its effects parsed as a puzzle's)
+        copy(tmp.id, sizeof(tmp.id), o.id);
+        if (!parse_effects(cat, d, d.get(c, "effects"), tmp, err)) return false;
+        if (tmp.effect_count > 4) { std::snprintf(err, 256, "objective %s: at most 4 effects", o.id); return false; }
+        for (int i = 0; i < tmp.effect_count; ++i) o.effects[i] = tmp.effects[i];
+        o.effect_count = tmp.effect_count;
+        ++cat.objective_count;
+    }
+    return true;
+}
+
 // "uses": [{id, text?, refuse?, needs?, limit?, cost?, effects}]
 // "recipes": [{id, station, inputs: [{item}|{kind}|{torn: true}], text?, refuse?, needs?, cost?,
 //              mend?, consume?, effects}]
@@ -1137,7 +1174,7 @@ int catalog_truncations(const char** first) {
 }
 
 void Catalog::clear() {
-    item_count = curse_count = room_count = puzzle_count = fact_count = action_count = 0;
+    item_count = curse_count = room_count = puzzle_count = fact_count = action_count = objective_count = 0;
     std::memset(fact_by_hash, 0, sizeof(fact_by_hash));
     facts_indexed = 0;
     audio.event_count = audio.room_count = audio.clip_count = audio.mix_state_count = audio.puzzle_count = audio.caption_count = 0;
@@ -1408,7 +1445,7 @@ static uint8_t passes_wanted(const JDoc& d) {
         { "economy", "facts", "calendar", "spell_parts", "wheel", "pet" },
         { "curses", "spells", "spell_duds", "runs", "spell_start", nullptr },
         { "rooms", nullptr }, { "room_rules", "items", "books", nullptr },
-        { "puzzles", "doors", "uses", "recipes", nullptr }, { "looks", nullptr }, { "steps", nullptr } };
+        { "puzzles", "doors", "uses", "recipes", "objectives" }, { "looks", nullptr }, { "steps", nullptr } };
     uint8_t m = 1;
     for (int p = 1; p < 7; ++p)
         for (int k = 0; k < 6 && KEYS[p][k]; ++k) if (d.get(root, KEYS[p][k])) { m |= uint8_t(1u << p); break; }
@@ -1438,7 +1475,8 @@ static bool load_pass_doc(Catalog& cat, const JDoc& d, int pass, char* err) {
                    load_items(cat, d, d.get(root, "items"), false, err) && load_items(cat, d, d.get(root, "books"), true, err);
     case 4: return load_puzzles(cat, d, d.get(root, "puzzles"), err) && load_doors(cat, d, d.get(root, "doors"), err) &&
                    load_actions(cat, d, d.get(root, "uses"), ACT_USE, err) &&
-                   load_actions(cat, d, d.get(root, "recipes"), ACT_RECIPE, err);
+                   load_actions(cat, d, d.get(root, "recipes"), ACT_RECIPE, err) &&
+                   load_objectives(cat, d, d.get(root, "objectives"), err);
     case 5: return load_looks(cat, d, d.get(root, "looks"), err);
     case 6: return load_steps(cat, d, d.get(root, "steps"), err);
     }
@@ -1585,6 +1623,30 @@ int puzzles_step(const Catalog& cat, const Facts& f, uint32_t* solved, int words
         if (!this_pass) break;
     }
     return total;
+}
+
+// ---- objectives -------------------------------------------------------------------------
+int objective_first_open(const Catalog& cat, const int32_t* done, int cap) {
+    for (int i = 0; i < cat.objective_count; ++i) {
+        bool d = false;
+        for (int k = 0; k < cap && !d; ++k) d = uint32_t(done[k]) == cat.objectives[i].hash;
+        if (!d) return i;
+    }
+    return -1;
+}
+int objectives_advance(const Catalog& cat, const Facts& f, int32_t* done, int cap, int* out, int max) {
+    int n = 0;
+    while (n < max) {
+        const int i = objective_first_open(cat, done, cap);
+        if (i < 0 || !cond_eval(cat.conds, cat.objectives[i].when, f)) break;
+        int k = 0;
+        while (k < cap && done[k]) ++k;
+        if (k >= cap) break;                                // (full: nothing more is recorded)
+        done[k] = int32_t(cat.objectives[i].hash);
+        if (out) out[n] = i;
+        ++n;
+    }
+    return n;
 }
 
 // ---- rooms ------------------------------------------------------------------------------

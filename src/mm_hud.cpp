@@ -568,6 +568,7 @@ const char* examine_text(int e) {
     return "";
 }
 
+char g_objective_dbg[480] = "";                  // (tests: the HUD's objective line and note this frame, mm_debug_objective)
 void hud_frame(int, HudState* h, float dt_ms) {
     BootLap bl;                                           // (the first sim ticks' window only: hud_frame by section, in the boot-phases line)
     const FrameView& v = frame_view();
@@ -947,6 +948,72 @@ void hud_frame(int, HudState* h, float dt_ms) {
         }
         (void)len;
         set_text(h->spell, line);
+    }
+
+    // ---- THE OBJECTIVE (design ruling, 2026-12-13; project/data/objectives.json): the current one on its line under the room
+    //      plaque, with its count ("3 / 10"); as one completes, its note for a few seconds ("Done: ..." or its done_text).
+    //      Hidden while reading or with a menu up. A load or a new scene shows no note for what was done before it ----
+    {
+        const int line_e = find_object("HUD Objective"), note_e = find_object("HUD Objective Note");
+        static int seen_serial = -1;
+        static float note_ms = 0.f;
+        static char note[200] = "";
+        const int serial = objective_serial();
+        if (seen_serial < 0 || serial < seen_serial) seen_serial = serial;     // (the first frame, or a world loaded)
+        if (serial > seen_serial) {
+            seen_serial = serial;
+            const int li = objective_last();
+            if (li >= 0) {
+                const ObjectiveDef& o = catalog().objectives[li];
+                if (o.done_text[0]) std::snprintf(note, sizeof(note), "%s", o.done_text);
+                else std::snprintf(note, sizeof(note), "Done: %s", o.text);
+                note_ms = 4500.f;
+                if (catalog().audio.event(fact_hash("objective.done"))) sfx_event("objective.done");   // (audio's, when it has one)
+                else sfx(SFX_BOON);
+            }
+        }
+        note_ms = note_ms > dt_ms ? note_ms - dt_ms : 0.f;
+        const bool hide = p->reading >= 0 || menu_up || v.journal_open;
+        char obj[200] = "";
+        const int ci = objective_current();
+        if (!hide && ci >= 0) {
+            const ObjectiveDef& o = catalog().objectives[ci];
+            if (o.progress != OP_NONE) {
+                const int have = objective_progress(ci);
+                std::snprintf(obj, sizeof(obj), "%s  %d / %d", o.text, have < o.goal ? have : o.goal, int(o.goal));
+            } else std::snprintf(obj, sizeof(obj), "%s", o.text);
+        }
+        set_text(line_e, obj);
+        set_text(note_e, !hide && note_ms > 0.f ? note : "");
+        // THE LOOK (art-ui, 2026-12-13): a brass bookmark beside the objective, a brass check beside the note, each shown only
+        // with its line's text. A new objective fades in over 0.4 s; the note fades in over 0.25 s and out over its last 0.8
+        {
+            static int line_m = -2, note_m = -2, stamp = -1;
+            const int st = int(game::W_comps().instance_count(u32(T.hud)));        // (a scene (re)loaded: find them again)
+            if (line_m == -2 || st != stamp) { stamp = st; line_m = find_object("HUD Objective Mark"); note_m = find_object("HUD Objective Note Mark"); }
+            static char shown_obj[200] = "";
+            static float obj_in_ms = 0.f;
+            if (std::strcmp(shown_obj, obj)) {
+                if (obj[0] && std::strncmp(shown_obj, obj, std::strlen(obj) > 12 ? 12 : std::strlen(obj))) obj_in_ms = 400.f;   // (a new one; not a count ticking)
+                std::snprintf(shown_obj, sizeof(shown_obj), "%s", obj);
+            }
+            obj_in_ms = obj_in_ms > dt_ms ? obj_in_ms - dt_ms : 0.f;
+            const float a_line = 1.f - obj_in_ms / 400.f;
+            const float in = (4500.f - note_ms) / 250.f, out = note_ms / 800.f;
+            const float a_note = note_ms > 0.f ? (in < out ? (in < 1.f ? in : 1.f) : (out < 1.f ? out : 1.f)) : 0.f;
+            if (line_e >= 0) game::world_ui_set(line_e, bliss::UIF_FG_A, a_line);
+            if (note_e >= 0) game::world_ui_set(note_e, bliss::UIF_FG_A, a_note);
+            if (line_m >= 0) {
+                game::world_ui_set(line_m, bliss::UIF_VISIBLE, obj[0] ? 1.f : 0.f);
+                game::world_ui_set(line_m, bliss::UIF_IMG_A, a_line);
+            }
+            if (note_m >= 0) {
+                game::world_ui_set(note_m, bliss::UIF_VISIBLE, !hide && note_ms > 0.f ? 1.f : 0.f);
+                game::world_ui_set(note_m, bliss::UIF_IMG_A, a_note);
+            }
+        }
+        std::snprintf(g_objective_dbg, sizeof(g_objective_dbg), "current %s | line %s | note %s", ci >= 0 ? catalog().objectives[ci].id : "-",
+                      obj, note_ms > 0.f ? note : "");
     }
 
     // ---- the run: timer (sim ticks), difficulty, seed, the last split ----

@@ -145,6 +145,18 @@ def hud_ops(op, obj, has_rich, has_fonts=False):
     text('$room', '', {'offset_l': 16, 'offset_t': 40, 'offset_r': 900, 'offset_b': 160, 'text_size': 13, 'visible': 0})
     text('$spell', '', dict(TL, offset_l=d(46), offset_t=py + d(84), offset_r=d(46) + 760, offset_b=py + d(84) + 20,
                             text_size=14, **col('fg', (0.82, 0.78, 1.0))))
+    # THE OBJECTIVE (design ruling, 2026-12-13; game core's line, art-ui's look): under the spell line, a brass bookmark and the current
+    # objective with its count; under it, as one completes, a brass check and its note, faded in and out by the HUD
+    # (src/mm_hud.cpp finds the four by name; the marks show only with their line's text). Icons: art/tools/ui_icons.py
+    OBJ_X = d(46) + 22
+    for ref, nm, glyph, top, size, fg, tint in (('$obj', 'HUD Objective', 'hud_objective', py + d(112), 15, TXT_HI, BRASS),
+                                                ('$obj_note', 'HUD Objective Note', 'hud_objective_done', py + d(136), 14, BRASS, BRASS)):
+        op({'op': 'ui.add', 'parent': '$canvas', 'type': 'panel', 'as': ref + '_m', 'image': f'icon_{glyph}',
+            'fields': rect(dict(TL, offset_l=d(46), offset_t=top + 2, offset_r=d(46) + 16, offset_b=top + 18, bg_a=0, border_a=0,
+                                img_fit=1, visible=0, **col('img', tint)))})
+        op({'op': 'object.set', 'id': ref + '_m', 'name': nm + ' Mark'})
+        ntext(ref, '', dict(TL, offset_l=OBJ_X, offset_t=top, offset_r=OBJ_X + 760, offset_b=top + 20, text_size=size,
+                            **col('fg', fg)), name=nm)
 
     # ---- top right: the almanac (day dial, period, time, date), the run line, the resources ----
     AW = d(84) + d(18) + 220 + d(36)

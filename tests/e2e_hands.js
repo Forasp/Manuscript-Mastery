@@ -48,7 +48,19 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
     // stand-ins shown for the books beneath and drawn at the hands, and the hold loop for the count. No drawn-pose export:
     // a failure (it cannot be told), never a pass
     const stackIds = Object.values(await game.ids(H, ['Hand Stack Book 1', 'Hand Stack Book 2', 'Hand Stack Book 3'])).map(x => (x === undefined ? -1 : x));
+    // THE ONE-SHOT OVER FIRST (FP-17, fp-tests on fabadb038: every hold check read the hands while the pickup that had just
+    // fired was still playing -- headless Edge gives ~9 ms of game time a frame, so a fixed frame count is no measure of a
+    // clip's 1.3 s): wait until mm_debug_hands_text says "one-shot -", at most ~400 frames, before reading the loop or the socket
+    const settle = async (maxFrames = 400) => {
+      for (let k = 0; k < maxFrames; k += 10) {
+        const t = await H.evaluate(() => Module._mm_debug_hands_text ? UTF8ToString(Module._mm_debug_hands_text()) : '');
+        if (!t || / one-shot -[, ]/.test(t)) return t;
+        await game.frames(H, 10);
+      }
+      return null;
+    };
     const inHands = async (label, beneath, wantLoop) => {
+      if ((await settle()) === null) r.fail(`${label}: a one-shot still playing after ~400 frames`);
       const s = await H.evaluate(([hands, pl, stack]) => {
         if (!Module._bliss_render_drawn_pose) return null;
         const F = typeof HEAPF32 !== 'undefined' ? HEAPF32 : Module.HEAPF32;
@@ -97,7 +109,8 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
         else if (!(x.drawn && s.stackSeated[k] && x.drawnToHands < 1.0))
           bad.push(`the stack's book ${k + 1} ${!x.drawn ? 'not drawn' : !s.stackSeated[k] ? 'not seated on its socket' : x.drawnToHands.toFixed(2) + ' m from the hands'}`);
       }
-      if (wantLoop && loop !== wantLoop) bad.push(`the hands play ${loop} (want ${wantLoop})`);
+      // (a RegExp: the per-form holds, FP-14 -- the bottom book's form picks hold_<d/s/q/f/t>N)
+      if (wantLoop && !(wantLoop instanceof RegExp ? wantLoop.test(loop) : loop === wantLoop)) bad.push(`the hands play ${loop} (want ${wantLoop})`);
       // THE STACK IN LINE (art, 2026-12-10: the bottom of four sat 3-4 cm off, a stand-in left on the large hold's socket):
       // the stand-ins' drawn origins on one line, the step between two of them its direction, each within 2 cm of it across;
       // the held book's origin across from that line by half the difference of its height and an octavo's (its middle and
@@ -301,6 +314,46 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
         } else console.log('  (the letter check: this pin has no draw-bucket counters (engine round 17, bliss fdb2fe0): not checked)');
     }
 
+    // ---- 0c. THE LETTER UNDER A BOOK (fp-engine on the 8460 build: the letter's stand-in stood on edge through the stack
+    // as a bright sliver): with the letter in hand a book is taken, the letter goes under it and lies FLAT; from the eye.
+    // Then the book and the letter are set down ----
+    {
+        const b0 = await game.byField0(H, 'MMItem', home.ids[0]);
+        if (b0 < 0) r.fail('no Short Key volume in the scene: the letter-under-a-book shot is not taken');
+        else {
+            await game.standBy(H, pl, b0, centre);
+            await game.cmd(H, OP.GRAB, pl, b0);
+            await game.frames(H, 110);
+            await lookAt(H, pl, ids['Room: Vestibule'], -1.35);
+            await game.frames(H, 30);
+            await shot(H, 'hands_0c_letter_under', 'a book held over the letter, from the eye: the letter lies flat under it (no sliver), the spine upright');
+            const t = await H.evaluate(() => Module._mm_debug_hands_text ? UTF8ToString(Module._mm_debug_hands_text()) : '');
+            console.log(`  (the letter under a book, the hands: ${t})`);
+            await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);   // the book down (the letter comes up into the hands)
+        }
+    }
+
+    // ---- 0d. A BOUND VOLUME'S SPINE (SM_Vol_*: no e2e shot had one): goodnight-seawall.v2, lying in the Vestibule, taken over
+    // the letter and seen from the eye -- its band and numeral upright. Then set down ----
+    {
+        // (fp-tests on 1fb973529: goodnight-seawall.v2 was out of reach and the letter was shot instead -- the nearest loose
+        //  bound volume in the room, on the floor or a table, and the HUD's held line checked)
+        const v = await H.evaluate(() => Module._mm_debug_loose_volume_near ? Module._mm_debug_loose_volume_near() : -2);
+        if (v < 0) r.fail(`no loose bound volume within reach in the Vestibule (${v}): no volume's spine shot`);
+        else {
+            await game.standBy(H, pl, v, centre);
+            await game.cmd(H, OP.GRAB, pl, v);
+            await game.frames(H, 110);
+            await lookAt(H, pl, ids['Room: Vestibule'], -1.35);
+            await game.frames(H, 30);
+            await shot(H, 'hands_0d_volume_spine', 'a bound volume (SM_Vol_*) held, from the eye: its spine, band and numeral upright');
+            const vp = await H.evaluate(() => Module._mm_debug_held_pose ? UTF8ToString(Module._mm_debug_held_pose()) : '');
+            console.log(`  (0d, the volume held: ${vp})`);
+            if (!/SM_Vol_/.test(vp)) r.fail(`0d: the held book is not a bound volume: ${vp}`);
+            await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
+        }
+    }
+
     // ---- 1. EMPTY HANDS: the letter set down, looking into the hall ----
     await game.cmd(H, OP.PLACE, pl, -1);
     await game.frames(H, 60);
@@ -308,6 +361,36 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
     await game.frames(H, 30);
     await shot(H, 'hands_1_empty', 'nothing held (idle_empty)');
     await inHands('empty hands', 0, 'idle_empty');
+
+    // ---- 1b. A BOOK TAKEN FROM A SHELF, MID-PICKUP (the lead, 2026-12-13: never its page edges): pickup_shelf carries it in
+    // the right hand on SOCKET_Grip_R until its frame 30; shot about half way, its spine toward the eye. Set down after ----
+    {
+        // (a new game's shelves are bare: one loose book of the room is shelved first, 0.9-1.5 m up, then taken)
+        let sb = await H.evaluate(() => Module._mm_debug_shelve_for_pickup ? Module._mm_debug_shelve_for_pickup() : -2);
+        console.log(`  (shelf pickup fixture: ${sb >= 0 ? 'shelved ' + sb : sb === -3 ? 'no loose book in the room' : sb === -4 ? 'no free slot 0.8-1.8 m up in the room' : sb === -6 ? 'no loose book fits the free slot' : sb === -5 ? 'the shelving did not take' : sb})`);
+        await game.frames(H, 10);
+        if (sb < 0 && sb !== -2) sb = await H.evaluate(() => Module._mm_debug_shelved_book_near ? Module._mm_debug_shelved_book_near() : -2);
+        if (sb === -2) r.fail('no mm_debug_shelved_book_near on this build: the shelf pickup is not shot');
+        else if (sb < 0) r.fail('no shelved book 0.9 m up in the keeper\'s room: the shelf pickup is not shot');
+        else {
+            await game.standBy(H, pl, sb, centre);
+            await lookAt(H, pl, sb, 0);
+            await game.frames(H, 20);
+            await game.cmd(H, OP.GRAB, pl, sb);
+            await game.frames(H, 8);                               // (pickup_shelf: on SOCKET_Grip_R until frame 30 at 24 fps)
+            const t = await H.evaluate(() => Module._mm_debug_hands_text ? UTF8ToString(Module._mm_debug_hands_text()) : '');
+            await shot(H, 'hands_1b_pickup_shelf', 'a book taken from a shelf, mid-pickup in the right hand (SOCKET_Grip_R): its spine toward the eye');
+            if (!/SOCKET_Grip_R/.test(t)) r.fail(`mid shelf pickup, the book is not on SOCKET_Grip_R: ${t}`);
+            else r.ok('a shelf pickup carries the book on SOCKET_Grip_R (shot hands_1b_pickup_shelf)');
+            // A PICKUP INTERRUPTED (FP-17, the lead): the book dropped mid-pickup (G, still in the right hand): the hands come back
+            // to empty, not left in pickup_shelf's grip; step 2's take then checks the hold comes back
+            await game.cmd(H, OP.PLACE, pl, -1);
+            const after = await settle();
+            if (after === null || !/held -1/.test(after) || / loop (\S+)$/.exec(after)?.[1] === '-')
+              r.fail(`a pickup interrupted by a drop: the hands did not settle empty (${after})`);
+            else r.ok(`a pickup interrupted by a drop: the hands settle empty (${/ loop (\S+)$/.exec(after)?.[1]})`);
+        }
+    }
 
     // ---- 2. HOLDING ONE: a volume of the Short Key picked up ----
     const vols = [];
@@ -320,7 +403,7 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
     await lookAt(H, pl, ids['Room: Vestibule'], -1.0);
     await game.frames(H, 30);
     await shot(H, 'hands_2b_hold_one', 'one book on SOCKET_Stack (hold_s1)');
-    await inHands('holding one', 0, 'hold_s1');
+    await inHands('holding one', 0, /^hold_[dsqft]1$/);
 
     // ---- 2c. READING IT: the held reading view (round 43: art's cut-out over the world, read_hold behind it) ----
     // OPENED THE PLAYER'S WAY (design ruling, 2026-12-10: "I don't see the books opening to be read yet"): F, the "[F] read" the holding
@@ -389,6 +472,7 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
             else r.fail(`the Register of Keepers, the Eleventh is not flowed past a spread (mm_debug_reading_layout ${lay}, want 1 x 100 + more than 2 pages)`);
             await shot(H, 'reading_long_flowed', 'a long two-page book (the Register of Keepers, the Eleventh): the heading first, the text flowing left to right');
             // THE PAGE TURN (the lead, round 44): PageNext turns a page and the hands play their width's read_turn once, whole
+            await settle();                                    // (the Register's pickup over: the read hold is what turns)
             const ht = await H.evaluate(() => Module._mm_debug_hands_text ? UTF8ToString(Module._mm_debug_hands_text()) : '');
             const m = / loop (\S+)$/.exec(ht);
             const want = m ? m[1].replace('read_hold', 'read_turn') : 'read_turn';
@@ -418,7 +502,14 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
     await lookAt(H, pl, ids['Room: Vestibule'], -1.0);
     await game.frames(H, 60);
     await shot(H, 'hands_3_hold_four', 'four books, the held one over three beneath (hold_s4)');
-    await inHands('holding four', 3, 'hold_s4');
+    await inHands('holding four', 3, /^hold_[dsqft]4$/);
+    // THE SPINES TOWARD THE PLAYER (design ruling, 2026-12-13): the stack of four from the player's eye, looking down into the hands:
+    // each book's spine -- its band, its numeral, its title -- faces the camera, not its fore-edge (pages)
+    await lookAt(H, pl, ids['Room: Vestibule'], -1.35);
+    await game.frames(H, 30);
+    await shot(H, 'hands_3b_spines', 'four books held, from the eye: every spine toward the player (bands, numerals), not the page edges');
+    await lookAt(H, pl, ids['Room: Vestibule'], -1.0);
+    await game.frames(H, 20);
 
     // ---- 3b. THE SAME HANDS AT OTHER WINDOW SHAPES (the lead, 2026-12-10: the director's window is ~2000 x 786, 2.54:1; this suite
     // shot 16:9 only, the hands at its very bottom edge). The engine's lens holds the VERTICAL field (50 degrees, Hor+:
@@ -505,7 +596,101 @@ const BOOT = { timeout: 240000 };                            // (the re-cut hous
         await inHands('a mixed stack, the Register on top', 2, null);
         await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
         await inHands('the Register set down, the stack again', 1, null);
+        // FP-12 (design ruling: held books only): the Register, an authored book, wears its sharp held cover once it has streamed.
+        // Taken again alone and seen close from the eye; mm_debug_held_material says which cover was wanted and set
+        for (let k = 0; k < 4; k++) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); }
+        await game.standBy(H, pl, reg, centre);
+        await game.cmd(H, OP.GRAB, pl, reg);
+        await game.frames(H, 110);                             // (past the pickup one-shot into the two-handed hold)
+        let hm = '';
+        for (let k = 0; k < 40; k++) {                         // (up to ~4 s for the 1024 cover to stream)
+          await game.frames(H, 6);
+          hm = await H.evaluate(() => Module._mm_debug_held_material ? UTF8ToString(Module._mm_debug_held_material()) : '(none)');
+          const [w, s] = hm.split('|');
+          if (w && s === w) break;
+        }
+        await lookAt(H, pl, ids['Room: Vestibule'], -1.0);     // (as 5a's view of the held Register)
+        await game.frames(H, 30);
+        await shot(H, 'hands_5b_held_cover', 'the Register held alone, close from the eye: its sharp held cover (FP-12)');
+        const [want, set] = hm.split('|');
+        console.log(`  (FP-12 held cover: wanted "${want}", set "${set}")`);
+        if (!want) r.fail(`FP-12: no held cover published for the Register (${hm})`);
+        else if (set !== want) r.fail(`FP-12: the Register's held cover ${want} never streamed in (set "${set}")`);
+        else r.ok(`FP-12: the Register wears ${want}`);
+        await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
+        const after = await H.evaluate(() => Module._mm_debug_held_material ? UTF8ToString(Module._mm_debug_held_material()) : '');
+        if (after && after !== '|') r.fail(`FP-12: set down, the held material is still "${after}"`);
+        else r.ok('FP-12: set down, no held material stays set');
         console.log(`  (mixed stack, the hands: ${n})`);
+      }
+    }
+
+    // ---- 5c. A SCROLL ALONE, GRIPPED (FP-14, the playtest: a scroll stood on end between open palms): set everything
+    // down, take a scroll of the Vestibule's: hold_scroll, the roll on SOCKET_Scroll, in the hands ----
+    {
+      for (let k = 0; k < 6; k++) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); }
+      const sc = await game.byField0(H, 'MMItem', 'ten-classes.v1');
+      if (sc < 0) r.fail('no scroll ten-classes.v1 in the scene: the scroll grip is not checked');
+      else {
+        await game.standBy(H, pl, sc, centre);
+        await game.cmd(H, OP.GRAB, pl, sc);
+        await game.frames(H, 110);                             // (past the pickup into the hold)
+        await lookAt(H, pl, ids['Room: Vestibule'], -1.0);
+        await game.frames(H, 30);
+        await shot(H, 'hands_5c_scroll', 'a scroll alone, gripped across both hands (hold_scroll, SOCKET_Scroll)');
+        const t = await H.evaluate(() => Module._mm_debug_hands_text ? UTF8ToString(Module._mm_debug_hands_text()) : '');
+        if (!/on SOCKET_Scroll/.test(t)) r.fail(`the scroll is not on SOCKET_Scroll: ${t}`);
+        await inHands('a scroll alone', 0, 'hold_scroll');
+        await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
+      }
+    }
+
+    // ---- 5d. THE SPINE'S DECISIVE TEST (the lead and fp-art-ui, 2026-12-13: an unidentified Short Key read upside down where
+    // the identified Register read upright, under one seating; art's layers, meshes and sockets agree). One Short Key held
+    // alone, shot as it is (variant 1, unidentified) and again with its MeshRenderer variant set to 0 by debug; its pose
+    // logged. A label that flips with the variant alone is the engine's array layer sampling; one that does not is per item.
+    // Then 5e: the Register under a Short Key -- as a stand-in, which carries no rotation of its own ----
+    {
+      for (let k = 0; k < 6; k++) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); }
+      const sk = await game.byField0(H, 'MMItem', home.ids[0]);
+      const pose = () => H.evaluate(() => Module._mm_debug_held_pose ? UTF8ToString(Module._mm_debug_held_pose()) : '(no mm_debug_held_pose)');
+      const setVariant = (e, v) => H.evaluate(([e, v]) => {
+        const mr = Object.keys(COMPID).find((k) => COMPID[k][1].vis_scale !== undefined && COMPID[k][1].visible !== undefined);
+        if (!mr || COMPID[mr][1].variant === undefined) return false;
+        Module._bliss_comp_set(COMPID[mr][0], e, COMPID[mr][1].variant, v);
+        return true;
+      }, [e, v]);
+      if (sk < 0) r.fail('5d: no Short Key volume: the spine test is not run');
+      else {
+        await game.standBy(H, pl, sk, centre);
+        await game.cmd(H, OP.GRAB, pl, sk);
+        await game.frames(H, 110);
+        await lookAt(H, pl, ids['Room: Vestibule'], -1.35);
+        await game.frames(H, 30);
+        await shot(H, 'hands_5d_short_key_variant1', 'one Short Key held, as it is (variant 1, unidentified): is its spine title upright?');
+        console.log(`  (5d, as it is: ${await pose()})`);
+        const ok = await setVariant(sk, 0);
+        await game.frames(H, 30);
+        await shot(H, 'hands_5d_short_key_variant0', 'the same Short Key, the same seating, its variant set to 0 by debug: does the title flip?');
+        console.log(`  (5d, variant 0 ${ok ? 'set' : 'NOT set (no MeshRenderer variant field)'}: ${await pose()})`);
+        await setVariant(sk, 1000);
+        await game.frames(H, 10);
+        const reg2 = await game.byField0(H, 'MMItem', 'register-of-keepers-eleventh');
+        await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 30);
+        if (reg2 >= 0) {
+          await game.standBy(H, pl, reg2, centre);
+          await game.cmd(H, OP.GRAB, pl, reg2);
+          await game.frames(H, 110);
+          console.log(`  (5e, the Register held: ${await pose()})`);
+          await game.standBy(H, pl, sk, centre);
+          await game.cmd(H, OP.GRAB, pl, sk);                    // (the Register goes under it: a stand-in)
+          await game.frames(H, 110);
+          await lookAt(H, pl, ids['Room: Vestibule'], -1.35);
+          await game.frames(H, 30);
+          await shot(H, 'hands_5e_register_beneath', 'the Register as the stand-in under a held Short Key: does the Register still read upright?');
+          console.log(`  (5e, a Short Key over the Register: ${await pose()})`);
+        }
+        for (let k = 0; k < 4; k++) { await game.cmd(H, OP.PLACE, pl, -1); await game.frames(H, 20); }
       }
     }
 

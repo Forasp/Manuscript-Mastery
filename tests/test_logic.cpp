@@ -17,6 +17,7 @@
 #include "logic/calendar.h"
 #include "logic/save_version.h"
 #include "logic/slot_rules.h"
+#include "logic/spine_art.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -232,7 +233,99 @@ struct FakeFacts : Facts {
     int32_t ledger(int k) const override { return ledger_get(led, k); }
     bool holding(int it) const override { return it >= 0 && held[it]; }
     bool item_read(int it) const override { return it >= 0 && read[it]; }
+    // (the objectives' counts and places)
+    int found_n = 0, shelved_n = 0;
+    bool seen[FAKE_NAMES] = {};
+    bool door_is_open[FAKE_NAMES] = {};
+    int books_found() const override { return found_n; }
+    int books_shelved() const override { return shelved_n; }
+    bool room_seen(int r) const override { return r >= 0 && seen[r]; }
+    bool door_open(int d) const override { return d >= 0 && door_is_open[d]; }
 };
+
+// THE OBJECTIVES (design ruling, 2026-12-13): one at a time, in the data's order; the first not done is current, done when its
+// condition holds; a chain already met completes in one step; its effects parse as a puzzle's; bad data is refused
+static const char* OBJECTIVE_DATA = R"JSON({
+  "spells": [ { "id": "mark", "name": "Mark Shelf", "effect": "mark", "range": 6, "count": 0.9,
+                "upgrades": [ { "id": "mark.five", "set": { "count": 1.5 } },
+                              { "id": "mark.room", "requires": ["mark.five"], "set": { "major": true } } ] } ],
+  "objectives": [
+    { "id": "t.first-book", "tutorial": true, "text": "Pick up your first book.", "when": { "books_found": 1 } },
+    { "id": "t.first-home", "tutorial": true, "text": "Shelve the book where it belongs.", "when": { "books_shelved": 1 } },
+    { "id": "t.ten-home", "tutorial": true, "text": "Shelve ten books where they belong.", "progress": "books_shelved", "goal": 10,
+      "when": { "books_shelved": 10 }, "done_text": "Ten books home.", "effects": [ { "learn": "mark" } ] },
+    { "id": "door.x", "text": "Unlock the door to the X.", "when": { "door": "front-x", "is": "open" } },
+    { "id": "room.x", "text": "Enter the X.", "when": { "room": "x", "is": "seen" } }
+  ]
+})JSON";
+static void test_objectives() {
+    Catalog& cat = g_cat;
+    cat.clear();
+    char err[256];
+    DataFile f{ "objectives", OBJECTIVE_DATA, int32_t(std::strlen(OBJECTIVE_DATA)) };
+    const bool ok = catalog_load_all(cat, &f, 1, err);
+    CHECK(ok);
+    if (!ok) std::printf("  objectives: %s\n", err);
+    CHECK_EQ(cat.objective_count, 5);
+    const ObjectiveDef& ten = cat.objectives[2];
+    CHECK_STR(ten.id, "t.ten-home");
+    CHECK(ten.tutorial && ten.progress == OP_BOOKS_SHELVED && ten.goal == 10);
+    CHECK(ten.effect_count == 1 && ten.effects[0].kind == FX_LEARN && uint32_t(ten.effects[0].target) == fact_hash("mark"));
+    CHECK(!cat.objectives[3].tutorial && cat.find_objective_hash(fact_hash("room.x")) == 4);
+    const int mi = cat.spellbook.find_spell("mark");
+    CHECK(mi >= 0 && cat.spellbook.spells[mi].effect == SE_MARK && cat.spellbook.spells[mi].verb < 0);   // an ability: taught
+    CHECK(mi >= 0 && cat.spellbook.spells[mi].base.count == 900);                                       // 3 ft, in milli-metres
+    // the walk through them
+    auto* facts = new FakeFacts;
+    facts->names = &cat.names;
+    int32_t done[8] = {};
+    int out[8];
+    CHECK_EQ(objective_first_open(cat, done, 8), 0);
+    CHECK_EQ(objectives_advance(cat, *facts, done, 8, out, 8), 0);          // nothing done yet
+    facts->found_n = 1;
+    CHECK_EQ(objectives_advance(cat, *facts, done, 8, out, 8), 1);
+    CHECK_EQ(out[0], 0);
+    CHECK_EQ(objective_first_open(cat, done, 8), 1);
+    facts->shelved_n = 9;
+    CHECK_EQ(objectives_advance(cat, *facts, done, 8, out, 8), 1);          // the first home; nine are not ten
+    CHECK_EQ(objective_first_open(cat, done, 8), 2);
+    facts->shelved_n = 10;
+    facts->seen[cat.names.find("x")] = true;                                 // the room is seen before its door counts:
+    CHECK_EQ(objectives_advance(cat, *facts, done, 8, out, 8), 1);          // one at a time, in order (the door waits)
+    CHECK_EQ(out[0], 2);
+    CHECK_EQ(objective_first_open(cat, done, 8), 3);
+    facts->door_is_open[cat.names.find("front-x")] = true;
+    CHECK_EQ(objectives_advance(cat, *facts, done, 8, out, 8), 2);          // the door, then the room already seen: a chain
+    CHECK(out[0] == 3 && out[1] == 4);
+    CHECK_EQ(objective_first_open(cat, done, 8), -1);
+    CHECK_EQ(objectives_advance(cat, *facts, done, 8, out, 8), 0);
+    // a save from before them, every condition met: caught up in one step, in order; or `max` at a time
+    int32_t fresh[8] = {};
+    CHECK_EQ(objectives_advance(cat, *facts, fresh, 8, out, 2), 2);
+    CHECK(out[0] == 0 && out[1] == 1);
+    CHECK_EQ(objectives_advance(cat, *facts, fresh, 8, out, 8), 3);
+    // reordered data keeps what was done (by id), and a full record records no more
+    int32_t full[2] = {};
+    CHECK_EQ(objectives_advance(cat, *facts, full, 2, out, 8), 2);
+    CHECK_EQ(objective_first_open(cat, full, 2), 2);
+    delete facts;
+    // bad data is refused, with its reason
+    const char* bad[] = {
+        R"({"objectives": [ { "id": "a", "when": { "books_found": 1 } } ]})",                                  // no text
+        R"({"objectives": [ { "id": "a", "text": "A." } ]})",                                                 // no when
+        R"({"objectives": [ { "id": "a", "text": "A.", "progress": "books_shelved", "when": true } ]})",      // no goal
+        R"({"objectives": [ { "id": "a", "text": "A.", "when": { "door": "d" } } ]})",                       // door without is:open
+        R"({"objectives": [ { "id": "a", "text": "A.", "when": true }, { "id": "a", "text": "B.", "when": true } ]})",   // twice
+    };
+    for (const char* b : bad) {
+        Catalog& c2 = cat;
+        c2.clear();
+        DataFile bf{ "bad", b, int32_t(std::strlen(b)) };
+        char e2[256];
+        CHECK(!catalog_load_all(c2, &bf, 1, e2));
+    }
+    cat.clear();
+}
 
 // A ROOM FILE OF MEGABYTES (2026-11-28: the 18k-volume re-cut's room files overflowed the parse
 // arenas at ~650 KB and the import loaded no items). json_measure's bounds hold, and a 5 MB books
@@ -542,6 +635,116 @@ static void test_edge_hint() {
 }
 
 // ---- the shipped data -------------------------------------------------------------------------
+// THE SHIPPED OBJECTIVES (project/data/objectives.json, over the shipped catalogue test_shipped_data loads): the tutorial
+// first, in the director's order, the tenth book teaching Mark Shelf; every door and room an objective names is the house's
+static void test_shipped_objectives() {
+    const Catalog& cat = g_cat;
+    CHECK(cat.objective_count >= 3);
+    if (cat.objective_count < 3) return;
+    CHECK_STR(cat.objectives[0].id, "tutorial.first-book");
+    CHECK_STR(cat.objectives[1].id, "tutorial.first-home");
+    CHECK_STR(cat.objectives[2].id, "tutorial.ten-home");
+    CHECK(cat.objective_count > 3 && !std::strcmp(cat.objectives[3].id, "tutorial.mark-shelf"));   // (design ruling: right after it)
+    for (int i = 0; i < 4 && i < cat.objective_count; ++i) CHECK(cat.objectives[i].tutorial);
+    const ObjectiveDef& ten = cat.objectives[2];
+    CHECK(ten.progress == OP_BOOKS_SHELVED && ten.goal == 10);
+    bool teaches_mark = false;
+    for (int k = 0; k < ten.effect_count; ++k) teaches_mark = teaches_mark || (ten.effects[k].kind == FX_LEARN && uint32_t(ten.effects[k].target) == fact_hash("mark"));
+    CHECK(teaches_mark);
+    const int mi = cat.spellbook.find_spell("mark");
+    CHECK(mi >= 0);
+    if (mi >= 0) {
+        const SpellDef& m = cat.spellbook.spells[mi];
+        CHECK(m.effect == SE_MARK && m.verb < 0 && m.object < 0);           // an ability, never composed
+        CHECK(m.base.count == 900 && m.base.cost.n == 0);                   // 3 ft, free to cast
+        // the reach: 5 ft, 10 ft, the whole room, then (very dear) the whole bookcase, each after the last (the director's prices:
+        // 8 and 15 teja, 2 pamor; the bookcase 6 pamor, game core's proposal)
+        CHECK_EQ(m.upgrade_count, 4);
+        if (m.upgrade_count == 4) {
+            CHECK(m.upgrades[0].count == 1500 && m.upgrades[1].count == 3000 && m.upgrades[2].major == 1);
+            CHECK(m.upgrades[1].needs[0] == 0 && m.upgrades[2].needs[0] == 1 && m.upgrades[3].needs[0] == 2);
+            CHECK(!std::strcmp(m.upgrades[3].id, "mark.case"));
+            CHECK(m.upgrades[0].cost.n == 1 && m.upgrades[0].cost.amount[0] == 8 && m.upgrades[1].cost.amount[0] == 15);
+            CHECK(m.upgrades[2].cost.n == 1 && m.upgrades[2].cost.amount[0] == 2 && m.upgrades[3].cost.amount[0] == 6);
+        }
+    }
+    // every door and room named is one the house has, and every objective's text is short (the HUD's one line)
+    int doors = 0, rooms = 0;
+    for (int i = 0; i < cat.objective_count; ++i) {
+        const ObjectiveDef& o = cat.objectives[i];
+        CHECK(std::strlen(o.text) <= 60);
+        std::vector<int> stack{ o.when };
+        while (!stack.empty()) {
+            const int ni = stack.back();
+            stack.pop_back();
+            if (ni < 0 || ni >= cat.conds.node_count) continue;
+            const CondNode& n = cat.conds.nodes[ni];
+            if (n.op == C_ALL || n.op == C_ANY || n.op == C_NOT || n.op == C_COUNT)
+                for (int k = 0; k < n.kid_count; ++k) stack.push_back(cat.conds.kids[n.first_kid + k]);
+            if (n.op == C_DOOR_OPEN) {
+                ++doors;
+                const bool known = cat.find_door_hash(fact_hash(cat.names.at(n.a))) >= 0;
+                if (!known) std::printf("  objective %s: no door %s\n", o.id, cat.names.at(n.a));
+                CHECK(known);
+            }
+            if (n.op == C_ROOM_SEEN) {
+                ++rooms;
+                const bool known = cat.find_room_name(n.a) >= 0;
+                if (!known) std::printf("  objective %s: no room %s\n", o.id, cat.names.at(n.a));
+                CHECK(known);
+            }
+        }
+    }
+    std::printf("  shipped objectives: %d (%d doors, %d rooms named)\n", cat.objective_count, doors, rooms);
+    CHECK(rooms >= 25 && doors == 1);                              // (design ruling: room entries only; the outer door is the finale's)
+}
+
+// EVERY HELD BOOK'S SPINE UPRIGHT (design ruling, 2026-12-13): each book art ships -- the authored books of cover_variants.json, the
+// volumes of binding_variants.json -- has a held turn in logic/spine_art.h's table (a new mesh or material family fails
+// here until its spine art's direction is entered); and the table's own known cases
+static void test_spine_turns() {
+    // (one seating for every book: front cover up, spine to the player, head left -- fp-art-ui, the lead 2026-12-13)
+    // (one seating, from the shelf's known-good pose: head to the player's left, front cover up -- the lead, fp-art-ui)
+    CHECK(spine_turn("SM_Book_Quarto", "SM_Book_Quarto_covers_vestibule_hero") == SPINE_ACROSS);   // the Register
+    CHECK(spine_turn("SM_Book_Octavo", "SM_Book_Octavo_covers_vestibule") == SPINE_ACROSS);        // a Short Key
+    CHECK(spine_turn("SM_Vol_Octavo_28", "bind_reading-room") == SPINE_ACROSS);
+    CHECK(spine_turn("SM_Doc_LetterOfAppointment", "") == SPINE_FLAT);
+    CHECK(spine_turn("SM_Chair", "x") == SPINE_UNKNOWN);
+    const std::string assets = std::string(MM_DATA_DIR) + "/../assets/";
+    auto read = [](const std::string& p) { std::string s; if (FILE* f = std::fopen(p.c_str(), "rb")) { char b[65536]; size_t k; while ((k = std::fread(b, 1, sizeof(b), f)) > 0) s.append(b, k); std::fclose(f); } return s; };
+    int books = 0, unknown = 0;
+    {
+        const std::string text = read(assets + "cover_variants.json");
+        int32_t nv = 0, ns = 0;
+        json_measure(text.c_str(), int32_t(text.size()), &nv, &ns);
+        std::vector<JVal> vals(size_t(nv > 0 ? nv : 1)); std::vector<char> strs(size_t(ns > 0 ? ns : 1));
+        JDoc d; d.vals = vals.data(); d.cap = nv; d.strs = strs.data(); d.str_cap = ns;
+        CHECK(!text.empty() && json_parse(d, text.c_str(), int32_t(text.size())));
+        for (const JVal* b = d.first(d.get(d.at(d.root), "books")); b; b = d.next(b)) {
+            ++books;
+            if (spine_turn(d.str(b, "mesh"), d.str(b, "material")) == SPINE_UNKNOWN && unknown++ < 5)
+                std::printf("  spine: %s (%s, %s) has no held turn\n", b->key, d.str(b, "mesh"), d.str(b, "material"));
+        }
+    }
+    {
+        const std::string text = read(assets + "binding_variants.json");
+        int32_t nv = 0, ns = 0;
+        json_measure(text.c_str(), int32_t(text.size()), &nv, &ns);
+        std::vector<JVal> vals(size_t(nv > 0 ? nv : 1)); std::vector<char> strs(size_t(ns > 0 ? ns : 1));
+        JDoc d; d.vals = vals.data(); d.cap = nv; d.strs = strs.data(); d.str_cap = ns;
+        CHECK(!text.empty() && json_parse(d, text.c_str(), int32_t(text.size())));
+        for (const JVal* w = d.first(d.get(d.at(d.root), "works")); w; w = d.next(w))
+            for (const JVal* v = d.first(d.get(w, "volumes")); v; v = d.next(v)) {
+                ++books;
+                if (spine_turn(d.str(v, "mesh"), d.str(w, "material")) == SPINE_UNKNOWN && unknown++ < 5)
+                    std::printf("  spine: %s (%s, %s) has no held turn\n", d.str(v, "id"), d.str(v, "mesh"), d.str(w, "material"));
+            }
+    }
+    std::printf("  spine turns: %d books walked, %d with no held turn\n", books, unknown);
+    CHECK(books > 30000);
+    CHECK_EQ(unknown, 0);
+}
+
 static void test_shipped_data() {
     namespace fs = std::filesystem;
     std::error_code ec;
@@ -1384,7 +1587,10 @@ int main() {
     test_curses();
     test_rooms_forbidden();
     test_edge_hint();
+    test_objectives();
+    test_spine_turns();
     test_shipped_data();
+    test_shipped_objectives();
     g_fail += test_audio_rules(&g_checks);   // tests/test_audio.cpp: the sound player's rules
     std::printf("mm_tests: %d checks, %d failed\n", g_checks, g_fail);
     return g_fail;

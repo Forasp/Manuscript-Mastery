@@ -2,6 +2,10 @@
 """Pre-push scan: no personal data, local paths, agent folders or secrets in what is pushed.
 
 Usage:  python -I prepush_scan.py <repo-root> [--deny FILE] [--rev REV] [--allow FILE]
+                                   [--changed A..B | --pre-push]
+  --changed A..B   scan only files added or changed between A and B (fast; for hooks)
+  --pre-push       read git's pre-push lines from stdin and scan each pushed range
+                   (a new branch is compared with origin/main)
 
 Exit 0 = clean; 1 = findings; 2 = usage/IO error. Output masks every match.
 
@@ -48,6 +52,18 @@ def mask(s):
 
 def git(root, *a):
     return subprocess.run(['git', '-C', root, *a], capture_output=True, check=True).stdout
+
+
+ZERO = '0' * 40
+
+
+def changed_files(root, ranges):
+    out = set()
+    for a, b_ in ranges:
+        if a == ZERO:   # a new branch: compare with where it left main
+            a = git(root, 'merge-base', b_, 'origin/main').decode().strip()
+        out |= set(git(root, 'diff', '--name-only', '-z', '--diff-filter=ACMR', a, b_).decode('utf8').split('\0'))
+    return sorted(p for p in out if p)
 
 
 def files(root, rev):
@@ -120,6 +136,10 @@ def main():
     ap.add_argument('--rev')
     ap.add_argument('--deny', default=os.path.expanduser('~/.config/mm-prepush/deny.txt'))
     ap.add_argument('--allow', default=os.path.expanduser('~/.config/mm-prepush/allow.tsv'))
+    ap.add_argument('--changed')
+    ap.add_argument('--pre-push', action='store_true')
+    ap.add_argument('--dir', action='store_true',
+                    help='scan every file under root as a plain directory (no git), such as a built web bundle')
     a = ap.parse_args()
     pats = [(re.compile(p.encode()), k) for p, k in GENERIC]
     bin_personal = []   # case-sensitive copies for binary data (case-insensitive short words match noise)
@@ -137,8 +157,25 @@ def main():
             if '\t' in line:
                 g, r = line.rstrip('\n').split('\t', 1); allow.append((g, re.compile(r.encode(), re.I)))
 
+    only = None
+    if a.dir:
+        only = sorted(os.path.relpath(os.path.join(d, f), a.root).replace(os.sep, '/')
+                      for d, _, fs in os.walk(a.root) for f in fs)
+    elif a.changed:
+        x, y = a.changed.split('..', 1)
+        only = changed_files(a.root, [(x, y)])
+    elif a.pre_push:
+        rng = []
+        for line in sys.stdin.read().splitlines():
+            parts = line.split()
+            if len(parts) == 4 and parts[1] != ZERO:   # (a deleted branch pushes nothing)
+                rng.append((parts[3], parts[1]))
+        only = changed_files(a.root, rng)
+    if only is not None:
+        a.rev = None
+        print(f'scanning {len(only)} {"" if a.dir else "changed "}file(s)')
     hits = 0
-    for p in files(a.root, a.rev):
+    for p in (only if only is not None else files(a.root, a.rev)):
         if p == 'tools/prepush_scan.py':
             continue   # its own patterns would match themselves
         low = p.lower()
@@ -159,6 +196,9 @@ def main():
         else:
             blobs, where = meta_strings(ext, b), 'META'
             if blobs is None:
+                if a.dir:
+                    continue   # an opaque built file (a pack, the wasm): its members were scanned
+                               # in the source tree, and a short name matches compressed bytes
                 blobs, where = [b[:262144]], 'RAW'
         use = pats if where == 'TEXT' else [x for x in pats if x[1] != 'personal'] + bin_personal
         for blob in blobs:
@@ -171,6 +211,20 @@ def main():
                     print(f'{where:6} {p}:{line}  [{kind}] {mask(s.decode("utf8", "replace"))}')
                     hits += 1
                     break  # one hit per pattern per blob is enough
+    # .blend files: the canonical clean check (tools/blend_clean.py), local working tree only.
+    # LFS pointers (a checkout without LFS, such as CI) cannot be checked and are skipped.
+    bc = os.path.join(a.root, 'tools', 'blend_clean.py')
+    if not a.rev and os.path.isfile(bc):
+        blends = [os.path.join(a.root, p) for p in (only if only is not None else files(a.root, None))
+                  if p.lower().endswith('.blend') and os.path.isfile(os.path.join(a.root, p))]
+        real = [f for f in blends if not open(f, 'rb').read(40).startswith(b'version https://git-lfs')]
+        if real:
+            r = subprocess.run([sys.executable, '-I', bc, '--check', *real], capture_output=True, text=True)
+            for line in r.stdout.splitlines():
+                if line.startswith('LEAK'):
+                    print('BLEND  ' + line[5:].strip() + '  (run: python tools/blend_clean.py <file>)'); hits += 1
+        if len(real) < len(blends):
+            print(f'WARN   {len(blends) - len(real)} .blend file(s) are LFS pointers: not checked')
     print(f'\n{hits} finding(s)')
     return 1 if hits else 0
 

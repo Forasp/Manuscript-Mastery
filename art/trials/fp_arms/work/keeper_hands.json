@@ -58,6 +58,11 @@
  "sockets": {
   "SOCKET_Stack": "hand_L",
   "SOCKET_Stack_L": "hand_L",
+  "SOCKET_Stack_D": "hand_L",
+  "SOCKET_Stack_Q": "hand_L",
+  "SOCKET_Stack_F": "hand_L",
+  "SOCKET_Stack_T": "hand_L",
+  "SOCKET_Scroll": "hand_L",
   "SOCKET_Letter": "hand_R",
   "SOCKET_Book": "hand_R",
   "SOCKET_Grip_R": "middle_02_R",
@@ -76,6 +81,26 @@
    "thickness": 0.028,
    "width": 0.26,
    "depth": 0.36
+  },
+  "d": {
+   "thickness": 0.028,
+   "width": 0.105,
+   "depth": 0.17
+  },
+  "q": {
+   "thickness": 0.028,
+   "width": 0.235,
+   "depth": 0.3
+  },
+  "f": {
+   "thickness": 0.028,
+   "width": 0.29,
+   "depth": 0.42
+  },
+  "t": {
+   "thickness": 0.03,
+   "width": 0.14,
+   "depth": 0.2
   }
  },
  "clips": {
@@ -91,56 +116,175 @@
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 1 octavo or duodecimo book(s) on SOCKET_Stack"
+   "use": "a stack of 1 octavo(s) on SOCKET_Stack"
   },
   "hold_s2": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 2 octavo or duodecimo book(s) on SOCKET_Stack"
+   "use": "a stack of 2 octavo(s) on SOCKET_Stack"
   },
   "hold_s3": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 3 octavo or duodecimo book(s) on SOCKET_Stack"
+   "use": "a stack of 3 octavo(s) on SOCKET_Stack"
   },
   "hold_s4": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 4 octavo or duodecimo book(s) on SOCKET_Stack"
+   "use": "a stack of 4 octavo(s) on SOCKET_Stack"
   },
   "hold_l1": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 1 quarto or folio book(s) on SOCKET_Stack"
+   "use": "a stack of 1 quarto or folio (the one large hold, before the per-form holds)(s) on SOCKET_Stack_L"
   },
   "hold_l2": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 2 quarto or folio book(s) on SOCKET_Stack"
+   "use": "a stack of 2 quarto or folio (the one large hold, before the per-form holds)(s) on SOCKET_Stack_L"
   },
   "hold_l3": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 3 quarto or folio book(s) on SOCKET_Stack"
+   "use": "a stack of 3 quarto or folio (the one large hold, before the per-form holds)(s) on SOCKET_Stack_L"
   },
   "hold_l4": {
    "frames": 72,
    "seconds": 3.0,
    "loop": true,
    "events": {},
-   "use": "a stack of 4 quarto or folio book(s) on SOCKET_Stack"
+   "use": "a stack of 4 quarto or folio (the one large hold, before the per-form holds)(s) on SOCKET_Stack_L"
+  },
+  "hold_d1": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 1 duodecimo(s) on SOCKET_Stack_D (NEW, FP-14)"
+  },
+  "hold_d2": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 2 duodecimo(s) on SOCKET_Stack_D (NEW, FP-14)"
+  },
+  "hold_d3": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 3 duodecimo(s) on SOCKET_Stack_D (NEW, FP-14)"
+  },
+  "hold_d4": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 4 duodecimo(s) on SOCKET_Stack_D (NEW, FP-14)"
+  },
+  "hold_q1": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 1 quarto(s) on SOCKET_Stack_Q (NEW, FP-14)"
+  },
+  "hold_q2": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 2 quarto(s) on SOCKET_Stack_Q (NEW, FP-14)"
+  },
+  "hold_q3": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 3 quarto(s) on SOCKET_Stack_Q (NEW, FP-14)"
+  },
+  "hold_q4": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 4 quarto(s) on SOCKET_Stack_Q (NEW, FP-14)"
+  },
+  "hold_f1": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 1 folio(s) on SOCKET_Stack_F (NEW, FP-14)"
+  },
+  "hold_f2": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 2 folio(s) on SOCKET_Stack_F (NEW, FP-14)"
+  },
+  "hold_f3": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 3 folio(s) on SOCKET_Stack_F (NEW, FP-14)"
+  },
+  "hold_f4": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 4 folio(s) on SOCKET_Stack_F (NEW, FP-14)"
+  },
+  "hold_t1": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 1 tablet(s) on SOCKET_Stack_T (NEW, FP-14)"
+  },
+  "hold_t2": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 2 tablet(s) on SOCKET_Stack_T (NEW, FP-14)"
+  },
+  "hold_t3": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 3 tablet(s) on SOCKET_Stack_T (NEW, FP-14)"
+  },
+  "hold_t4": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "a stack of 4 tablet(s) on SOCKET_Stack_T (NEW, FP-14)"
+  },
+  "hold_scroll": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": true,
+   "events": {},
+   "use": "NEW (FP-14): a scroll lying across both hands on SOCKET_Scroll"
   },
   "hold_letter": {
    "frames": 72,
@@ -240,28 +384,98 @@
    "seconds": 2.04,
    "loop": true,
    "events": {},
-   "use": "NEW: walking while holding a small-book stack (any count): play instead of hold_sN"
+   "use": "walking while holding a stack of octavos (any count): play instead of hold_sN"
   },
   "sprint_s": {
    "frames": 33,
    "seconds": 1.38,
    "loop": true,
    "events": {},
-   "use": "NEW: sprinting while holding a small-book stack (any count)"
+   "use": "sprinting while holding a stack of octavos (any count)"
   },
   "walk_l": {
    "frames": 49,
    "seconds": 2.04,
    "loop": true,
    "events": {},
-   "use": "NEW: walking while holding a large-book stack (any count): play instead of hold_lN"
+   "use": "walking while holding a stack of quarto or folio (the one large hold, before the per-form holds)s (any count): play instead of hold_lN"
   },
   "sprint_l": {
    "frames": 33,
    "seconds": 1.38,
    "loop": true,
    "events": {},
-   "use": "NEW: sprinting while holding a large-book stack (any count)"
+   "use": "sprinting while holding a stack of quarto or folio (the one large hold, before the per-form holds)s (any count)"
+  },
+  "walk_d": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "walking while holding a stack of duodecimos (any count): play instead of hold_dN"
+  },
+  "sprint_d": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "sprinting while holding a stack of duodecimos (any count)"
+  },
+  "walk_q": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "walking while holding a stack of quartos (any count): play instead of hold_qN"
+  },
+  "sprint_q": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "sprinting while holding a stack of quartos (any count)"
+  },
+  "walk_f": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "walking while holding a stack of folios (any count): play instead of hold_fN"
+  },
+  "sprint_f": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "sprinting while holding a stack of folios (any count)"
+  },
+  "walk_t": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "walking while holding a stack of tablets (any count): play instead of hold_tN"
+  },
+  "sprint_t": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "sprinting while holding a stack of tablets (any count)"
+  },
+  "walk_scroll": {
+   "frames": 49,
+   "seconds": 2.04,
+   "loop": true,
+   "events": {},
+   "use": "NEW (FP-14): walking with a scroll: play instead of hold_scroll"
+  },
+  "sprint_scroll": {
+   "frames": 33,
+   "seconds": 1.38,
+   "loop": true,
+   "events": {},
+   "use": "NEW (FP-14): sprinting with a scroll"
   },
   "read_turn": {
    "frames": 30,

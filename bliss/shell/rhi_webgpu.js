@@ -815,6 +815,7 @@ const BlissWebGPU = (() => {
   function landTex(mat, slot, t, bytes) {
     const old = mat.tex[slot];
     mat.tex[slot] = t; mat.bytes[slot] = bytes; mat.version++;
+    if (mat.done) mat.done.add(slot);
     if (old && old !== t) S.device.queue.onSubmittedWorkDone().then(() => old.destroy());
   }
   function setMaterial(name, def, images, opts) {
@@ -822,7 +823,8 @@ const BlissWebGPU = (() => {
     const prev = S.materials.get(name);
     const keep = !!(opts && opts.keep && prev && images);
     const mat = { name, def: def || {}, tex: keep ? { ...prev.tex } : {}, bytes: keep ? { ...prev.bytes } : {},
-                  maxDim: (opts && opts.maxDim) | 0, maxDimSlot: (opts && opts.maxDimSlot) || {}, version: (prev ? prev.version : 0) + 1 };
+                  maxDim: (opts && opts.maxDim) | 0, maxDimSlot: (opts && opts.maxDimSlot) || {}, version: (prev ? prev.version : 0) + 1,
+                  want: new Set(), done: new Set() };             // the slots given maps, and those settled (materialReady)
     if (keep && prev.layers) mat.layers = { ...prev.layers };
     if (keep && prev.baseLayers) mat.baseLayers = prev.baseLayers;
     S.materials.set(name, mat);
@@ -830,12 +832,14 @@ const BlissWebGPU = (() => {
     for (const slot of ['base', 'normal', 'orm', 'emissive']) {
       const src = images && images[slot];
       if (!src) continue;
+      mat.want.add(slot);
+      const settle = () => mat.done.add(slot);            // a map that failed counts as settled: it will not come
       Promise.resolve(src).then(img => {
-        if (Array.isArray(img)) return setMaterialLayers(mat, name, slot, img);
-        if (!img) return;                                 // (kept: the old one stays)
+        if (Array.isArray(img)) return setMaterialLayers(mat, name, slot, img).then(settle, settle);
+        if (!img) { settle(); return; }                   // (kept: the old one stays)
         if (S.materials.get(name) !== mat || !S.device) { closeImg(img); return; }
         const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight;
-        if (!w || !h) { closeImg(img); return; }
+        if (!w || !h) { closeImg(img); settle(); return; }
         const full = texSize(w, h, 1, mipLevels(w, h));
         uploadJob(() => { try {
           if (S.materials.get(name) !== mat) return;          // replaced while it waited
@@ -848,9 +852,22 @@ const BlissWebGPU = (() => {
           const d = dropTop(t, w, h, 1, levels, dropFor(w, h, slotDim(mat, slot)));
           landTex(mat, slot, packable(d.w, d.h, d.levels) ? packTex(d.t) : d.t, texSize(d.w, d.h, 1, d.levels));
         } finally { closeImg(img); } }, full);
-      }).catch(() => {});
+      }).catch(settle);
     }
     return mat;
+  }
+  // ITS MAPS ARE IN (FP-12, 2026-12-13; world_material_ready): every map the last setMaterial was given has landed
+  // (or failed for good). A material whose .bmat names no maps is in as soon as it is defined; one defined without
+  // its maps yet (rhi_lighting's lazy load: its colours first) is not.
+  const MAP_KEYS = ['base', 'normal', 'orm', 'emissive'];
+  function materialReady(name) {
+    const m = S.materials && S.materials.get(name);
+    if (!m) return false;
+    const d = m.def || {};
+    if (!MAP_KEYS.some(k => d[k + '_map'] || (Array.isArray(d[k + '_maps']) && d[k + '_maps'].length))) return true;
+    if (!m.want || !m.want.size) return false;
+    for (const sl of m.want) if (!m.done.has(sl)) return false;
+    return true;
   }
   // VARIANTS: several images as the layers of one 2D-array texture (the first one's size;
   // the rest are scaled to it), each layer with its own mip chain. An object picks its layer
@@ -1536,7 +1553,7 @@ const BlissWebGPU = (() => {
     c('webgpu.uploads', () => UQ.jobs.slice(UQ.head)); c('webgpu.qsPool', () => S.qsPool);
   }
   return { init, registerMesh, resize, render, setGpuTiming, beginGpuFrame, setSky,
-           setMaterial, removeMaterial, material, materialNames, texBytes, materialBytes,
+           setMaterial, removeMaterial, material, materialNames, texBytes, materialBytes, materialReady,
            releaseMeshTexture, setMeshTexture, shareMeshTexture, meshTexStats,
            get lastModel() { return S.lastModel || null; },
            // a registered mesh's bounds (bc centre, br radius, bh half sizes), or null; read-only
