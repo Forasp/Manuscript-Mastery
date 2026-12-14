@@ -286,7 +286,23 @@ static void go_to(int e) {
     if (len > 0.01f) { dx /= len; dz /= len; } else { dz = -1; }
     // its floor: the storey (3 m each: a gallery, a loft, a landing of the Long Stair) it stands on
     const float y = X(e, 1) > 2.6f ? 3.0f * std::floor((X(e, 1) + 0.4f) / 3.0f) : 0.0f;
-    put_player3(ex + dx * 0.9f, y, ez + dz * 0.9f);
+    // A CLEAR SPOT (an idle keeper now gets the ground check every tick, and one set inside a bookcase climbs out onto
+    // its top -- the slice's 78 "out of reach" on the idle-gravity branch): 0.9 m off toward the room's centre as before,
+    // unless the keeper's body would stand in something there; then the other way, then either side
+    auto clear = [&](float px, float pz) {
+        for (float h : { 0.4f, 1.0f, 1.6f })
+            if (physics().overlaps_static(Vec3fp{ milli_fp(mu(px)), milli_fp(mu(y + h)), milli_fp(mu(pz)) }, milli_fp(mu(0.28f)))) return false;
+        return true;
+    };
+    const float cand[4][2] = { { dx, dz }, { -dx, -dz }, { -dz, dx }, { dz, -dx } };
+    int pick = 0;
+    while (pick < 4 && !clear(ex + cand[pick][0] * 0.9f, ez + cand[pick][1] * 0.9f)) ++pick;
+    static int told = 0;
+    if (pick > 0 && told++ < 30)
+        std::printf("  (go_to %s: 0.9 m toward the room's centre is inside something at height %.1f; %s)\n", object_name(e), y,
+                    pick < 4 ? (pick == 1 ? "the other way is clear" : "a side is clear") : "nowhere clear: the old spot");
+    if (pick >= 4) pick = 0;
+    put_player3(ex + cand[pick][0] * 0.9f, y, ez + cand[pick][1] * 0.9f);
 }
 static void use(int e) { go_to(e); game::world_cmd_game(OP_GRAB, g_pl, e, 0, 0, 0); ticks(1); }
 // a dropped thing set on the floor at the keeper's feet: where a drop lands depends on what the room has near the hand
@@ -3892,6 +3908,16 @@ int main() {
         CHECK_EQ(shelve_room("map-gallery"), 0);
         CHECK_EQ(room_pct("map-gallery"), 100);
         through("Map Gallery Loft Ladder (foot)");
+        {   // (the ladder's top: where the keeper arrives, and what is under it -- the idle-gravity gate found the keeper
+            //  under 2.8 m here, the first time a keeper standing still there gets the ground check)
+            const int top = E("Map Gallery Loft Ladder (top)");
+            game::WorldPhysHit under{};
+            const bool floor = game::world_phys_raycast(Vec3fp{ milli_fp(mu(X(g_pl, 0))), milli_fp(mu(X(g_pl, 1) + 0.5f)), milli_fp(mu(X(g_pl, 2))) },
+                                                        Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(6.0f)), 1u, &under, -1);
+            std::printf("  (the loft ladder: the keeper at %.2f %.2f %.2f; the top door at %.2f %.2f %.2f; the floor under the keeper %s %.2f m down)\n",
+                        X(g_pl, 0), X(g_pl, 1), X(g_pl, 2), top >= 0 ? X(top, 0) : 0.f, top >= 0 ? X(top, 1) : 0.f, top >= 0 ? X(top, 2) : 0.f,
+                        floor ? "found" : "NOT found within 6 m:", floor ? float(fp_milli(under.t)) / 1000.f / UNITS_PER_METRE - 0.5f : 6.f);
+        }
         CHECK(X(g_pl, 1) > 2.8f);
         through("Map Gallery Loft Ladder (top)");
         CHECK(X(g_pl, 1) < 0.3f);
