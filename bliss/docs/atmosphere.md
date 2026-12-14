@@ -81,7 +81,7 @@ its own sim, from its own clock and geometry, never from pixels. Range: up to th
 `shadow_distance`, and indoors to the drawn room's far side (`docs/lighting.md` ▸ Big rooms).
 
 Cost: `gpu.shafts`. `tests/perf_beam.js` read 0.25 ms at 1920 × 1080 with 24 steps in the
-furnished hall fixture on an RTX 5070 Ti laptop GPU (the Beams table below). Fewer steps cost
+furnished hall fixture on a mid-to-high-end laptop GPU (the Beams table below). Fewer steps cost
 less; `lighting.shaft_steps: 0` turns shafts (and beams) off.
 
 ### Beams — a spot light's cone in the air
@@ -125,7 +125,7 @@ Cost: per beam, the march's steps over the half-resolution pixels the beam's rea
 with one cube-shadow tap; the GPU timing is `gpu.shafts`. **Measured 2026-11-26**
 (`tests/perf_beam.js`, two runs):
 - the setup: the furnished hall fixture (`bighall`: 3,000 props, 60 lights), 1920 × 1080, Edge,
-  RTX 5070 Ti laptop GPU, `shaft_steps` 24;
+  a mid-to-high-end laptop GPU, `shaft_steps` 24;
 - eight shadowed SpotLights hang down the view at 3.6 m. They are lit in every row; only how many
   have `beam` 2000 changes.
 

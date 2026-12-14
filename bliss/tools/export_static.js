@@ -225,7 +225,19 @@ async function exportStatic({ project, engineDir, out, zip = null, packMb = null
       }
     }
     // 3. THE RUNTIME
-    for (const f of RUNTIME) fs.copyFileSync(path.join(eng, f), path.join(stage, f));
+    // THE PUBLIC RUNTIME (CMake BLISS_PUBLIC; docs/shipping.md > The public build): when the build made
+    // one (<engine-dir>/public/bliss.js + .wasm, without the state-writing exports), it is what ships;
+    // the publish above ran on the full engine beside it, which the node tools need
+    const pubRt = path.join(eng, 'public');
+    const fromPublic = f => (f === 'bliss.js' || f === 'bliss.wasm') && fs.existsSync(path.join(pubRt, 'bliss.wasm')) &&
+                            fs.existsSync(path.join(pubRt, 'bliss.js'));
+    for (const f of RUNTIME) fs.copyFileSync(path.join(fromPublic(f) ? pubRt : eng, f), path.join(stage, f));
+    if (fromPublic('bliss.wasm')) {
+      const { check } = require('./check_public_exports.js');
+      const { problems } = check(path.join(stage, 'bliss.wasm'));
+      if (problems.length) throw new Error('export: public/bliss.wasm is not a public runtime: ' + problems.join('; '));
+      log('  the public runtime ships (public/bliss.js, public/bliss.wasm): no state-writing exports');
+    }
     if (fs.existsSync(path.join(eng, DATA_PACK))) fs.copyFileSync(path.join(eng, DATA_PACK), path.join(stage, DATA_PACK));
     // the build's copy (a shipping build's is minified), else the engine's source
     fs.copyFileSync(fs.existsSync(path.join(eng, 'static_fetch.js')) ? path.join(eng, 'static_fetch.js') : path.join(REPO, 'shell', 'static_fetch.js'),

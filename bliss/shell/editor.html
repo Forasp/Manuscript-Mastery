@@ -1312,10 +1312,10 @@ function menuAction(act) {
   else if (act === 'about') { toast('Bliss Engine editor shell — interface proof build'); }
   else if (act === 'selall') { selectAllObjects(); }
   else if (act === 'selnone') { Module._bliss_select_clear(); pollSelection(true); }
-  else if (act === 'nethost') { netHost(prompt('Room code to host:', 'family') || ''); }
-  else if (act === 'netjoin') { netJoin(prompt('Room code to join:', 'family') || ''); }
+  else if (act === 'nethost') { netHost(prompt('Room code to host:', 'room') || ''); }
+  else if (act === 'netjoin') { netJoin(prompt('Room code to join:', 'room') || ''); }
   else if (act === 'netsolo') { netSolo(); }
-  else if (act === 'netphoton') { netPhoton(prompt('Photon room:', 'family') || ''); }
+  else if (act === 'netphoton') { netPhoton(prompt('Photon room:', 'room') || ''); }
   else if (act === 'netleave') { netLeave(); }
   else if (act === 'camreset') { Module._bliss_camera_reset(); }
   else if (act === 'profiler') { $('prof-toggle').checked = !$('prof-toggle').checked; applyProfiler(); }

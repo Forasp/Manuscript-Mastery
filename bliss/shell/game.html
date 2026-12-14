@@ -2741,6 +2741,8 @@ function netRequestDrain() {
   else if (kind === 3) net.leave();
 }
 function netFromUrl() {
+  // the public runtime (CMake BLISS_PUBLIC) offers no co-op: ?host and ?join are ignored there
+  if (Module._bliss_public_build && Module._bliss_public_build()) return;
   const q = new URLSearchParams(location.search);
   // ?host=<room>, or ?host / ?host=new for a fresh ROOM CODE (netInfo().code; docs/signaling.md)
   if (q.has('host')) netSession().host(q.get('host') === 'new' ? '' : q.get('host'));

@@ -26,7 +26,7 @@ The rest of the 206 MB:
 - lockstep 4.
 
 ### In Edge, the published re-cut game (2026-12-02)
-Headless Edge on the RTX 5070 Ti, `?gfxbench=0`, the keeper alone, teleported through the 10 busiest rooms.
+Headless Edge on a mid-to-high-end laptop GPU, `?gfxbench=0`, the keeper alone, teleported through the 10 busiest rooms.
 The game side is not residency-aware yet: no `phys_resident`, no reconcile pass.
 
 | | residency off (sim 512) | residency on (sim 256, the caps below) |
