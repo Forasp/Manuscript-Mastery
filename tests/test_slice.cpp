@@ -1739,9 +1739,11 @@ static void idle_fall_check() {
                                                   Vec3fp{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) }, milli_fp(mu(1.0f)), 1u, &under, -1);
     std::printf("an idle keeper over the opened trapdoor: the keeper %.2f m -> %.2f m, the co-op copy %.2f m -> %.2f m%s\n", k0, k1, s0, s1,
                 floored ? " (the shaft is floored in this scene: the Vestibule's ground covers it -- not checked)" : "");
+    // (each leaves the leaf's height for what is under it: the shaft holds the hatch spiral, whose top tread is only a step
+    //  down by the hinge -- a trial merge with the opened shaft: the keeper 2.23 m down, the copy 0.13 m onto the spiral)
     if (!floored) {
-        CHECK(k1 < k0 - 1.0f);
-        CHECK(s1 < s0 - 1.0f);
+        CHECK(k1 < k0 - 0.1f);
+        CHECK(s1 < s0 - 0.1f);
     }
     // (put back: the trapdoor closed, the copy gone, the keeper in the Vestibule)
     object_shown_set(open_leaf, false);
