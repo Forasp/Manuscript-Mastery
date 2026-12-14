@@ -4,7 +4,8 @@
 // a blank page on 127.0.0.1 (a secure context) in headless Edge (BLISS_CHROMIUM) once per flag set and prints
 // what navigator.gpu hands it: the adapter's vendor, architecture and description, whether it is a fallback
 // adapter, its limits against WebGPU's defaults, and WebGL2's renderer string. Exit 0 when the first flag set
-// (or BLISS_CHROMIUM_ARGS when none are given) yields an adapter AND a device; 1 otherwise.
+// (or BLISS_CHROMIUM_ARGS when none are given) yields an adapter, a device, and a screenshot of a WebGPU
+// canvas within 20 s; 1 otherwise.
 //
 //   node tools/ci/webgpu_probe.js ["--flag-a --flag-b" ["--flag-c" ...]]
 // NODE_PATH must reach playwright (bliss/node_modules). No browser is downloaded: Edge only.
@@ -16,10 +17,17 @@ if (!EDGE) { console.error('FAIL: set BLISS_CHROMIUM to Microsoft Edge'); proces
 const sets = process.argv.slice(2);
 if (!sets.length) sets.push(process.env.BLISS_CHROMIUM_ARGS || '');
 
-const PAGE = '<!doctype html><title>probe</title><canvas id=c width=4 height=4></canvas>';
+// a WebGPU canvas cleared to a colour every frame, as the game's is: then a screenshot (the e2e suites take
+// them, and a compositor that cannot read a WebGPU canvas back hangs there)
+const PAGE = '<!doctype html><title>probe</title><canvas id=c width=640 height=360></canvas>';
+// the e2e suites' own defaults (tests/lib/e2e_game.js launch), less any flag the set names
+const BASE = ['--allow-insecure-localhost', '--enable-gpu', '--ignore-gpu-blocklist',
+              '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'];
 
 async function probe(chromium, base, flags) {
-  const browser = await chromium.launch({ executablePath: EDGE, headless: true, args: flags.split(/\s+/).filter(Boolean) });
+  const extra = flags.split(/\s+/).filter(Boolean), name = a => a.split('=')[0];
+  const args = BASE.filter(a => !extra.some(x => name(x) === name(a))).concat(extra);
+  const browser = await chromium.launch({ executablePath: EDGE, headless: true, args });
   try {
     const page = await browser.newPage();
     const logs = [];
@@ -45,10 +53,46 @@ async function probe(chromium, base, flags) {
       try {
         const d = await a.requestDevice();
         out.device = !!d;
-        d.destroy();
+        const ctx = document.getElementById('c').getContext('webgpu');
+        const format = navigator.gpu.getPreferredCanvasFormat();
+        ctx.configure({ device: d, format, alphaMode: 'opaque' });
+        let n = 0;
+        const t0 = performance.now();
+        await new Promise(res => {
+          const f = () => {
+            const e = d.createCommandEncoder();
+            const p = e.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store',
+                                                              clearValue: { r: 0.8, g: 0.3, b: 0.1, a: 1 } }] });
+            p.end(); d.queue.submit([e.finish()]);
+            if (++n >= 30) res(); else requestAnimationFrame(f);
+          };
+          requestAnimationFrame(f);
+        });
+        out.msPerFrame = Math.round((performance.now() - t0) / n);
+        window.__dev = d; window.__ctx = ctx;
+        // keep drawing, as the game does
+        const g = () => { const e = d.createCommandEncoder();
+          const p = e.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store',
+                                                            clearValue: { r: 0.8, g: 0.3, b: 0.1, a: 1 } }] });
+          p.end(); d.queue.submit([e.finish()]); requestAnimationFrame(g); };
+        requestAnimationFrame(g);
       } catch (e) { out.device = 'error: ' + e.message; }
       return out;
     });
+    if (info.device === true) {
+      const t = Date.now();
+      try {
+        const png = await page.screenshot({ timeout: 20000 });
+        info.screenshot = `${Date.now() - t} ms, ${png.length} bytes`;
+        // the canvas's colour came through (not a blank or black page)
+        info.screenshotPixel = await page.evaluate(async b64 => {
+          const img = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob());
+          const c = new OffscreenCanvas(img.width, img.height), g = c.getContext('2d');
+          g.drawImage(img, 0, 0);
+          return [...g.getImageData(100, 100, 1, 1).data];
+        }, png.toString('base64'));
+      } catch (e) { info.screenshot = 'FAILED: ' + e.message.split('\n')[0]; }
+    }
     return { info, logs };
   } finally {
     await browser.close().catch(() => {});
@@ -67,7 +111,7 @@ async function probe(chromium, base, flags) {
       const { info, logs } = await probe(chromium, base, sets[k]);
       console.log(JSON.stringify(info, null, 2));
       for (const l of logs.slice(0, 10)) console.log('  [page] ' + l);
-      const ok = !!(info.adapter && info.device === true);
+      const ok = !!(info.adapter && info.device === true && /^\d+ ms/.test(info.screenshot || ''));
       console.log(ok ? 'ADAPTER OK' : 'NO ADAPTER/DEVICE');
       if (k === 0) firstOk = ok;
     } catch (e) {
