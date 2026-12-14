@@ -94,6 +94,10 @@ struct PlayerState {
     //      took them back from the Simulacrum Template and a saved copy came back as a second host, holding its book):
     //      the slot a simulacrum was summoned into (1-3), 0 for the librarian; a load restores peer and is_host from it ----
     SERIALIZED i32 copy_slot = 0;
+    // ---- APPENDED: MARK SHELF (design ruling, 2026-12-13; spells.json "mark"): the shelf this body has marked, as one of its slots
+    //      (the shelf is that slot's row: its case and its height), -1 none. One at a time; the books whose home it is glow
+    //      near this body (presentation, mm_player.cpp mark_glow_frame) ----
+    SERIALIZED_REF i32 mark_slot = -1;
 };
 
 // ---- MMItem: anything that can be picked up (a book, a key, a candlestick) --------------
@@ -138,6 +142,10 @@ struct SlotState {
     i32 order = 0;               // position in the run (0, 1, 2 ...)
     i32 room = 0;                // FIELD_STRING: the room id it counts toward ("" = the room it stands in)
     i32 radius = UM(200);        // milli units: how close the hands must point
+    // THE SPACE IT HAS (FP-11, the playtest 2026-12-13: a folio was offered an octavo row): milli units, its row's clear
+    // height above the board, its depth from the front edge, and (a cubby) its width; 0 = no limit (a named place). Written
+    // by tools/author_slice.py from the case's rows; slot_fits (mm_hands.cpp) compares a book with them
+    i32 clear_h = 0, clear_w = 0, clear_d = 0;
     // ---- RUNTIME ----
     SERIALIZED_REF i32 occupant = -1;
     i32 status = 0;              // SlotStatus (logic/slot_rules.h)
@@ -320,6 +328,12 @@ struct LibraryState {
     //      set as a game starts and after every load; a save whose layout differs from the build's (a run re-laid, a case
     //      moved) has its books' slots checked against their homes as they are now. 0 in every save before it ----
     SERIALIZED i32 layout_hash = 0;
+    // ---- APPENDED: THE OBJECTIVES (design ruling, 2026-12-13; project/data/objectives.json, mm_library.cpp objectives_tick): the
+    //      house's, shared by every body. Those done (id hashes, 0 empty), how many have completed (the HUD's note follows
+    //      it) and the last one's hash. A save from before them (version < 4) is caught up quietly on load ----
+    SERIALIZED i32 objectives_done[96] = {};
+    SERIALIZED i32 objective_serial = 0;
+    SERIALIZED i32 objective_last = 0;
 };
 enum PlaceOutcome : i32 { PLACE_WRONG = 0, PLACE_ROW = 1, PLACE_HOME = 2, PLACE_DOC = 3 };   // LibraryState.last_place_outcome
 

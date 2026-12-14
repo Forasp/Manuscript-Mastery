@@ -1,0 +1,15 @@
+#!/bin/sh
+# Pre-push: scan what is being pushed, then hand over to Git LFS (core.hooksPath replaces .git/hooks,
+# so the LFS hook must be called from here or LFS files would be pushed as bare pointers).
+# The personal deny-list stays local: $MM_PREPUSH_DENY (default ~/.config/mm-prepush/deny.txt).
+root=$(git rev-parse --show-toplevel)
+py=$(command -v python3 || command -v python)
+lines=$(cat)
+printf "%s\n" "$lines" | "$py" -I "${MM_PREPUSH_SCANNER:-$root/tools/prepush_scan.py}" "$root" --pre-push \
+    --deny "${MM_PREPUSH_DENY:-$HOME/.config/mm-prepush/deny.txt}" \
+    --allow "${MM_PREPUSH_ALLOW:-$HOME/.config/mm-prepush/allow.tsv}" || {
+    echo "pre-push: the scan found something (above). Fix it; do not bypass this hook." >&2
+    exit 1
+}
+command -v git-lfs >/dev/null 2>&1 || { echo "pre-push: git-lfs is not installed" >&2; exit 2; }
+printf '%s\n' "$lines" | git lfs pre-push "$@"

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pre-commit: the engine's guards (credential stores, password hashes, documentation screenshots),
+# run from bliss/ so their paths resolve inside the engine folder.
+root=$(git rev-parse --show-toplevel)
+[ -f "$root/bliss/.githooks/pre-commit" ] || exit 0
+cd "$root/bliss" && sh .githooks/pre-commit

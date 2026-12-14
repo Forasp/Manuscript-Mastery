@@ -1,0 +1,301 @@
+{
+ "objectives": [
+  {
+   "id": "tutorial.first-book",
+   "tutorial": true,
+   "text": "Pick up your first book.",
+   "when": {
+    "books_found": 1
+   }
+  },
+  {
+   "id": "tutorial.first-home",
+   "tutorial": true,
+   "text": "Shelve the book where it belongs.",
+   "done_text": "Shelved where it belongs.",
+   "when": {
+    "books_shelved": 1
+   }
+  },
+  {
+   "id": "tutorial.ten-home",
+   "tutorial": true,
+   "text": "Shelve ten books where they belong.",
+   "progress": "books_shelved",
+   "goal": 10,
+   "when": {
+    "books_shelved": 10
+   },
+   "done_text": "Ten books home. You have learned Mark Shelf.",
+   "effects": [
+    {
+     "learn": "mark"
+    }
+   ]
+  },
+  {
+   "id": "tutorial.mark-shelf",
+   "tutorial": true,
+   "text": "Mark a shelf.",
+   "done_text": "Marked. Its books will glow as you near them.",
+   "when": {
+    "flag": "marked-a-shelf"
+   }
+  },
+  {
+   "id": "room.reading-room",
+   "text": "Enter the Reading Room.",
+   "when": {
+    "room": "reading-room",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.bindery",
+   "text": "Enter the Bindery.",
+   "when": {
+    "room": "bindery",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.long-stair",
+   "text": "Enter the Long Stair.",
+   "when": {
+    "room": "long-stair",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.map-gallery",
+   "text": "Enter the Map Gallery.",
+   "when": {
+    "room": "map-gallery",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.chandlery",
+   "text": "Enter the Chandlery.",
+   "when": {
+    "room": "chandlery",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.scriptorium",
+   "text": "Enter the Scriptorium.",
+   "when": {
+    "room": "scriptorium",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.chronicle-stacks",
+   "text": "Enter the Chronicle Stacks.",
+   "when": {
+    "room": "chronicle-stacks",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.orrery",
+   "text": "Enter the Orrery.",
+   "when": {
+    "room": "orrery",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.still-room",
+   "text": "Enter the Still Room.",
+   "when": {
+    "room": "still-room",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.cipher-cabinet",
+   "text": "Enter the Cipher Cabinet.",
+   "when": {
+    "room": "cipher-cabinet",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.dream-gallery",
+   "text": "Enter the Dream Gallery.",
+   "when": {
+    "room": "dream-gallery",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.memory-theatre",
+   "text": "Enter the Memory Theatre.",
+   "when": {
+    "room": "memory-theatre",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.counting-house",
+   "text": "Enter the Counting House.",
+   "when": {
+    "room": "counting-house",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.hearth-hall",
+   "text": "Enter the Hearth Hall.",
+   "when": {
+    "room": "hearth-hall",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.lens-room",
+   "text": "Enter the Lens Room.",
+   "when": {
+    "room": "lens-room",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.automaton-workshop",
+   "text": "Enter the Automaton Workshop.",
+   "when": {
+    "room": "automaton-workshop",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.chapel-of-rites",
+   "text": "Enter the Chapel of Rites.",
+   "when": {
+    "room": "chapel-of-rites",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.music-room",
+   "text": "Enter the Music Room.",
+   "when": {
+    "room": "music-room",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.little-theatre",
+   "text": "Enter the Little Theatre.",
+   "when": {
+    "room": "little-theatre",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.catalogue-hall",
+   "text": "Enter the Catalogue Hall.",
+   "when": {
+    "room": "catalogue-hall",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.keepers-quarters",
+   "text": "Enter the Keepers' Study.",
+   "when": {
+    "room": "keepers-quarters",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.cellar-archive",
+   "text": "Enter the Cellar Archive.",
+   "when": {
+    "room": "cellar-archive",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.tablet-vault",
+   "text": "Enter the Tablet Vault.",
+   "when": {
+    "room": "tablet-vault",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.ash-stack",
+   "text": "Enter the Ash Stack.",
+   "when": {
+    "room": "ash-stack",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.lead-stack",
+   "text": "Enter the Lead Stack.",
+   "when": {
+    "room": "lead-stack",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.loop-stack",
+   "text": "Enter the Loop Stack.",
+   "when": {
+    "room": "loop-stack",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.returns",
+   "text": "Enter the Returns.",
+   "when": {
+    "room": "returns",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.lodestone-stack",
+   "text": "Enter the Lodestone Stack.",
+   "when": {
+    "room": "lodestone-stack",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "room.flett-shelves",
+   "text": "Enter Flett's shelves.",
+   "when": {
+    "room": "flett-shelves",
+    "is": "seen"
+   }
+  },
+  {
+   "id": "house.restored",
+   "text": "Restore every room of the library.",
+   "when": {
+    "library": "complete"
+   }
+  },
+  {
+   "id": "door.vestibule-outer",
+   "text": "Unlock the outer door.",
+   "when": {
+    "door": "vestibule-outer",
+    "is": "open"
+   }
+  },
+  {
+   "id": "room.own-timeline-wing",
+   "text": "Enter your timeline's wing.",
+   "when": {
+    "room": "own-timeline-wing",
+    "is": "seen"
+   }
+  }
+ ]
+}

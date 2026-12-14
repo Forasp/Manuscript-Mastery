@@ -144,7 +144,16 @@ int compile(CondPool& pool, NameTable& names, const LedgerNames& ledger, const J
         if (r < 0) return fail("room needs an id", nullptr);
         if (doc.get(v, "restored_at_least")) return new_node(pool, C_ROOM_RESTORED, r, int32_t(doc.num(v, "restored_at_least")));
         if (!std::strcmp(is, "unlocked")) return new_node(pool, C_ROOM_UNLOCKED, r);
-        return fail("room takes restored_at_least or is:unlocked", nullptr);
+        if (!std::strcmp(is, "seen")) return new_node(pool, C_ROOM_SEEN, r);
+        return fail("room takes restored_at_least, is:unlocked or is:seen", nullptr);
+    }
+    if (doc.get(v, "books_found")) return new_node(pool, C_BOOKS_FOUND, int32_t(doc.num(v, "books_found")));
+    if (doc.get(v, "books_shelved")) return new_node(pool, C_BOOKS_SHELVED, int32_t(doc.num(v, "books_shelved")));
+    if (doc.get(v, "door")) {
+        const int dn = name("door");
+        if (dn < 0) return fail("door needs an id", nullptr);
+        if (std::strcmp(is, "open")) return fail("door takes is:open", is);
+        return new_node(pool, C_DOOR_OPEN, dn);
     }
     if (doc.get(v, "puzzle")) {
         const int p = name("puzzle");
@@ -312,6 +321,10 @@ bool eval(const CondPool& p, int i, const Facts& f, int depth) {
     }
     case C_MUSINGS: return n.a < 0 ? (f.musings_total() > 0 && f.musings_found() >= f.musings_total()) : f.musings_found() >= n.a;
     case C_ALL_ROOMS: return f.all_rooms_restored();
+    case C_ROOM_SEEN: return f.room_seen(n.a);
+    case C_BOOKS_FOUND: return f.books_found() >= n.a;
+    case C_BOOKS_SHELVED: return f.books_shelved() >= n.a;
+    case C_DOOR_OPEN: return f.door_open(n.a);
     case C_ENDING: return n.a ? f.ending() == uint32_t(n.a) : f.ending() != 0;
     case C_BEAM: {
         const int32_t* k = p.kids + n.first_kid;

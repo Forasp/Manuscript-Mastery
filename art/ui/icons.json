@@ -468,98 +468,116 @@
    48,
    48
   ],
-  "spell.kindle": [
+  "spell.mark": [
    240,
+   288,
+   48,
+   48
+  ],
+  "hud.objective": [
+   288,
+   288,
+   48,
+   48
+  ],
+  "hud.objective_done": [
+   336,
+   288,
+   48,
+   48
+  ],
+  "spell.kindle": [
+   384,
    288,
    48,
    48
   ],
   "spell.beckon": [
-   288,
-   288,
-   48,
-   48
-  ],
-  "spell.mend": [
-   336,
-   288,
-   48,
-   48
-  ],
-  "spell.fasten": [
-   384,
-   288,
-   48,
-   48
-  ],
-  "spell.gleam": [
    432,
    288,
    48,
    48
   ],
-  "spell.sift": [
+  "spell.mend": [
    480,
    288,
    48,
    48
   ],
-  "spell.gather": [
+  "spell.fasten": [
    528,
    288,
    48,
    48
   ],
-  "spell.levitate": [
+  "spell.gleam": [
    0,
    336,
    48,
    48
   ],
-  "spell.hoist": [
+  "spell.sift": [
    48,
    336,
    48,
    48
   ],
-  "spell.settle": [
+  "spell.gather": [
    96,
    336,
    48,
    48
   ],
-  "spell.douse": [
+  "spell.levitate": [
    144,
    336,
    48,
    48
   ],
-  "spell.recall": [
+  "spell.hoist": [
    192,
    336,
    48,
    48
   ],
-  "spell.unveil": [
+  "spell.settle": [
    240,
    336,
    48,
    48
   ],
-  "spell.ward": [
+  "spell.douse": [
    288,
    336,
    48,
    48
   ],
-  "spell.quell": [
+  "spell.recall": [
    336,
    336,
    48,
    48
   ],
-  "spell.changeling": [
+  "spell.unveil": [
    384,
+   336,
+   48,
+   48
+  ],
+  "spell.ward": [
+   432,
+   336,
+   48,
+   48
+  ],
+  "spell.quell": [
+   480,
+   336,
+   48,
+   48
+  ],
+  "spell.changeling": [
+   528,
    336,
    48,
    48
@@ -641,8 +659,9 @@
    "novel": "spell.novel",
    "novel-fetch": "spell.novel-fetch",
    "novel-nose": "spell.novel-nose",
-   "novel-mouse": "spell.novel-mouse",
-   "changeling": "spell.changeling"
+   "changeling": "spell.changeling",
+   "satchel": "spell.satchel",
+   "mark": "spell.mark"
   },
   "upgrades": {
    "*.reach": "upgrade.reach",

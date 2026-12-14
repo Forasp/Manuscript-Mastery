@@ -9790,6 +9790,7 @@ static const char* g_argv0 = "bliss_smoke";   // the lanes that run themselves a
 #include "ui_text_area_test.inc"  // bliss_smoke --ui-text-area
 #include "scale_test.inc"         // bliss_smoke --scale
 #include "reading_test.inc"       // bliss_smoke --reading
+#include "material_prefetch_test.inc"   // bliss_smoke --material-prefetch
 
 int main(int argc, char** argv) {
     using namespace game;
@@ -9813,6 +9814,7 @@ int main(int argc, char** argv) {
     if (argc > 1 && !std::strcmp(argv[1], "--ui-text-area")) return ui_text_area_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scale")) return scale_test();
     if (argc > 1 && !std::strcmp(argv[1], "--reading")) return reading_test();
+    if (argc > 1 && !std::strcmp(argv[1], "--material-prefetch")) return material_prefetch_test();
     if (argc > 1 && !std::strcmp(argv[1], "--scene-capacity")) {
         const int rc = scene_capacity();
         if (rc) std::fprintf(stderr, "scene capacity: FAILED\n");

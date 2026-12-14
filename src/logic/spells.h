@@ -38,7 +38,11 @@ enum SpellEffect : uint8_t { SE_NONE = 0, SE_BECKON, SE_LEVITATE, SE_RECALL, SE_
                              // what its upgrades teach it; "change" is the late working that changes its kind
                              SE_NOVEL, SE_FETCH, SE_NOSE, SE_MOUSE, SE_CHANGE,
                              // THE SATCHEL (writing d3525626, rooms.md 3): not cast; its upgrades in U each add a slot (9-12)
-                             SE_SATCHEL };
+                             SE_SATCHEL,
+                             // MARK SHELF (design ruling, 2026-12-13): taught by the tenth book shelved; one shelf at a time is
+                             // marked, and the books whose home it is glow near the keeper ("count": the glow's reach in
+                             // metres; "major": the whole room)
+                             SE_MARK };
 bool spell_effect_parse(const char* s, SpellEffect* out);
 
 // Parameters, all milli (lengths in milli-METRES, durations in ticks, counts plain x1000).

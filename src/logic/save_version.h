@@ -13,7 +13,10 @@ namespace mm {
 //    slots are saved by their own keys (mm_save_compat.cpp), and EVERY OLDER SAVE LOADS: its version's migrations run after
 //    the load (mm_save_compat.cpp save_after_load), then the reconciliation with this build's house. Only a save NEWER
 //    than the build is refused here (and bytes the engine cannot read at all: corrupt, or another game's).
-constexpr int MM_SAVE_VERSION = 3;
+// 4 (game core, 2026-12-13): THE OBJECTIVES (LibraryState.objectives_done). A save before it is caught up on load: every
+//    objective whose condition already holds is marked done, in order and quietly, its effects paid (Mark Shelf learned
+//    by a keeper who has shelved ten books) -- mm_save_compat.cpp migrate_to_v4
+constexpr int MM_SAVE_VERSION = 4;
 
 // the version file's bytes ("2") as a version; 0 for none, empty or anything else
 inline int save_version_of(const unsigned char* b, int n) {

@@ -144,6 +144,18 @@ NOVEL = {
     'spell.novel-mouse': G(CAT, 0.7, -3, -2) + P('M14 19c1-3 6-3 7 0z') + P('M14 19c-1 1-2 1-3 0'),
 }
 
+# MARK SHELF (design ruling, 2026-12-13; game core's spell "mark", taught at the tenth book shelved): a shelf, its books, and the
+# ribbon of a bookmark hung from the board: the shelf that is marked. Its own drawing (the spell has no verb and matter)
+MARK = {
+    'spell.mark': P('M2.5 14h19') + P('M5 14V6h3v8M9 14V4h3v10M13 14V7h2.5v7') + P('M16.5 14v7l2.25-1.75L21 21v-7'),
+}
+# THE OBJECTIVE LINE (design ruling, 2026-12-13; under the spell line, src/mm_hud.cpp): a bookmark beside the objective, and a check
+# in a ring beside the note as one is done
+HUD_MARKS = {
+    'hud.objective': P('M7 3h10v18l-5-4-5 4z'),
+    'hud.objective_done': C(12, 12, 9.5) + P('M7.5 12.5l3 3 6-6.5'),
+}
+
 # ------------------------------------------------------------------ journal --
 JOURNAL = {
     'journal.note': ITEMS['note'],
@@ -189,6 +201,8 @@ def all_icons():
     out.update(CURSES)
     out.update(MARKERS)
     out.update(NOVEL)
+    out.update(MARK)
+    out.update(HUD_MARKS)
     return out
 
 

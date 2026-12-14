@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-4.0 -->
+# Hosting: how a release reaches the web
+
+The browser version of Manuscript Mastery is played at **https://manuscriptmastery.app** (HTTPS
+only; `www.manuscriptmastery.app` redirects there). It is a static site: the engine's static bundle
+(`bliss/docs/shipping.md`), served by a Cloudflare Worker that has **no code**, only static assets.
+Nothing runs on the server. Play is single-player in the browser.
+
+## What triggers a deploy
+
+- **A release tag** `v*` (for example `v0.1.0`) pushed to GitHub. Only the owner can create `v*`
+  tags (a tag ruleset), and the `production` environment admits only `v*` tags. The tag is the
+  approval.
+- **A manual run** of the *Deploy web* workflow, from a `v*` tag.
+- Never a merge or a pull request.
+
+Before tagging, run the local gate on the commit: `tools/export-web.ps1` exports the same bundle
+(packs of 20 MB) and boots it in a browser from a plain static server, with and without HTTP Range.
+CI has no GPU, so it cannot boot the game itself.
+
+## What the workflow does (`.github/workflows/deploy-web.yml`)
+
+1. **Build** (no secrets):
+   - pulls only the LFS files the export reads (the project's material maps, audio, sprites and
+     fonts), restoring earlier pulls from the Actions cache, so only changed art is fetched. A pull
+     over 3 GB stops the build;
+   - builds the web engine (Emscripten, Release);
+   - exports the bundle in packs of 20 MB (Cloudflare allows 25 MiB a file);
+   - copies `deploy/web/_headers` into it;
+   - checks it with `tools/check_web_bundle.py`: no file of 25 MiB or more, under 90,000 files, no
+     source maps or source files, `data/dir.json` consistent, the host config assets-only, and no
+     personal data (`tools/prepush_scan.py`).
+2. **Deploy** (the `production` environment):
+   - `cf deploy --dry-run`, then `cf deploy`, which uploads only the files Cloudflare does not
+     already hold;
+   - the smoke check (`tools/smoke_web.sh`) against the live site: the right build id, every pack
+     present at its size, Range answered with 206, the headers in effect;
+   - if the smoke check fails, the version that was live before is put back at once.
+3. **Every 6 days** a small job only reads the LFS cache, so GitHub does not evict it.
+
+## Rolling back
+
+- Run *Deploy web* by hand from a `v*` tag with `rollback_to_version` set to a version id (the
+  Cloudflare dashboard lists them under the Worker's Deployments). A version carries its files, so
+  the old site comes back whole.
+- Or roll back in the Cloudflare dashboard (the Worker, Deployments).
+
+## The host's settings (`deploy/web/`)
+
+- `cloudflare.config.ts`: the Worker's name and settings. The domain is attached to the Worker as
+  a Custom Domain in the Cloudflare dashboard, not in this file, so the deploy token needs no
+  permission on the domain. No entrypoint, no bindings (no storage,
+  database or anything metered), observability off, preview URLs off. It holds no account details:
+  those are the `production` environment's secrets.
+- `_headers`: HSTS, `nosniff`, a referrer policy, a permissions policy and a content security policy
+  (report-only for now). No cross-origin isolation headers: the engine uses no threads.
+  Caching stays at Cloudflare's default (revalidate with an ETag), so files from two releases never
+  mix.
+
+## Costs
+
+The host is Workers Paid. Requests for static assets are free and unmetered, and no code runs, so
+the hosting adds nothing beyond the plan's monthly fee. The domain is a yearly registration.

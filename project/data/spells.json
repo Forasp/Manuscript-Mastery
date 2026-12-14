@@ -1377,6 +1377,62 @@
      ]
     }
    ]
+  },
+  {
+   "id": "mark",
+   "name": "Mark Shelf",
+   "effect": "mark",
+   "range": 6,
+   "count": 0.9,
+   "upgrades": [
+    {
+     "id": "mark.five",
+     "name": "Five feet",
+     "cost": {
+      "teja": 8
+     },
+     "set": {
+      "count": 1.5
+     }
+    },
+    {
+     "id": "mark.ten",
+     "name": "Ten feet",
+     "cost": {
+      "teja": 15
+     },
+     "set": {
+      "count": 3
+     },
+     "requires": [
+      "mark.five"
+     ]
+    },
+    {
+     "id": "mark.room",
+     "name": "The whole room",
+     "cost": {
+      "pamor": 2
+     },
+     "set": {
+      "major": true
+     },
+     "requires": [
+      "mark.ten"
+     ]
+    },
+    {
+     "id": "mark.case",
+     "name": "The whole bookcase",
+     "cost": {
+      "pamor": 6
+     },
+     "set": {},
+     "requires": [
+      "mark.room"
+     ]
+    }
+   ]
   }
  ],
  "spell_duds": [

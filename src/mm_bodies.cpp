@@ -260,7 +260,7 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
                 const auto* ss = static_cast<const SlotState*>(comps.instance_state(u32(T.slot), i));
                 if (pass == 0 && (here < 0 || ss->room_idx != here)) continue;
                 const SlotRule* rule = slot_rule(ss->rule_idx);
-                if (ss->occupant < 0 && d && rule && slot_rule_accepts(*rule, catalog(), *d) && in_world(se)) home = se;
+                if (ss->occupant < 0 && d && rule && slot_rule_accepts(*rule, catalog(), *d) && in_world(se) && slot_fits(se, target)) home = se;
             }
         if (home < 0) { message(MSG_WARN, "It has no empty place to go home to."); return; }
         if (!spend_cast(pr.cost)) { message(MSG_WARN, "Recall needs more %s.", pr.cost.n ? catalog().ledger.name[pr.cost.key[0]] : ""); return; }
@@ -435,6 +435,26 @@ void cast_effect(PlayerState* p, int pe, const SpellDef* s, int target) {
         if (!pay(s, pr)) return;
         for (int k = 0; k < n; ++k) drop_at_feet(p, pe, hit[k], k);
         message(MSG_INFO, "%d thing%s gather%s at your feet.", n, n == 1 ? "" : "s", n == 1 ? "s" : "");
+        return;
+    }
+    case SE_MARK: {                                        // MARK SHELF (design ruling, 2026-12-13): one shelf at a time; again on it, unmarked
+        // the shelf: the slot aimed at, the slot of a shelved book aimed at, else the slot nearest the aim within reach
+        int slot = -1;
+        if (state_of<SlotState>(T.slot, target)) slot = target;
+        else if (const ItemState* it = item_of(target); it && it->mode == IM_SLOTTED) slot = it->slot;
+        if (slot < 0) slot = slot_on_aim(player_eye(p, pe), forward_of(u32(p->yaw), u32(p->pitch)), range);
+        if (slot < 0 || !in_world(slot) || !within(slot)) { message(MSG_WARN, "Mark Shelf finds no shelf."); return; }
+        if (p->mark_slot >= 0 && same_shelf_row(p->mark_slot, slot)) {
+            p->mark_slot = -1;
+            g_cast_paid = true;                            // (the hands cast it; taking a mark off is free)
+            message(MSG_INFO, "The mark fades from the shelf.");
+            return;
+        }
+        if (!pay(s, pr)) return;
+        g_cast_paid = true;
+        p->mark_slot = slot;
+        library_set_flag("marked-a-shelf");                // (the tutorial's "Mark a shelf.": objectives.json)
+        message(MSG_INFO, "The shelf is marked. Its books will glow as you near them.");
         return;
     }
     case SE_NOVEL: case SE_FETCH: case SE_NOSE: case SE_MOUSE: case SE_CHANGE:   // Novel's tricks (mm_pet.cpp)

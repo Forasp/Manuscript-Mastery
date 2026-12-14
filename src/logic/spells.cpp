@@ -22,7 +22,7 @@ bool spell_effect_parse(const char* s, SpellEffect* out) {
         { "mend", SE_MEND }, { "fasten", SE_FASTEN }, { "gleam", SE_GLEAM }, { "sift", SE_SIFT },
         { "gather", SE_GATHER }, { "hoist", SE_HOIST }, { "settle", SE_SETTLE }, { "douse", SE_DOUSE },
         { "unveil", SE_UNVEIL }, { "ward", SE_WARD }, { "novel", SE_NOVEL }, { "fetch", SE_FETCH }, { "nose", SE_NOSE },
-        { "mouse", SE_MOUSE }, { "change", SE_CHANGE }, { "satchel", SE_SATCHEL } };
+        { "mouse", SE_MOUSE }, { "change", SE_CHANGE }, { "satchel", SE_SATCHEL }, { "mark", SE_MARK } };
     for (const auto& t : T) if (s && !std::strcmp(s, t.n)) { *out = t.e; return true; }
     return false;
 }

@@ -196,6 +196,20 @@ def stair_before(layout, pos, yaw, w, d):
     return False
 
 
+def on_stair(layout, quad, z):
+    """A floor-level footprint (its corners) meets a straight stair's flight at its level (FP-4's scan, the playtest
+    2026-12-12: the Reading Room's reading pod, the Scriptorium's bookwheel, the Orrery's armillary, a case of the
+    Automaton Workshop's and the Catalogue Hall's card island stood inside a grand stair's solid flight, a step or ten
+    over them). A stair whose model is not on disk meets nothing."""
+    for p in layout['pieces']:
+        if p['mesh'] not in STRAIGHT_STAIRS or abs(p['pos'][2] - z) > 0.5:
+            continue
+        b = kit_box(p['mesh'])
+        if b and polys_meet(quad, rect(p['pos'], p.get('yaw', 0), b[0] + 0.02, b[1] - 0.02, b[2] + 0.02, b[3] - 0.02)):
+            return True
+    return False
+
+
 def floor_before(layout, pos, yaw, w, d):
     """Something walkable at the case's level (a gallery, a mezzanine, a floor: within 0.3 m of its height) under the
     middle of the strip before its face. A walk whose model is not on disk counts as there (never a false 'no floor')."""
@@ -281,7 +295,7 @@ def apply(rid, layout, carcass):
     themed = []
     kept_kit = 0
     gallery_n = [0]
-    reach_n = {'stair': 0, 'lowered': 0, 'no floor': 0}
+    reach_n = {'stair': 0, 'lowered': 0, 'no floor': 0, 'in a stair': 0}
     for c in r['cases']:
         lay = lay_of(c['design'])
         carcass[c['design']] = lay['carcass']
@@ -306,6 +320,10 @@ def apply(rid, layout, carcass):
                     reach_n['no floor'] += 1
                     print(f'  {rid}: re-layout: {c["design"]} at {c["pos"]} not placed: no floor before it, none clear below')
                     continue
+            if c['pos'][2] <= 0.5 and on_stair(layout, footprint(c['pos'], c['yaw'], w0, d0), c['pos'][2]):
+                reach_n['in a stair'] += 1
+                print(f'  {rid}: re-layout: {c["design"]} at {c["pos"]} not placed: it stands in a stair\'s flight')
+                continue
         # A GALLERY KEEPS ITS WALKWAY (game core, 2026-12-08; round 43's gate: the Chronicle Stacks' and the Orrery's gallery
         # walks stopped short, 173 Reading Room gallery places had no room to stand). The planner (tools/relayout.py
         # add_case) checks a case against furniture, other cases and their faces only on the floor; off it, a themed case
@@ -356,7 +374,8 @@ def apply(rid, layout, carcass):
                        'stratum': None if no_strata else c['stratum'], 'note': f're-layout ({c["as"]})'})
     if any(reach_n.values()):
         print(f'  {rid}: re-layout: in reach: {reach_n["stair"]} cases behind a stair and {reach_n["no floor"]} with no floor '
-              f'before them not placed, {reach_n["lowered"]} brought down to the floor')
+              f'before them not placed, {reach_n["lowered"]} brought down to the floor, {reach_n["in a stair"]} standing in a stair\'s '
+              f'flight not placed')
     if gallery_n[0]:
         print(f'  {rid}: re-layout: {gallery_n[0]} gallery variants (pressed to the kit depth) in place of designs too deep for a gallery')
     if kept_kit:
@@ -440,10 +459,17 @@ def apply(rid, layout, carcass):
         if len(themed) < before:
             print(f'  {rid}: re-layout: {before - len(themed)} themed cases left out over a kit case that stands')
     new = [p for i, p in enumerate(pieces) if i not in take] + themed
+    in_stair = 0
     for pr in r.get('props', []):
+        b = kit_box(pr['mesh'])
+        if (recipe().get('reach_check', True) and b and pr['pos'][2] <= 0.5
+                and on_stair(layout, rect(pr['pos'], pr['yaw'], b[0], b[1], b[2], b[3]), pr['pos'][2])):
+            in_stair += 1
+            print(f'  {rid}: re-layout: the prop {pr["name"]} at {pr["pos"]} not placed: it stands in a stair\'s flight')
+            continue
         new.append({'mesh': pr['mesh'], 'pos': list(pr['pos']), 'yaw': pr['yaw'], 'note': f'dressing (re-layout): {pr["name"]}'})
     layout['pieces'] = new
-    print(f'  {rid}: re-layout: {len(take)} kit cases out, {len(themed)} themed cases and {len(r.get("props", []))} props in')
+    print(f'  {rid}: re-layout: {len(take)} kit cases out, {len(themed)} themed cases and {len(r.get("props", [])) - in_stair} props in')
     return True
 
 

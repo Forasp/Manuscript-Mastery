@@ -321,6 +321,18 @@ void world_sprite_tint(int entity, int r, int g, int b);
 // `material` field takes it — a prop that darkens when damaged). Runtime only, like the
 // tint: "" goes back to the authored one. 2026-11-25.
 void world_mesh_material(int entity, const char* name);
+// ONE MATERIAL AHEAD (2026-12-13; a held book's sharp cover): a material nothing draws yet, asked for before a
+// world_mesh_material swap to it, so the swap never shows it bare. world_material_prefetch: wanted now (its .bmat
+// and its maps, near), for 4 s from the last call (call it again while aiming or hovering). world_material_ready:
+// its maps are in (swap now). world_material_published: the page can fetch it (it is in the published index; a
+// name art has not published yet: false, so the game keeps the authored material). Native shells load every
+// material with the project: both true there. Presentation only.
+void world_material_prefetch(const char* name);
+// ...and no longer (the aim moved off before a pick-up): out of the wants now; its maps go as any unwanted material's
+// (rhi_lighting's release time, or the budget's eviction first), not at once
+void world_material_prefetch_end(const char* name);
+bool world_material_ready(const char* name);
+bool world_material_published(const char* name);
 // Which lighting model this project renders with: 0 simple (one sun), 1 advanced
 // (project.json "lighting_model"; docs/decisions.md ▸ Lighting models). Presentation: a game
 // may choose what to spawn by it, but nothing it decides from it may reach the simulation.

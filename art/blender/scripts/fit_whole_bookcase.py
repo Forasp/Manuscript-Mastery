@@ -49,6 +49,10 @@ SCROLLS_FILL = argv[argv.index('--scrolls-fill') + 1] if '--scrolls-fill' in arg
 SCROLLS_BAND = float(argv[argv.index('--scrolls-band') + 1]) if '--scrolls-band' in argv else 0.665
 if SCROLLS:
     NAME = NAME + '_Scrolls'
+# THE TOP ROW STAYS BARE where the design's arch frames it (FP-15, the playtest 2026-12-12, shot 23: the Vestibule's
+# stone arch springs from the top board, so its springers stand in front of the top row's ends and its books read as cut
+# into the stone; the lead: leave that shelf empty). The board stays, a ledge under the arch; it takes no slots
+EMPTY_TOP = {'Vestibule_1'}
 BOARD = 0.025                     # board thickness laid
 BACK = 0.012
 # book forms (docs/art-bible.md §4): height, width-across-shelf, depth needed; slot pitch along the shelf
@@ -418,6 +422,8 @@ def build():
             n = int(width // pitch) if pitch else 0
         if r.get('scroll') and form == 's':        # game core counts scrolls side by side in each cubby
             n = n * max(1, int((pitch - 0.01) // SCROLL_PITCH))
+        if i == len(rows) - 1 and NAME.split('_Oversize')[0].split('_Scrolls')[0] in EMPTY_TOP:
+            form, n = None, 0
         row = {'row': i, 'kind': kind, 'form': form, 'clear': round(clear, 4), 'depth': round(depth, 4),
                'width': round(width, 4), 'slot_pitch': round(pitch, 4) if pitch else None, 'slots': n,
                'x0': round(ox0, 4), 'z': round(top, 4), 'y': round(bf, 4)}

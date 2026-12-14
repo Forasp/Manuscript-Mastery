@@ -22,3 +22,6 @@ workspace/
 # OS clutter
 Thumbs.db
 desktop.ini
+
+# cf deploy output (deploy/web)
+.cloudflare/

@@ -301,11 +301,13 @@ bh.reach_poses = _reach
 # curls are fitted: every finger's and the thumb's pad comes to rest on the nearest book (1 mm off), none of its
 # joints inside one, and the palm sits on the stack's end. The books are boxes as the game holds them: SPAN across,
 # BOOK's width front to back and thickness each, stacked up from SOCKET_Stack (on hand_L).
-bh.PALM_IN = {'s': 0.002, 'l': 0.002}
+bh.PALM_IN = {k: 0.002 for k in bh.SPAN}
 # the books as the game's SM_Vol_* meshes are (build_volumes.FORMATS; the e2e contract test holds _28s): thickness,
 # front to back, across. Small: an octavo 28 mm. Large: the hands' span (between a quarto's 0.30 and a folio's 0.42),
 # a quarto-to-folio depth.
-GAME_BOOK = {'s': (0.028, 0.15, 0.23), 'l': (0.028, 0.26, 0.36)}
+GAME_BOOK = {'s': (0.028, 0.15, 0.23), 'l': (0.028, 0.26, 0.36),
+             # (FP-14) the per-form holds: each form's own size (build_volumes.FORMATS, TABLET)
+             'd': (0.028, 0.105, 0.17), 'q': (0.028, 0.235, 0.30), 'f': (0.028, 0.29, 0.42), 't': (0.03, 0.14, 0.20)}
 REACH_SAT = 0.018
 RAD_PAD = {'index': 0.0085, 'middle': 0.0088, 'ring': 0.0083, 'pinky': 0.0073, 'thumb': 0.0085}
 CURL_BASE = {'thumb': (15, 35, 45), 'finger': (70, 95, 55)}
@@ -326,6 +328,8 @@ def stack_boxes(size, n, M):
 
 
 def box_sd(pt, boxes):
+    if callable(boxes):                      # (FP-14) any other shape: its own signed distance (the scroll's roll)
+        return boxes(pt)
     best = 1e9
     for m, half in boxes:
         q = m.inverted() @ pt
@@ -414,6 +418,32 @@ def _hold_fit(size, n):
 
 
 bh.hold = _hold_fit
+
+
+# (FP-14) the scroll's grip: the digits fitted to the roll as the holds are to the books (a capsule along the view's
+# right through SCROLL_C, the roll's radius; the knobs past its ends are not in the way of a grip inside them)
+_scroll0 = bh.scroll_hold
+_SCROLL_FIT = {}
+
+
+def roll_sd(pt):
+    c, ax = bh.V(*bh.SCROLL_C), -bh.R
+    R_, L_ = bh.SCROLL[0], bh.SCROLL[1]
+    t = max(-L_ / 2, min(L_ / 2, (pt - c).dot(ax)))
+    return (pt - (c + ax * t)).length - R_
+
+
+def _scroll_fit():
+    if not _SCROLL_FIT:
+        h = _scroll0()
+        FIT_LOG.clear()
+        fit = {side: fit_curls(h[side], side, roll_sd) for side in ('R', 'L')}
+        _SCROLL_FIT.update({side: bh.with_(h[side], curl=fit[side][0], thumb=fit[side][1]) for side in ('R', 'L')})
+        print('FIT hold_scroll %s' % ' '.join('%s%s %.2f (%.0f)' % (a_[0], a_[1][:9], a_[2], a_[3]) for a_ in FIT_LOG))
+    return {k: dict(v) for k, v in _SCROLL_FIT.items()}
+
+
+bh.scroll_hold = _scroll_fit
 
 
 _REACH_FIT = []

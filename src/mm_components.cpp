@@ -250,20 +250,27 @@ int find_object(const char* name) {
     // memo the fallback scan was still ~400 ms of the 761 ms first frame -- one strcmp pass per missed name, kept for a
     // slot reused under a new name at the same counts). names_version moves on every rename, reset and restore, and with
     // the counts watched as before, a map built at the current stamps is exact: a miss is final, with no scan or memo
-    static u32 stamp_v = 0, stamp_hi = 0xFFFFFFFFu, stamp_n = 0xFFFFFFFFu;
-    if (g_find_object_forget) { g_find_object_forget = false; stamp_hi = stamp_n = 0xFFFFFFFFu; }
+    static u32 stamp_v = 0, stamp_hi = 0xFFFFFFFFu, stamp_n = 0xFFFFFFFFu, stamp_ui = 0xFFFFFFFFu;
+    if (g_find_object_forget) { g_find_object_forget = false; stamp_hi = stamp_n = stamp_ui = 0xFFFFFFFFu; }
+    // THE UI BAND TOO (bliss 90f1abf's presentation band: a scene whose HUD is marked ui="1" -- every re-author from then on --
+    // keeps its UI objects in [ui_base, ui_high_index), past high_index; scanning only the sim band found no HUD node at all:
+    // the objective line, "[F] read", every HUD read of e2e_novel; fp-tests on e2007d8a)
     auto rebuild = [&]() {
         first.clear();
         first.reserve(size_t(ents.object_count()) + 64);
         const int hi = int(ents.high_index());
         for (int e = 1; e < hi; ++e)
             if (ents.is_object(e)) first.emplace(object_name(e), e);   // (emplace keeps the first: the scan's answer)
+        for (int e = int(ents.ui_base()), uh = int(ents.ui_high_index()); e < uh; ++e)
+            if (ents.is_object(e)) first.emplace(object_name(e), e);
         stamp_hi = ents.high_index();
+        stamp_ui = ents.ui_high_index();
         stamp_n = ents.object_count();
         stamp_v = ents.names_version();
     };
     bool fresh = false;
-    if (ents.high_index() != stamp_hi || ents.object_count() != stamp_n || ents.names_version() != stamp_v) { rebuild(); fresh = true; }
+    if (ents.high_index() != stamp_hi || ents.ui_high_index() != stamp_ui || ents.object_count() != stamp_n ||
+        ents.names_version() != stamp_v) { rebuild(); fresh = true; }
     auto it = first.find(name);
     if (it == first.end()) return -1;
     if (ents.is_object(it->second) && !std::strcmp(object_name(it->second), name)) return it->second;
@@ -414,6 +421,8 @@ static const FieldDef SLOT_FIELDS[] = {
     { "order", 0, 0, 1000000000, 1000 },
     { "room", 0, 0, 0, 0, bliss::FIELD_STRING },
     { "radius", UM(200), UM(10), UM(5000), UM(10) },
+    // (FP-11: the space a slot has; 0 none -- tools/author_slice.py writes them from the case's rows)
+    { "clear_h", 0, 0, UM(5000), UM(1) }, { "clear_w", 0, 0, UM(5000), UM(1) }, { "clear_d", 0, 0, UM(5000), UM(1) },
 };
 static const FieldDef ROOM_FIELDS[] = {
     { "room_id", 0, 0, 0, 0, bliss::FIELD_STRING },
@@ -842,10 +851,10 @@ static void mm_register(bliss::ComponentSystem& cs) {
 
     ComponentTypeDef sl{};
     sl.name = "MMSlot";
-    sl.fields = SLOT_FIELDS; sl.field_count = 5;
+    sl.fields = SLOT_FIELDS; sl.field_count = 8;
     sl.state_size = sizeof(SlotState);
     sl.capacity = 512; sl.sim_hashed = true;
-    sl.on_attach = &runtime_defaults<SlotState, 5>;
+    sl.on_attach = &runtime_defaults<SlotState, 8>;
     sl.on_start = &timed_start<&slot_start, BP_START_SLOT>;
     T.slot = cs.register_type(sl);
 

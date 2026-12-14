@@ -1462,6 +1462,8 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
         if (!s || !in_world(a)) return;
         if (!in_reach(p, pe, a, s->radius)) { say(MSG_WARN, "hands_out_of_reach", "That is out of reach."); return; }
         if (s->occupant >= 0 && s->occupant != item) { say(MSG_WARN, "hands_place_taken", "That place is taken."); return; }
+        // TOO BIG FOR IT (FP-11): never offered by the aim; a command for it anyway (a peer's, an old build's) is refused
+        if (!slot_fits(a, item)) { say(MSG_WARN, "hands_place_too_big", "It will not fit there."); return; }
         place_in_slot(p, pe, item, a);
         stack_pop_into_hands(p, pe);                      // the next of the stack up into the hands
         break;
@@ -1479,6 +1481,68 @@ void hands_cmd(int op, int pe, int a, int b, int, int) {
     }
     default: break;
     }
+}
+
+// A BOOK'S SIZE ON A SHELF (FP-11): its height, its depth front to back standing spine out (a scroll lies front to back)
+// and its thickness across, in millimetres, by its mesh -- SM_Vol_<Form>_<mm> (the thickness its suffix), the SM_Book_*
+// blanks by their form. The same table as tools/author_slice.py FORM_SIZE. false: not a book the shelves measure (a sheet,
+// a key, a thing with no form): it fits anywhere it is taken
+bool book_fit_size(int item, i32* h, i32* d, i32* w) {
+    auto& comps = game::W_comps();
+    static int f_mesh = -2;
+    if (f_mesh == -2 && T.mesh >= 0) {
+        f_mesh = -1;
+        const bliss::ComponentTypeDef& td = comps.type(u32(T.mesh));
+        for (u32 i = 0; i < td.field_count; ++i) if (td.fields[i].name && !std::strcmp(td.fields[i].name, "mesh")) f_mesh = int(i);
+    }
+    if (T.mesh < 0 || f_mesh < 0 || item < 0 || !comps.has(u32(T.mesh), item)) return false;
+    const char* m = game::W_table().get_str(u32(comps.get_field(u32(T.mesh), item, u32(f_mesh))));
+    if (!m || !*m || !std::strncmp(m, "SM_Doc_", 7)) return false;
+    static const struct { const char* form; i32 h, d, w; } FORMS[] = {
+        { "Duodecimo", 170, 110, 28 }, { "Octavo", 230, 150, 40 }, { "Quarto", 300, 235, 50 }, { "Folio", 420, 290, 65 },
+        { "Tablet", 200, 140, 30 }, { "Scroll", 67, 365, 67 }, { "CaseBox", 320, 240, 100 }, { "CaseRound", 348, 148, 148 } };
+    for (const auto& f : FORMS) {
+        if (!std::strstr(m, f.form)) continue;
+        *h = f.h; *d = f.d; *w = f.w;
+        if (!std::strncmp(m, "SM_Vol_", 7))
+            if (const char* u = std::strrchr(m, '_')) { const int mm = std::atoi(u + 1); if (mm > 0 && mm < 200) *w = mm; }
+        return true;
+    }
+    return false;
+}
+
+bool slot_fits(int slot, int item) {
+    const SlotState* s = state_of<SlotState>(T.slot, slot);
+    if (!s) return false;
+    if (!s->clear_h && !s->clear_d && !s->clear_w) return true;           // a named place, or a scene from before
+    i32 h = 0, d = 0, w = 0;
+    if (!book_fit_size(item, &h, &d, &w)) return true;
+    return (!s->clear_h || UM(h) <= s->clear_h) && (!s->clear_d || UM(d) <= s->clear_d) && (!s->clear_w || UM(w) <= s->clear_w);
+}
+
+bool same_shelf_row(int a, int b) {
+    if (!state_of<SlotState>(T.slot, a) || !state_of<SlotState>(T.slot, b)) return false;
+    auto& ents = game::W_entities();
+    if (a == b) return true;
+    if (ents.parent(a) != ents.parent(b) || ents.parent(a) <= 0) return false;
+    const i64 dy = fp_milli(ents.local(a).pos.y - ents.local(b).pos.y);
+    return dy > -UM(30) && dy < UM(30);
+}
+int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range) {
+    auto& comps = game::W_comps();
+    if (T.slot < 0) return -1;
+    int best = -1;
+    fp best_off = milli_fp(UM(350)), best_t = range;
+    for (u32 i = 0, n = comps.instance_count(u32(T.slot)); i < n; ++i) {
+        const int se = comps.instance_entity(u32(T.slot), i);
+        if (!in_world(se)) continue;
+        const Vec3fp d = world_pos(se) - eye;
+        const fp t = d.x * fwd.x + d.y * fwd.y + d.z * fwd.z;
+        if (t.raw <= 0 || t > range) continue;
+        const fp off = bliss::fp_length(d - fwd * t);
+        if (off < best_off || (off == best_off && t < best_t)) { best = se; best_off = off; best_t = t; }
+    }
+    return best;
 }
 
 void hands_motion(PlayerState* p, int pe) {

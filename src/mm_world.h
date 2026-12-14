@@ -126,6 +126,10 @@ Vec3fp world_pos(int e);
 inline Vec3fp v3(fp x, fp y, fp z) { return Vec3fp{ x, y, z }; }
 Quatfp yaw_quat(u32 yaw_bam);
 Vec3fp forward_of(u32 yaw_bam, u32 pitch_bam);      // unit, matches the engine camera
+// A SHELF ROW (Mark Shelf, mm_hands.cpp): two slots on one shelf (the same case, the same height within 3 cm); the slot
+// nearest a ray (within 35 cm of it, out to `range`), -1 none
+bool same_shelf_row(int slot_a, int slot_b);
+int slot_on_aim(const Vec3fp& eye, const Vec3fp& fwd, fp range);
 Vec3fp right_of(u32 yaw_bam);
 u32 name_hash(const char* s);                        // FNV-1a, never 0
 
@@ -170,6 +174,14 @@ void apply_effect_list(const Effect* list, int count);
 void sleep_to_dawn();
 void sleep_hours(int hours);                        // the keeper's bed: the clock `hours` on
 bool world_cond(int root);
+// THE OBJECTIVES (mm_library.cpp; project/data/objectives.json): the current one (a catalogue index, -1 all done), its
+// count now (books found or shelved, for "3 / 10"), and a step over them (quiet: no HUD note -- a save caught up on load).
+// objective_serial counts completions; objective_last is the last one done (an index, -1 none)
+int objective_current();
+int objective_progress(int i);
+int objectives_step(bool quiet);
+int objective_serial();
+int objective_last();
 
 // AUDIO (mm_audio.cpp, docs/audio-events.md): the sim names a cue, the frame plays it. Presentation:
 // nothing is read back. entity -1 (or a 2D cue) is heard everywhere.
@@ -284,6 +296,11 @@ void hands_motion(PlayerState* p, int pe);           // drive the held item this
 void hands_tick(PlayerState* p, int pe);             // Forbidden: too hot
 bool hands_take(PlayerState* p, int pe, int item, bool ignore_reach);   // into the hands (Beckon: from afar)
 bool hands_shelve(int pe, int item, int slot);       // into a slot from anywhere (Recall)
+// FP-11 (the playtest, 2026-12-13: an oversize book was offered and shelved on a row too short for it): does the item
+// fit the slot's clear space -- its height, width and depth? A slot without authored sizes (0) takes anything. The aim,
+// the home marker, the row glow and the shelving all ask it: a book that does not fit is never offered, never placed
+bool slot_fits(int slot, int item);
+bool book_fit_size(int item, i32* h, i32* d, i32* w);   // its height, depth and thickness, mm (false: not measured)
 // the holder lets go (keeps the item where it is); into_bag: into the holder's bag, which counts as held (design ruling,
 // 2026-11-27): its curses go on working on that body
 void item_release_from(int item, int player, bool into_bag = false);
@@ -300,7 +317,7 @@ int shelf_home_slot_one(int item);                   // the same, asked for this
 void shelf_home_slots_all(std::vector<int>& out, int only_room = -1);   // every item instance's shelf_home_slot, one pass
 // SAVES THAT LOAD IN EVERY LATER BUILD (mm_save_compat.cpp): after a load is applied, the migrations from its version up
 // to this build's and the reconciliation with this build's house; what each did
-struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, rehomed = 0, loosened = 0, hands_cleared = 0, reseated = 0; bool layout_changed = false; };
+struct SaveLoadReport { int from = 0, hashes_renamed = 0, slots_emptied = 0, rehomed = 0, loosened = 0, hands_cleared = 0, reseated = 0, objectives_caught_up = 0, reshelved = 0, shelved_before = 0, shelved_after = 0, correct_before = 0, correct_after = 0; bool layout_changed = false; };
 SaveLoadReport save_after_load(int file_version);
 i32 save_layout_hash();                               // the house's shelf slots as this build lays them (key, rule, place)
 void save_reconcile(SaveLoadReport& r);

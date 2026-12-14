@@ -1,0 +1,30 @@
+{
+ "bmat": 1,
+ "base_color": [
+  1,
+  1,
+  1
+ ],
+ "base_map": "cover_a-summons-for-tuesday_held.webp",
+ "normal_map": "cover_a-summons-for-tuesday_normal.avif",
+ "normal_scale": 1.0,
+ "orm_map": "cover_a-summons-for-tuesday_orm.avif",
+ "roughness": 1.0,
+ "metallic": 1.0,
+ "occlusion_strength": 1.0,
+ "emissive": [
+  1,
+  1,
+  1
+ ],
+ "emissive_strength": 3.5,
+ "uv_scale": [
+  1,
+  1
+ ],
+ "wrap": "clamp",
+ "source": "art/tools/held_covers.py",
+ "held_of": "a-summons-for-tuesday",
+ "blank": "SM_Book_Octavo",
+ "emissive_map": "cover_a-summons-for-tuesday_emissive.webp"
+}

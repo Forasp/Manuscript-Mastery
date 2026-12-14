@@ -209,11 +209,14 @@ def make_clips():
     CLIPS.clear()
     # ---- loops: idle, holds, letter, reading
     clip('idle_empty', [(1, IDLE), (96, IDLE)], loop=True, use='nothing held: the right hand rests at the lower edge')
-    for size in ('s', 'l'):
+    for size in ('s', 'l') + bh.FORM_SIZES:
         for n in (1, 2, 3, 4):
             h = hold(size, n)
             clip(f'hold_{size}{n}', [(1, h), (72, h)], loop=True, amp=0.8 + 0.1 * n,
-                 use=f'a stack of {n} {"octavo or duodecimo" if size == "s" else "quarto or folio"} book(s) on SOCKET_Stack')
+                 use=f'a stack of {n} {bh.SIZE_NAME[size]}(s) on {bh.STACK_SOCKET[size]}' + ('' if size in 'sl' else ' (NEW, FP-14)'))
+    # (FP-14) the scroll across both hands, the fingers round the roll (fp_rig's fit)
+    hs = bh.scroll_hold()
+    clip('hold_scroll', [(1, hs), (72, hs)], loop=True, amp=0.8, use='NEW (FP-14): a scroll lying across both hands on SOCKET_Scroll')
     hl = letter_hold()
     clip('hold_letter', [(1, hl), (72, hl)], loop=True, amp=0.8, use='a letter or document (SM_Doc_*) on SOCKET_Letter, held up facing the eye')
     rb, lb = READ['R'], READ['L']
@@ -307,12 +310,15 @@ def make_clips():
         return keys
     clip('walk_empty', gait(IDLE, 12, 0.010, 0.006, 0.015, 2), loop=True, amp=0.5, use='NEW: walking, nothing held (loop: 4 steps)')
     clip('sprint_empty', gait(IDLE, 8, 0.022, 0.010, 0.05, 2), loop=True, amp=0.3, use='NEW: sprinting, nothing held (loop: 4 strides)')
-    for size in ('s', 'l'):
+    for size in ('s', 'l') + bh.FORM_SIZES:
         h = hold(size, 2)
         clip(f'walk_{size}', gait(h, 12, 0.008, 0.004, 0.0, 2), loop=True, amp=0.5,
-             use=f'NEW: walking while holding a {"small" if size == "s" else "large"}-book stack (any count): play instead of hold_{size}N')
+             use=f'walking while holding a stack of {bh.SIZE_NAME[size]}s (any count): play instead of hold_{size}N')
         clip(f'sprint_{size}', gait(h, 8, 0.016, 0.006, 0.0, 2), loop=True, amp=0.3,
-             use=f'NEW: sprinting while holding a {"small" if size == "s" else "large"}-book stack (any count)')
+             use=f'sprinting while holding a stack of {bh.SIZE_NAME[size]}s (any count)')
+    hs = bh.scroll_hold()
+    clip('walk_scroll', gait(hs, 12, 0.008, 0.004, 0.0, 2), loop=True, amp=0.5, use='NEW (FP-14): walking with a scroll: play instead of hold_scroll')
+    clip('sprint_scroll', gait(hs, 8, 0.016, 0.006, 0.0, 2), loop=True, amp=0.3, use='NEW (FP-14): sprinting with a scroll')
 
     # ---- read_turn, light_lamp and the casts: build_hands' keys, run through the new splines and overlap
     # (round 2) the page is turned palm down, the hand rolling over from the palm-up hold as it lifts (was the back of
