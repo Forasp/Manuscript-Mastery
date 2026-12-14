@@ -821,13 +821,14 @@
    "yaw": 135
   },
   {
-   "mesh": "SM_Gallery_Round_R9",
+   "mesh": "SM_Gallery_Round_R9_Well",
    "pos": [
     0,
     0,
     3
    ],
-   "yaw": 225
+   "yaw": 225,
+   "note": "the well over the spiral below (its yaw = this segment's - 225)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -935,13 +936,14 @@
    "yaw": 90
   },
   {
-   "mesh": "SM_Gallery_Round_R9",
+   "mesh": "SM_Gallery_Round_R9_Well",
    "pos": [
     0,
     0,
     6
    ],
-   "yaw": 135
+   "yaw": 135,
+   "note": "the well over the spiral below (its yaw = this segment's - 225)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1022,11 +1024,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.205,
-    -6.783,
+    -3.272,
+    -7.899,
     6
    ],
-   "yaw": -217.5,
+   "yaw": -202.5,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1042,11 +1044,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -6.783,
-    5.205,
+    -7.899,
+    3.272,
     6
    ],
-   "yaw": -307.5,
+   "yaw": -292.5,
    "note": "ring 2: the timeline climbs round the wall"
   },
   {
@@ -1069,13 +1071,14 @@
    "yaw": 0
   },
   {
-   "mesh": "SM_Gallery_Round_R9",
+   "mesh": "SM_Gallery_Round_R9_Well",
    "pos": [
     0,
     0,
     9
    ],
-   "yaw": 45
+   "yaw": 45,
+   "note": "the well over the spiral below (its yaw = this segment's - 225)"
   },
   {
    "mesh": "SM_Gallery_Round_R9",
@@ -1194,11 +1197,11 @@
   {
    "mesh": "SM_Bookcase_Standard",
    "pos": [
-    -5.205,
-    6.783,
+    -3.272,
+    7.899,
     9
    ],
-   "yaw": -322.5,
+   "yaw": -337.5,
    "note": "ring 3: the timeline climbs round the wall"
   },
   {
@@ -1228,7 +1231,7 @@
     -5.374,
     3
    ],
-   "yaw": 0,
+   "yaw": 270,
    "note": "the spiral up to the next ring"
   },
   {
@@ -1238,7 +1241,7 @@
     5.374,
     6
    ],
-   "yaw": 0,
+   "yaw": 180,
    "note": "the spiral up to the next ring"
   },
   {

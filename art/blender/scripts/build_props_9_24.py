@@ -535,6 +535,136 @@ def build_round_gallery(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9'
     return ob
 
 
+# THE GALLERY OVER A SPIRAL (Flett's Shelves: its iron spirals stand in the gallery band, R 0.9 m at 7.6 m from the room
+# centre, and the ring above was solid, so a keeper climbing met its underside 2.8 m up at the fifth step). The same
+# segment with a WELL over the spiral: the floor is cut away over the part of the climb a head passes under (the treads
+# from step 4 on) and kept over the stair's gap and its first steps, where it is the landing the top step walks out onto.
+# The spiral kit's frame: its first step's leading edge at 0 deg (atan2(y, x), Blender), climbing counter-clockwise, the
+# top step ending at 306 deg. In this segment's frame the spiral stands at (0, WELL_R) and its yaw is the segment's yaw
+# minus 225 (so the layout turns each spiral to match the segment over it); the floor kept is the wedge between 81 and
+# 195 deg round the well's centre, i.e. the spiral's 306..420 deg.
+WELL_R, WELL_HOLE, WELL_KEEP = 7.6, 1.0, (81.0, 195.0)
+WELL_COLUMN = 0.12          # the floor stops this far round the spiral's column
+WELL_RAIL_END = 401.0       # the well's rail runs to here round its +x edge: past it the top treads are within 0.3 m of the floor
+
+
+def gallery_well_outline(R=9.0, D=2.0, arc=45.0, rc=WELL_R, rh=WELL_HOLE, keep=WELL_KEEP):
+    """The floor's outline (x, y), in order round it: the segment's band less the well's sector (the disc of radius rh at
+    (0, rc) between keep[1] and keep[0] + 360 deg). Also the angles where the well's edge meets the inner edge."""
+    ri, h = R - D, math.radians(arc / 2)
+    s = (ri * ri - rh * rh - rc * rc) / (2 * rc * rh)           # the well's edge crosses the inner edge at sin t = s
+    t_in = [math.degrees(math.pi - math.asin(s)), math.degrees(2 * math.pi + math.asin(s))]   # ~220, ~320
+    well = lambda t: (rh * math.cos(math.radians(t)), rc + rh * math.sin(math.radians(t)))
+    inner = lambda x: math.asin(x / ri)
+    ring = lambda r, a0, a1, n: [(math.sin(a0 + (a1 - a0) * k / n) * r, math.cos(a0 + (a1 - a0) * k / n) * r) for k in range(n + 1)]
+    steps = lambda t0, t1: [well(t0 + (t1 - t0) * k / max(1, round(abs(t1 - t0) / 4))) for k in range(max(1, round(abs(t1 - t0) / 4)) + 1)]
+    xr, xl = well(t_in[1])[0], well(t_in[0])[0]
+    out = ring(R, -h, h, 12)                                                    # the outer edge, left to right
+    out += ring(ri, h, inner(xr), 6)                                            # the inner edge, right end to the well
+    out += steps(t_in[1], keep[0] + 360)                                        # round the well's +x side
+    col = lambda t: (WELL_COLUMN * math.cos(math.radians(t)), rc + WELL_COLUMN * math.sin(math.radians(t)))
+    out += [col(keep[0] + (keep[1] - keep[0]) * k / 8) for k in range(9)]       # round the column (the wedge's point)
+    out += steps(keep[1], t_in[0])                                              # the well's left side
+    out += ring(ri, inner(xl), -h, 6)                                           # the inner edge, the well to the left end
+    o = []
+    for p in out:
+        if not o or (abs(p[0] - o[-1][0]) > 1e-6 or abs(p[1] - o[-1][1]) > 1e-6):
+            o.append(p)
+    return o, t_in
+
+
+def _ray_out(poly, c, t):
+    """Where the ray from c at angle t (deg) leaves the closed outline poly: the farthest crossing."""
+    dx, dy = math.cos(math.radians(t)), math.sin(math.radians(t))
+    best = None
+    for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]):
+        ex, ey = bx - ax, by - ay
+        den = dx * ey - dy * ex
+        if abs(den) < 1e-12:
+            continue
+        u = ((ax - c[0]) * ey - (ay - c[1]) * ex) / den
+        v = ((ax - c[0]) * dy - (ay - c[1]) * dx) / den
+        if u > 1e-6 and -1e-9 <= v <= 1 + 1e-9 and (best is None or u > best):
+            best = u
+    return (c[0] + dx * best, c[1] + dy * best) if best is not None else None
+
+
+def build_round_gallery_well(coll, R=9.0, D=2.0, arc=45.0, name='SM_Gallery_Round_R9_Well'):
+    """SM_Gallery_Round_R9 with the well over a spiral stair (above): the walk surface at z = 0, 0.2 m thick, the railing
+    round the inner edge where the floor is; COL_ hulls in fans round the well's centre (each convex)."""
+    th = 0.2
+    poly, t_in = gallery_well_outline(R, D, arc)
+    bm = bmesh.new()
+    top = [bm.verts.new((x, y, 0.0)) for x, y in poly]
+    bot = [bm.verts.new((x, y, -th)) for x, y in poly]
+    f = bm.faces.new(top)
+    f.material_index = OAK
+    f = bm.faces.new(list(reversed(bot)))
+    f.material_index = WOOD
+    n = len(poly)
+    for k in range(n):
+        f = bm.faces.new((top[k], bot[k], bot[(k + 1) % n], top[(k + 1) % n]))
+        f.material_index = WOOD
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4], quad_method='BEAUTY', ngon_method='BEAUTY')
+    in_well = lambda p: math.hypot(p.x, p.y - WELL_R) < WELL_HOLE + 0.08 and not (
+        WELL_KEEP[0] <= math.degrees(math.atan2(p.y - WELL_R, p.x)) % 360 <= WELL_KEEP[1])
+    a0, a1, seg = math.radians(-arc / 2), math.radians(arc / 2), 12
+    rail = _arc(R - D + 0.05, 1.0, a0, a1, seg)
+    for k in range(seg):
+        if not (in_well(rail[k]) or in_well(rail[k + 1])):
+            mm.add_cylinder_between(bm, rail[k], rail[k + 1], 0.03, 6, WOOD, caps=False)
+    for p in _arc(R - D + 0.05, 0, a0, a1, seg)[::2]:
+        if not in_well(p):
+            mm.add_cylinder_between(bm, p, p + Vector((0, 0, 1.0)), 0.018, 6, WOOD, caps=False)
+    # THE WELL'S RAIL (so the walkway can't be walked off into it): the gallery's rail, 0.05 m in from the edge, along the
+    # wedge's side over the low treads and round the well's edges, open only where the top step meets the floor
+    at = lambda r, t: Vector((r * math.cos(math.radians(t)), WELL_R + r * math.sin(math.radians(t)), 0.0))
+    n195 = Vector((math.cos(math.radians(WELL_KEEP[1] - 90)), math.sin(math.radians(WELL_KEEP[1] - 90)), 0.0)) * 0.05
+    runs = [[at(r, WELL_KEEP[1]) + n195 for r in (WELL_COLUMN + 0.1, WELL_HOLE + 0.05)]
+            + [at(WELL_HOLE + 0.05, WELL_KEEP[1] + (t_in[0] - WELL_KEEP[1]) * k / 6) for k in range(1, 7)],
+            [at(WELL_HOLE + 0.05, t_in[1] + (WELL_RAIL_END - t_in[1]) * k / 16) for k in range(17)]]
+    up = Vector((0, 0, 1.0))
+    for run in runs:
+        for a, b in zip(run, run[1:]):
+            mm.add_cylinder_between(bm, a + up, b + up, 0.03, 6, WOOD, caps=False)
+        for p in run[::2] + ([run[-1]] if len(run) % 2 == 0 else []):
+            mm.add_cylinder_between(bm, p, p + up, 0.018, 6, WOOD, caps=False)
+    ob = finish(name, bm, coll, smooth_angle=25)
+    for j, run in enumerate(runs):                              # the rail's colliders: thin slabs, a few points each
+        for i in range(0, len(run) - 1, 4):
+            seg = run[i:i + 5]
+            pts = []
+            for a, b in zip(seg, seg[1:]):
+                d = (b - a).normalized()
+                side = Vector((-d.y, d.x, 0.0)) * 0.03
+                pts += [q + side * sgn + Vector((0, 0, z)) for q in (a, b) for sgn in (-1, 1) for z in (0.0, 1.03)]
+            mm.collider_hull(f'COL_{name[3:]}_Rail_{j}_{i // 4}', pts, coll)
+    # the colliders: fans round the well's centre c. Over the kept wedge each fan runs from c itself; round the well
+    # from its edge; the void between t_in[0] and t_in[1] (inside the inner edge) has none
+    c = (0.0, WELL_R)
+    fans = [(WELL_KEEP[0] + (WELL_KEEP[1] - WELL_KEEP[0]) * k / 4, WELL_KEEP[0] + (WELL_KEEP[1] - WELL_KEEP[0]) * (k + 1) / 4, False) for k in range(4)]
+    fans += [(WELL_KEEP[1], t_in[0], True)]
+    m = 6
+    fans += [(t_in[1] + (WELL_KEEP[0] + 360 - t_in[1]) * k / m, t_in[1] + (WELL_KEEP[0] + 360 - t_in[1]) * (k + 1) / m, True) for k in range(m)]
+    for i, (ta, tb, edge) in enumerate(fans):
+        pts = []
+        for t in (ta, tb):
+            rr = WELL_HOLE if edge else WELL_COLUMN
+            near = (c[0] + rr * math.cos(math.radians(t)), c[1] + rr * math.sin(math.radians(t)))
+            pts.append(near)
+            far = _ray_out(poly, c, t)
+            if far:
+                pts.append(far)
+        for x, y in poly:                                       # the outline's corners inside the fan, beyond the well
+            d = math.degrees(math.atan2(y - c[1], x - c[0])) % 360
+            lo, hi = ta % 360, tb % 360
+            inside = lo <= d <= hi if lo <= hi else (d >= lo or d <= hi)
+            if inside and math.hypot(x - c[0], y - c[1]) >= (WELL_HOLE if edge else WELL_COLUMN) - 1e-6:
+                pts.append((x, y))
+        mm.collider_hull(f'COL_{name[3:]}_{i}', [Vector((x, y, z)) for x, y in pts for z in (-th, 0.0)], coll)
+    return ob
+
+
 def build_great_fire(coll):
     """SM_FireFlames_Great: the lit fire for SM_Hearth_Great (game core, 2026-12-06: SM_FireFlames is sized for the
     small SM_Fireplace and read as small teardrops in the 4 m hearth). Three split logs across the firedogs with
@@ -639,7 +769,8 @@ def modules():
         ('SM_BellFrame', build_bell_frame), ('SM_Bell_Drowned', build_bell), ('SM_Gramophone', build_gramophone),
         ('SM_DrawerCabinet_1m', build_drawer_cabinet), ('SM_Stair_Tier_1_5m', build_tier_stair),
         ('SM_ReturnsDoorModel', build_returns_model), ('SM_Wall_Round_R9_6', build_round_wall),
-        ('SM_Gallery_Round_R9', build_round_gallery), ('SM_Backdrop_8m', build_backdrop),
+        ('SM_Gallery_Round_R9', build_round_gallery), ('SM_Gallery_Round_R9_Well', build_round_gallery_well),
+        ('SM_Backdrop_8m', build_backdrop),
         ('SM_HouseDial', build_house_dial),
         ('SM_ShrineAltar', build_shrine_altar),
         ('SM_FireFlames_Great', build_great_fire),
