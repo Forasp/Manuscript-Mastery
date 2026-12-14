@@ -1666,7 +1666,58 @@ static int old_saves_load();
 // copy stand still on the closed Undercroft trapdoor, then it opens as its puzzle opens it (vestibule.trapdoor-opens:
 // the leaf deactivated, the open one activated) with no key pressed by either. Both must drop down the shaft -- gravity
 // and the ground check were applied only while a body walked, so they hung in the air until a key was pressed
+// EVERY PLACE THE GAME PUTS A KEEPER IS ON THE GROUND (the idle fall's gate review): a door's arrival point (its threshold,
+// `spawn` in front along its -Z, at the door's own height: mm_hands.cpp's through) and the keeper's start must have
+// floor under them within a step -- else a keeper arriving there drops (and before the idle fall, hung in the air until
+// a key was pressed). Each one that has not is named, with how far down the floor is
+static void arrivals_survey() {
+    auto& comps = game::W_comps();
+    const Vec3fp down{ fp::from_int(0), fp::from_int(-1), fp::from_int(0) };
+    auto floor_gap = [&](const Vec3fp& at, float* gap) {     // the floor from 0.38 m above to 0.42 m below, else how far
+        game::WorldPhysHit h{};
+        const Vec3fp from{ at.x, at.y + milli_fp(mu(0.38f)), at.z };
+        if (game::world_phys_raycast(from, down, milli_fp(mu(0.8f)), 1u, &h, -1)) { *gap = 0.f; return true; }
+        *gap = game::world_phys_raycast(from, down, milli_fp(mu(30.f)), 1u, &h, -1) ? float(fp_milli(h.t)) / 1000.f / UNITS_PER_METRE - 0.38f : 30.f;
+        return false;
+    };
+    int doors = 0, bad = 0;
+    // (every room's colliders present: physics residency keeps only rooms with a body in them; it is put back after)
+    game::world_residency_set(false, 90);
+    ticks(2);
+    for (u32 i = 0, n = T.door >= 0 ? comps.instance_count(u32(T.door)) : 0; i < n; ++i) {
+        const int e = comps.instance_entity(u32(T.door), i);
+        const auto* d = static_cast<const DoorState*>(comps.instance_state(u32(T.door), i));
+        bool paired = false;                                   // an arrival only where the other end exists
+        for (u32 j = 0; j < n && !paired; ++j) {
+            const auto* o = static_cast<const DoorState*>(comps.instance_state(u32(T.door), j));
+            paired = j != i && o->door == d->door && o->end != d->end;
+        }
+        if (!paired) continue;
+        ++doors;
+        const bliss::Transform& w = game::W_entities().world(e);
+        const Vec3fp back = bliss::q_rotate(w.rot, Vec3fp{ fp::from_int(0), fp::from_int(0), fp::from_int(-1) });
+        Vec3fp at = w.pos + back * milli_fp(d->spawn);
+        at.y = w.pos.y;
+        float gap = 0.f;
+        if (!floor_gap(at, &gap)) {
+            ++bad;
+            std::printf("  (an arrival in the air: through to %s, the keeper arrives at %.2f %.2f %.2f, the floor %.2f m below)\n",
+                        object_name(e), float(fp_milli(at.x)) / 1000.f / UNITS_PER_METRE, float(fp_milli(at.y)) / 1000.f / UNITS_PER_METRE,
+                        float(fp_milli(at.z)) / 1000.f / UNITS_PER_METRE, gap);
+        }
+    }
+    float sg = 0.f;
+    const int lib = E("Librarian");
+    const bool start_ok = lib >= 0 && floor_gap(world_pos(lib), &sg);
+    game::world_residency_set(true, 90);
+    ticks(2);
+    std::printf("arrivals: %d door arrivals, %d with no floor under them; the keeper where it stands %s\n", doors, bad,
+                start_ok ? "on the floor" : "IN THE AIR");
+    CHECK_EQ(bad, 0);
+    CHECK(start_ok);
+}
 static void idle_fall_check() {
+    arrivals_survey();
     const int td = E("Undercroft Trapdoor"), open_leaf = E("Undercroft Trapdoor (open)");
     CHECK(td >= 0 && open_leaf >= 0 && active(td) && !active(open_leaf));
     if (td < 0 || open_leaf < 0) return;
