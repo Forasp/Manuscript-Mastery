@@ -52,11 +52,29 @@ function bootEngine(enginePath, quiet) {
   delete globalThis.fetch;
   // the engine to run: the caller's, else $BLISS_ENGINE (the dev server sets it to the
   // engine it serves, so its tools compile with the same component set), else build/web
-  const M = require(path.resolve(enginePath || process.env.BLISS_ENGINE ||
-    path.join(__dirname, '..', 'build', 'web', 'bliss.js')));
+  const js = path.resolve(enginePath || process.env.BLISS_ENGINE ||
+    path.join(__dirname, '..', 'build', 'web', 'bliss.js'));
+  const M = require(js);
   M.print = t => { if (!quiet) console.log('[engine] ' + t); };
   M.printErr = t => console.error('[engine] ' + t);
-  return new Promise(res => { M.onRuntimeInitialized = () => res(M); });
+  return new Promise(res => { M.onRuntimeInitialized = () => { loadDataPackNode(M, path.dirname(js)); res(M); }; });
+}
+// THE GAME'S DATA PACK, in node (docs/shipping.md > The data pack): a build that ships one
+// (bliss_data_pack_expected) reads its catalogue from it inside bliss_init, so every tool that boots
+// the engine hands it over first, as the shells do: game_data.bdp beside bliss.js, gunzipped when it
+// is gzipped (tools/data_pack.py --gzip). A missing or refused pack is said; the boot goes on.
+function loadDataPackNode(M, dir) {
+  if (!M._bliss_data_pack_expected || !M._bliss_data_pack_expected()) return 0;
+  try {
+    let bytes = fs.readFileSync(path.join(dir, 'game_data.bdp'));
+    if (bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = require('zlib').gunzipSync(bytes);
+    const p = M._bliss_data_pack_begin(bytes.length);
+    if (!p) throw new Error('it does not fit (' + bytes.length + ' bytes)');
+    M.HEAPU8.set(bytes, p);
+    const n = M._bliss_data_pack_commit();
+    if (n < 0) throw new Error(M.UTF8ToString(M._bliss_data_pack_error()));
+    return n;
+  } catch (e) { console.error('[engine] the data pack did not load: ' + (e.message || e)); return 0; }
 }
 
 // Parse a .bscene text and rebuild the C++ scene through the SAME

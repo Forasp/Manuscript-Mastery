@@ -245,6 +245,13 @@ catalogue, 57 JSON files, 11 MB). Embedded in the wasm as a C++ table, they were
   (`tools/build_game.py`) carries it inline (`BLISS_DATA_PACK_B64`). Node tools read the file
   (`tests/build_determinism.js`). Natively, `bliss_data_pack_load_file(path)`.
 - **The export** ships it in the first pack, gzipped, a boot member like the wasm.
+- **Gzipped at rest** (2026-12-14, `data_pack.py --gzip`): the whole file gzipped (level 9, mtime 0,
+  deterministic). A host with a per-file cap or one that does not compress octet-stream gets a small
+  file either way (Manuscript Mastery: 35.7 MB stored, 5.2 MB gzipped). The shells see the gzip
+  magic (1F 8B) and unpack it with the browser's own `DecompressionStream`; node tools that boot the
+  engine (`tools/scene_compiler.js` bootEngine: publish, the scene API, the sim runner,
+  `tests/build_determinism.js`) gunzip it and hand it over before `bliss_init`, as a page does. A
+  native harness (`bliss_data_pack_load_file`) reads only an unzipped pack.
 - **Proved:** ctest `data_pack` (`tests/data_pack_test.cmake`, `shell/data_pack_test.inc`) writes a
   pack with the tool and checks every file comes back in order, byte for byte, by name, before
   and after `bliss_init`, and that bad packs are refused.
@@ -331,7 +338,48 @@ Run it both ways: hosts that serve Range and hosts that do not are both common. 
 does all of this in the sweep for the fixture project, and also unpacks the zip and boots the
 unpacked copy. `node tools/static_server.js --root <bundle>` serves a bundle for a look by hand.
 
+## The browser gate (2026-12-14)
+
+A shipped game's front door. With project.json `"export": { "gate": {...} }` (or `true`), the export
+writes `shell/gate.html` as the entry (`index.html`) and the game page as `gate.play` (default
+`play.html`). The gate runs before the wasm, the data pack or any pack is fetched, and checks the
+browser by FEATURE, never by its name: WebAssembly (a minimal module validates), `navigator.gpu`, an
+adapter (`requestAdapter`, high-performance, at most 4 s, as `rhi_webgpu.js` waits), a device with
+what the engine requires (`rhi_webgpu.js` init asks for no required features and the default limits;
+the gate's `GPU_REQUIRED` says the same and must follow it), and a WebGPU canvas configured with the
+preferred format. A pass goes on to the game page at once (the query and hash kept); a failure shows
+the splash: "your browser doesn't support WebGPU", the reason, the supported browsers (desktop
+Chrome, Edge, Opera and other Chromium browsers; newer Firefox and Safari if they pass the same
+check) with download links, and "Check again". Nothing heavy is fetched for a browser that cannot
+play; the display font (`gate.font`, a project path, copied as `gate/display.<ext>`) is fetched only
+when the splash shows. `gate.theme` sets its colours (`background`, `panel`, `border`, `text`, `high`,
+`accent`, `muted`, `ink`).
+
+**After the gate.** The game page of a gated export knows its gate (`BLISS_GATE_PAGE`): if WebGPU
+fails there after all, it goes back to the gate with `?why=...` (the splash, with the reason) rather
+than offering its WebGL2 fallback; `?gpu=webgl2` still asks for WebGL2 on purpose. A device LOST in
+play (a driver reset) is not an unsupported browser: the game saves and asks for a reload, as
+before, and the reload meets the gate again.
+
+**Proved:** `tests/e2e_boot.js` (the game's) opens `gate.html` in Edge (it goes on to the game),
+with `navigator.gpu` taken away and with no adapter (the splash, the reason, nothing heavy
+fetched), and the game page without WebGPU (back to the gate). `tests/static_boot.js` follows the
+gate's step to the game page and fails on its splash.
+
+**Switching build/web between a data-pack head and an older one** (2026-12-14): `BLISS_DATA_PACK` is
+a CMake cache value the game sets with FORCE; an older game's CMake never clears it, so its engine
+still expects a pack (and the stale, gzipped one it cannot read). Going from a pack head to an older
+head, configure `build/web` from clean or run `cmake -U BLISS_DATA_PACK build/web`.
+
 ## Hosting it yourself
+
+**The per-file cap** (2026-12-14). Some static hosts refuse a file past a size: Cloudflare's static
+assets take files under 25 MiB (26,214,400 bytes). `tools/check_file_cap.js <dir>` lists every
+served file at or past it (CMake's own files, objects, archives and kept-apart source maps are
+passed over) and fails. `publish_project.js` runs it on what it published (and on the engine's
+folder, when the published folder sits beside `bliss.wasm`), and `export_static.js` on its output,
+whose default pack is 24 MB (it was 32, itself past the cap). A game with data files ships them in
+a gzipped data pack (The data pack, above) rather than in the wasm.
 
 1. Export and check, as above. A game can wrap both, for example in a script in its own repository.
 2. Copy the bundle directory (or unpack the zip) to the web server, as it is. Any server that serves

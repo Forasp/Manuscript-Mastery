@@ -51,7 +51,8 @@ async function launch(EDGE) {
 // WRITING'S DATA IN THE WEB BUILD, checked before anything boots: without it the game starts with no
 // books, rooms or doors and the page only shows "no HUD". The web build imports writing (tools/
 // import_writing.py, at configure time, with the Python CMake found: PyYAML needed) into
-// build/web/generated/writing_data and embeds it (mm_data_embed.cpp). Say plainly what is missing.
+// build/web/generated/writing_data and packs it (game_data.bdp beside bliss.js; a build without a
+// pack embeds it, mm_data_embed.cpp). Say plainly what is missing.
 function checkWriting(WEB, r) {
   const gen = path.join(WEB, '..', 'generated');
   const dir = path.join(gen, 'writing_data');
@@ -69,9 +70,18 @@ function checkWriting(WEB, r) {
       if (!n) problems.push(`books/${room}.json has no books`);
     }
   }
+  // the data reaches the game one of two ways: a web build ships it beside the wasm in the engine's
+  // data pack (game_data.bdp, gzipped; CMakeLists.txt, the host's 25 MiB cap), a native one embeds it.
+  // THE PACK IS CHECKED CURRENT, file by file: every project/data and writing_data file is in it under
+  // the name the embed used ("1:" before writing's), byte for byte, with nothing else; and no writing
+  // source is newer than the pack (an edit CMake has not re-imported: re-configure).
+  const pack = path.join(WEB, 'game_data.bdp');
   const embed = path.join(gen, 'mm_data_embed.cpp');
-  const embedded = fs.existsSync(embed) && fs.readFileSync(embed, 'utf8').includes('books/vestibule.json');
-  if (!embedded) problems.push(`${embed} does not embed writing's books (the build has none)`);
+  if (fs.existsSync(pack)) problems.push(...checkPack(pack, dir));
+  else {
+    const embedded = fs.existsSync(embed) && fs.readFileSync(embed, 'utf8').includes('books/vestibule.json');
+    if (!embedded) problems.push(`${embed} does not embed writing's books, and there is no ${pack} (the build has none)`);
+  }
   if (problems.length) {
     console.error('FAIL: THE WEB BUILD HAS NO WRITING DATA, so the game would boot without its books, rooms and doors:\n  ' +
                   problems.join('\n  ') + '\n  Re-configure build/web with a Python that has PyYAML ' +
@@ -80,6 +90,72 @@ function checkWriting(WEB, r) {
   }
   r.ok(`writing's data is in the web build (${SLICE_ROOMS.length} rooms' books, the door graph, facts, curses)`);
   return dir;
+}
+
+// THE DATA PACK'S MEMBERS (bliss/tools/data_pack.py: a save_file container, BSV1, its body a BDP1
+// index of names and lengths then the bodies, each followed by a 0), gunzipped when gzipped
+function readPack(file) {
+  let b = fs.readFileSync(file);
+  if (b[0] === 0x1f && b[1] === 0x8b) b = require('zlib').gunzipSync(b);
+  if (b.toString('latin1', 0, 4) !== 'BSV1') throw new Error('not a data pack (no BSV1)');
+  if (b.readUInt16LE(6) & 1) throw new Error('a packed (lz) body: this check reads stored packs only');
+  const bodyLen = b.readUInt32LE(20);
+  let o = 24;
+  o += 2 + b.readUInt16LE(o);                        // the game's id
+  o += 2 + b.readUInt16LE(o);                        // the label
+  const pl = b.subarray(o, o + bodyLen);
+  if (pl.toString('latin1', 0, 4) !== 'BDP1') throw new Error('no BDP1 payload');
+  const n = pl.readUInt32LE(4);
+  const names = [];
+  let q = 8;
+  for (let i = 0; i < n; i++) {
+    const nl = pl.readUInt16LE(q); q += 2;
+    names.push([pl.toString('utf8', q, q + nl), pl.readUInt32LE(q + nl)]); q += nl + 4;
+  }
+  const members = new Map();
+  for (const [name, len] of names) { members.set(name, pl.subarray(q, q + len)); q += len + 1; }
+  return members;
+}
+function checkPack(pack, writingDir) {
+  const problems = [];
+  let members;
+  try { members = readPack(pack); } catch (e) { return [`${pack} cannot be read: ${e.message}`]; }
+  const want = new Map();
+  const add = (base, prefix) => {
+    const walk = rel => {
+      for (const e of fs.readdirSync(path.join(base, rel), { withFileTypes: true })) {
+        const r = rel ? rel + '/' + e.name : e.name;
+        if (e.isDirectory()) walk(r); else if (e.name.endsWith('.json')) want.set(prefix + r, path.join(base, r));
+      }
+    };
+    if (fs.existsSync(base)) walk('');
+  };
+  add(path.join(ROOT, 'project', 'data'), '');
+  add(writingDir, '1:');
+  for (const [name, file] of want) {
+    const m = members.get(name);
+    if (!m) problems.push(`${pack} lacks ${name}`);
+    else if (!m.equals(fs.readFileSync(file))) problems.push(`${pack} has an old ${name} (it differs from ${file})`);
+  }
+  for (const name of members.keys()) if (!want.has(name)) problems.push(`${pack} carries ${name}, which is no longer a data file`);
+  if (!members.has('1:books/vestibule.json')) problems.push(`${pack} does not carry writing's books (the build has none)`);
+  // writing's sources newer than the pack: imported by configure, so CMake has not seen the edit
+  const packTime = fs.statSync(pack).mtimeMs;
+  const W = path.join(ROOT, 'writing');
+  const sources = ['facts.yaml', 'rooms.md', 'works/volumes.json', 'look-texts.yaml', 'panel-texts.yaml', 'teaching.yaml']
+    .map(f => path.join(W, f));
+  const books = rel => {
+    const d = path.join(W, 'books', rel);
+    if (!fs.existsSync(d)) return;
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const r = rel ? rel + '/' + e.name : e.name;
+      if (e.isDirectory()) books(r); else if (e.name.endsWith('.yaml')) sources.push(path.join(W, 'books', r));
+    }
+  };
+  books('');
+  const newer = sources.filter(f => fs.existsSync(f) && fs.statSync(f).mtimeMs > packTime + 1000);
+  if (newer.length) problems.push(`${newer.length} writing source(s) are newer than ${pack} (e.g. ${path.relative(ROOT, newer[0])}): re-configure build/web`);
+  return problems.slice(0, 12).concat(problems.length > 12 ? [`... and ${problems.length - 12} more`] : []);
 }
 
 // the engine's publish (tools/publish_project.js), compiling the scenes with OUR engine build
@@ -352,4 +428,4 @@ const game = {
   },
 };
 
-module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, publish, serve, keyHome, watchedPage, game };
+module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, watchedPage, game };

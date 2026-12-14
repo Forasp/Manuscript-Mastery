@@ -6,6 +6,17 @@ only; `www.manuscriptmastery.app` redirects there). It is a static site: the eng
 (`bliss/docs/shipping.md`), served by a Cloudflare Worker that has **no code**, only static assets.
 Nothing runs on the server. Play is single-player in the browser.
 
+**"/" is the browser gate, then the game.** The bundle's `index.html` is the engine's browser gate
+(`bliss/shell/gate.html`): a small page that checks the browser can run the engine (WebGPU and
+WebAssembly) before anything heavy is fetched. A browser that can goes straight on to `play.html`,
+the shipped player page (the engine's `game.html`, with the project, its title and its packs
+written in by the export), which opens at the title screen. One that cannot gets a splash naming
+the supported browsers. No editor, engine landing page or project picker ships;
+`tools/check_web_bundle.py` fails on any page but these two, and the smoke check fails if
+`/editor.html` or `/game.html` answers. The
+public build is made with `-DMM_PUBLIC_BUILD=ON`, which compiles out the developer keys, so no
+browser setting can turn them on.
+
 ## What triggers a deploy
 
 - **A release tag** `v*` (for example `v0.1.0`) pushed to GitHub. Only the owner can create `v*`
@@ -52,6 +63,10 @@ CI has no GPU, so it cannot boot the game itself.
   permission on the domain. No entrypoint, no bindings (no storage,
   database or anything metered), observability off, preview URLs off. It holds no account details:
   those are the `production` environment's secrets.
+- **The deploy token** (`CLOUDFLARE_API_TOKEN`, with `CLOUDFLARE_ACCOUNT_ID`, both secrets of the
+  `production` environment, which admits only `v*` tags) is an account API token with the
+  **Workers Admin** permission on this one account (Cloudflare has retired the narrower "Workers
+  Scripts: Edit"), no zone permissions, and an expiry date. Rotate it before it expires.
 - `_headers`: HSTS, `nosniff`, a referrer policy, a permissions policy and a content security policy
   (report-only for now). No cross-origin isolation headers: the engine uses no threads.
   Caching stays at Cloudflare's default (revalidate with an ETag), so files from two releases never

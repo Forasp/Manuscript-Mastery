@@ -291,6 +291,10 @@ if(EMSCRIPTEN)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 ${CMAKE_CURRENT_SOURCE_DIR}/shell/game.html
                 $<TARGET_FILE_DIR:bliss>/game.html
+        # the browser gate (a shipped game's front door; tools/export_static.js, docs/shipping.md)
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${CMAKE_CURRENT_SOURCE_DIR}/shell/gate.html
+                $<TARGET_FILE_DIR:bliss>/gate.html
         # the ONE op protocol: the editor loads the same executor the
         # headless tools require (tools/scene_ops.js) â€” no second copy
         COMMAND ${CMAKE_COMMAND} -E copy_if_different

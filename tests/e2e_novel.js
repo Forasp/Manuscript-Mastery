@@ -431,8 +431,37 @@ const hash = s => {                                          // fact_hash (src/l
         await page.keyboard.press('Escape'); await game.frames(page, 4);
         const upBefore2 = await cardUp();
         const res = await rectOf(ids2['HUD Pause Button 0']);
-        await page.mouse.move(res.x + res.w / 2, res.y + res.h / 2); await game.frames(page, 4);
-        await page.mouse.down(); await game.frames(page, 2); await page.mouse.up(); await game.frames(page, 6);
+        // NOVEL_DIAG=1 (2026-12-14: the data-pack head's Resume click left the card up, twice; integration's did not):
+        // everything around the click, in one run -- the hit target, what the engine answered, the rects, focus,
+        // hover, pause, the heap -- before, between and after
+        const DIAG = !!process.env.NOVEL_DIAG;
+        const diagSnap = (label, x, y) => page.evaluate(([label, x, y, b0, card]) => {
+            const c = document.querySelector('canvas'), cr = c.getBoundingClientRect();
+            const el = document.elementFromPoint(x, y);
+            const rect = id => [0, 1, 2, 3].map(k => +Module._bliss_ui_rect(id, k).toFixed(1));
+            return { label, x, y, el: el ? el.tagName + '#' + (el.id || '') + '.' + (el.className || '') : null,
+                     canvas: [cr.left, cr.top, cr.width, cr.height, c.width, c.height], dpr: devicePixelRatio,
+                     b0: rect(b0), card: rect(card), over: Module._bliss_ui_pointer_over(), focus: Module._bliss_ui_focus(),
+                     heapMB: Math.round(Module.HEAPU8.length / 1048576), inGame: typeof inGame !== 'undefined' ? inGame : '?',
+                     engineReady: typeof engineReady !== 'undefined' ? engineReady : '?',
+                     plock: typeof plockHeld === 'function' ? plockHeld() : '?', log: (window.__novelDiag || []).splice(0) };
+        }, [label, x, y, ids2['HUD Pause Button 0'], ids2['HUD Pause Card']]);
+        if (DIAG) await page.evaluate(() => {
+            window.__novelDiag = [];
+            const L = (...a) => window.__novelDiag.push(a.join(' '));
+            const wrap = n => { const f = Module[n]; if (!f || f.__w) return; Module[n] = (...a) => { const r = f(...a); L(n, a.join(','), '->', r); return r; }; Module[n].__w = 1; };
+            wrap('_bliss_ui_pointer_button'); wrap('_bliss_ui_pointer_move'); wrap('_bliss_input_button');
+            for (const t of ['pointerdown', 'pointerup', 'pointermove'])
+                document.addEventListener(t, e => L('dom', t, e.target.tagName + '#' + (e.target.id || ''), e.offsetX, e.offsetY, 'btn', e.button), true);
+        });
+        const cx = res.x + res.w / 2, cy = res.y + res.h / 2;
+        if (DIAG) console.log('  [diag] ' + JSON.stringify(await diagSnap('before move', cx, cy)));
+        await page.mouse.move(cx, cy); await game.frames(page, 4);
+        if (DIAG) console.log('  [diag] ' + JSON.stringify(await diagSnap('after move', cx, cy)));
+        await page.mouse.down(); await game.frames(page, 2);
+        if (DIAG) console.log('  [diag] ' + JSON.stringify(await diagSnap('after down', cx, cy)));
+        await page.mouse.up(); await game.frames(page, 6);
+        if (DIAG) console.log('  [diag] ' + JSON.stringify(await diagSnap('after up', cx, cy)) + ' card up ' + await cardUp());
         const upAfter2 = await cardUp();
         if (upBefore2 && !upAfter2) r.ok('a click on the card\'s Resume closes it');
         else r.fail(`a click on Resume did not close the card (up before ${upBefore2}, after ${upAfter2})`);

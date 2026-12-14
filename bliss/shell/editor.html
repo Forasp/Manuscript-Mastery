@@ -8858,6 +8858,15 @@ $('cap-trace').addEventListener('click', () => {
 // bliss.js and handed to the engine BEFORE bliss_init (the game reads its catalogue while it
 // registers). A built single-file page carries it as window.BLISS_DATA_PACK_B64. A pack that does
 // not come is logged; the boot goes on (the game says what it is missing).
+// A GZIPPED PACK (2026-12-14, tools/data_pack.py --gzip: a host's 25 MiB file cap, and a host that
+// does not compress octet-stream): the gzip magic 1F 8B, unpacked by the browser's own
+// DecompressionStream. The unpacked buffer is dropped once it is in the heap.
+function dataPackUnzip(buf) {
+  const u = new Uint8Array(buf);
+  if (!(u.length > 2 && u[0] === 0x1f && u[1] === 0x8b)) return Promise.resolve(buf);
+  if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('this browser cannot unpack the gzipped data pack (no DecompressionStream)'));
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
 function loadDataPack() {
   if (!Module._bliss_data_pack_expected || !Module._bliss_data_pack_expected()) return Promise.resolve(0);
   const take = buf => {
@@ -8870,13 +8879,14 @@ function loadDataPack() {
     return n;
   };
   if (window.BLISS_DATA_PACK_B64) {
-    try { const s = atob(window.BLISS_DATA_PACK_B64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return Promise.resolve(take(u.buffer)); }
+    try { const s = atob(window.BLISS_DATA_PACK_B64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+          return dataPackUnzip(u.buffer).then(take).catch(e => { console.error('[bliss] data pack:', e.message || e); return 0; }); }
     catch (e) { console.error('[bliss] data pack:', e.message || e); return Promise.resolve(0); }
   }
   // fetched while the wasm compiled (shell/data_pack_pre.js), or now
   const got = Module.blissDataPackFetch ||
     fetch('game_data.bdp').then(r => r.ok ? r.arrayBuffer() : { error: 'HTTP ' + r.status });
-  return got.then(b => { if (b && b.error) throw new Error(b.error); return take(b); })
+  return got.then(b => { if (b && b.error) throw new Error(b.error); return dataPackUnzip(b); }).then(take)
     .catch(e => { console.error('[bliss] the data pack did not load:', e.message || e); return 0; });
 }
 let EDITOR_DATA_PACK_READ = false;
