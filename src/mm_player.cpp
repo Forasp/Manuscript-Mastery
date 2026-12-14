@@ -1831,7 +1831,8 @@ bool mm_frame(double now_ms, float dt) {
     {
         static int ui_pressed_was = -1;
         static double last_click_ms = -1e9;
-        const int ui_p = game::world_ui_pressed();
+        // (a fast tap -- pressed and released between two frames -- is the latched press: issue #46)
+        const int ui_p = game::world_ui_pressed() >= 0 ? game::world_ui_pressed() : game::world_ui_pressed_since();
         if (!game::world_pointer_locked()) {
             int k = -1;
             if (ui_p >= 0 && ui_p != ui_pressed_was) k = ui_p;
