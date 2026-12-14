@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # The static export booted from a plain host, as the release gate's "export" step (tools/release-gate.ps1):
-# the bundle exported as deploy-web.yml does (packs under 25 MiB), checked, then booted by
+# the PUBLIC build (build/web-public, -DMM_PUBLIC_BUILD=ON) exported as deploy-web.yml does (packs under
+# 25 MiB), checked, then booted by
 # bliss/tests/static_boot.js with HTTP Range and without. CI: .github/workflows/e2e.yml.
-#   bash tools/ci/static_boot.sh <shots dir>     (needs build/web, the runtime LFS files, BLISS_CHROMIUM, NODE_PATH)
+#   bash tools/ci/static_boot.sh <shots dir>     (needs build/web-public, the runtime LFS files, BLISS_CHROMIUM, NODE_PATH)
 set -euo pipefail
 shots="${1:-build/ci-shots/static-boot}"
 mkdir -p "$shots"
 out=build/web-export
 rm -rf "$out"
-BLISS_PROJECTS_DIR="$PWD/project" node bliss/tools/export_static.js --project ManuscriptMastery --engine-dir build/web/bliss \
+BLISS_PROJECTS_DIR="$PWD/project" node bliss/tools/export_static.js --project ManuscriptMastery --engine-dir build/web-public/bliss \
   --out "$out/bundle" --pack-mb 20 --report "$out/report.json"
 rm -f "$out/bundle/.bliss-export"
 cp deploy/web/_headers "$out/bundle/_headers"

@@ -88,14 +88,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
-      - name: Build (WebAssembly, Release)
+      - name: Build (WebAssembly, Release; the developer build the suites drive)
         run: |
           apt-get update -qq && apt-get install -y -qq --no-install-recommends ninja-build python3-yaml
           emcmake cmake -S . -B build/web -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build/web -j
-      - name: Pack the build for the suites (no objects)
+      - name: Build the public build too (as deploy-web.yml; the static export boots it)
         run: |
-          tar -C build -czf web-build.tgz --exclude=CMakeFiles --exclude='*.o' --exclude='*.a' --exclude='.ninja_*' web
+          emcmake cmake -S . -B build/web-public -G Ninja -DCMAKE_BUILD_TYPE=Release -DMM_PUBLIC_BUILD=ON
+          cmake --build build/web-public -j
+      - name: Pack the builds for the suites (no objects)
+        run: |
+          tar -C build -czf web-build.tgz --exclude=CMakeFiles --exclude='*.o' --exclude='*.a' --exclude='.ninja_*' web web-public
           ls -la web-build.tgz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -166,10 +170,28 @@ jobs:
         with:
           name: web-build
       - name: Unpack the web build
-        run: mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz && ls build/web/bliss | head -40
+        # the checkout is newer than the build (made in another job): the build's files are dated now, so the
+        # writing check's "a source newer than the pack" means an edit, not the job order (the pack is also
+        # compared byte for byte)
+        run: |
+          mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz
+          find build/web build/web-public -type f -exec touch {} +
+          ls build/web/bliss | head -40
       - name: Mesa's lavapipe (a CPU Vulkan driver)
         if: matrix.lavapipe
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers && ls /usr/share/vulkan/icd.d/
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /dev/null
+          echo "VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json" >> "$GITHUB_ENV"
+      - name: lavapipe flag sets (the log only)
+        if: matrix.lavapipe
+        env:
+          NODE_PATH: ${{ github.workspace }}/bliss/node_modules
+        run: |
+          node tools/ci/webgpu_probe.js "$BLISS_CHROMIUM_ARGS" \
+            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --use-angle=vulkan --disable-vulkan-surface" \
+            "--enable-unsafe-webgpu --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --use-angle=vulkan --use-vulkan=native" \
+            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --use-gl=angle --use-angle=vulkan --ozone-platform=headless" \
+            | grep -E "== flags|architecture|vendor|ADAPTER|launch failed" || true
       - name: The browser and its WebGPU adapter
         env:
           NODE_PATH: ${{ github.workspace }}/bliss/node_modules
