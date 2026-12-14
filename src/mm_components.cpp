@@ -760,6 +760,11 @@ void player_cmd(int op, int e, int a, int b, int c);
 void library_cmd(int op, int e, int a, int b, int c, int d);
 void body_cmd(int op, int e, int a, int b);
 static void mm_cmd(int op, int entity, int a, int b, int c, int d, int, int, int) {
+#if defined(MM_PUBLIC_BUILD)
+    // THE DEBUG DOOR IS SHUT ON THE PUBLIC SITE (docs/hosting.md): a summoned copy, a body put at a
+    // point, a room shelved -- refused in the sim itself, whoever sends them, before a replay records them
+    if (op == OP_SUMMON || op == OP_GOTO || op == OP_DEBUG_SHELVE) return;
+#endif
     if (!replay_on_cmd(op, entity, a, b, c, d)) return;   // a replay is playing: live commands wait
     if (op == OP_INTENT || op == OP_SUMMON || op == OP_DISMISS || op == OP_GOTO || op == OP_DEBUG_SHELVE) player_cmd(op, entity, a, b, c);
     else if (op == OP_DIFFICULTY || op == OP_NEW_RUN || op == OP_CARRY || op == OP_REFINE || op == OP_SLEEP || op == OP_PAUSE ||

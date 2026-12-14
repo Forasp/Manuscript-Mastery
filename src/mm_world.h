@@ -243,6 +243,9 @@ bool title_credits();                      // the credits are open over it
 bool title_row_enabled(int row);           // a row that can be chosen now
 bool controls_open();                      // Pause > Controls
 // CO-OP BY ROOM CODE (mm_coop.cpp): the title's Join co-op panel and the pause card's host line (presentation)
+// CO-OP OFFERED AT ALL (the public-build review): not on the public site until it has a signalling server and co-op command
+// validation -- the title's Join row and the pause card's host line are hidden there, so no one meets a dead end
+bool coop_offered();
 bool coop_join_open();
 void coop_join_set_open(bool on);
 bool coop_join_frame(const bliss::InputSystem& in, bool back, bool* admitted);   // true while it has the keys
@@ -361,6 +364,14 @@ const char* pet_clip(int e);                         // the clip the cat's state
 void pet_on_sleep();                                 // the keeper slept: what the cat did
 void pet_on_waking();                                // ...and woke: a line by the hour, the season and the cat
 void daylight_tick();                                // a "Window Daylight" light follows the clock (mm_library.cpp)
+// THE TITLE'S NEW GAME PLUS (the public-build review): chosen, the quick save loads (false: refused, and said why); once it has
+// landed, NG+ begins from it if its run has finished (1: asked for, carrying the save's keeper), else it says so and
+// changes nothing (0); -1 when no such load was waited on. _arm: the choice without the load (tests lay the save themselves)
+bool run_finished(const LibraryState* lb);              // an ending tried, a Turning, or the run's end
+bool title_ngplus_choose();
+void title_ngplus_arm();
+int  title_ngplus_landed(double now_ms);
+bool run_pending_carries_exemplar();                    // tests: the run asked for carries the exemplar's knowledge, spells, bag
 bool run_ngplus_pending();                           // the host has asked for NG+ (the Turning) and the scene not yet reloaded
 int run_pending_turned();                            // ...and the ending it carries into the bridge (OP_CARRY 7)
 void run_pending_drop();                             // tests: set a requested run aside

@@ -5788,12 +5788,41 @@ static int old_saves_load() {
         if (data.size() < 64) { std::printf("  (old save %s: %zu bytes -- too short to be a save)\n", name.c_str(), data.size()); CHECK(false); continue; }
         CHECK(load_scene());
         const int built_rooms = int(comps.instance_count(u32(T.room)));   // (the house as this build makes it: 32 today)
+        // THE TITLE'S NEW GAME PLUS, FROM THIS SAVE (the public-build review): the fixture as the quick save -- the row is
+        // offered -- and the choice made; the load lands below (the slice lays the bytes itself), then NG+ is decided
+        game::world_file_write("mm/quick.sav", data.data(), int(data.size()));
+        CHECK(title_row_enabled(2));
+        title_ngplus_arm();
         const bool ok = bliss_deserialize_now(data.data(), int(data.size())) != 0;
         if (!ok) { std::printf("  (old save %s: refused: %s)\n", name.c_str(), game::world_serial_error()); CHECK(ok); continue; }
         g_pl = E("Librarian");
         const SaveLoadReport rep = save_after_load(0);
         CHECK(library() && library()->save_version == MM_SAVE_VERSION);
         CHECK(g_pl >= 0);
+        {   // ... the load has landed: a finished run (the one after the ending) begins NG+ carrying THIS save's keeper; an
+            // unfinished one (the start, checkpoint 40, r41) says so and changes nothing
+            const LibraryState* lb = library();
+            const bool finished = run_finished(lb);
+            const bool want = name.find("after-ending") != std::string::npos;
+            const int wn0 = game::world_serialize();
+            const std::vector<unsigned char> w0(game::world_serialized(), game::world_serialized() + (wn0 > 0 ? wn0 : 0));
+            const int said0 = message_serial();
+            const int got = title_ngplus_landed(1000.0);
+            const bool told = message_serial() > said0 && std::strstr(message_text(0, nullptr), "ending");
+            const int wn1 = game::world_serialize();
+            const bool same = wn1 == wn0 && wn0 > 0 && !std::memcmp(game::world_serialized(), w0.data(), size_t(wn0));
+            const bool carries = got == 1 && run_ngplus_pending() && run_pending_carries_exemplar();
+            std::printf("  (old save %s: run_end %d, turned %d, ending %d -- %s; the title's NG+ %s%s)\n", name.c_str(),
+                        lb ? int(lb->run_end) : -1, lb ? int(lb->turned) : -1, lb ? int(lb->ending) : -1,
+                        finished ? "finished" : "unfinished",
+                        got == 1 ? "begins" : got == 0 ? "says an ending is needed" : "was not waited on",
+                        got == 1 ? (carries ? ", carrying this save's keeper" : ", NOT carrying this save's keeper")
+                                 : (same ? ", the world unchanged" : ", THE WORLD CHANGED"));
+            CHECK(finished == want);
+            if (want) CHECK(carries);
+            else { CHECK_EQ(got, 0); CHECK(told); CHECK(same); CHECK(!run_ngplus_pending()); }
+            run_pending_drop();
+        }
         const PlayerState* p = g_pl >= 0 ? P(g_pl) : nullptr;
         const int held = p ? p->held : -1;
         const bool held_ok = held < 0 || (comps.has(u32(T.item), held) && I(held)->mode == IM_HELD && I(held)->holder == g_pl);
@@ -5833,7 +5862,7 @@ static int old_saves_load() {
         // (checkpoint 40, the Chandlery, and the one after the ending have the player's lamps lit: the renamed ones must come
         //  back lit -- the lead, 2026-12-11)
         if (plain && (name.find("-40-") != std::string::npos || name.find("after-ending") != std::string::npos)) CHECK(plain_lit > 0);
-        // A PLAYER'S SHELVED BOOKS STAY SHELVED (the lead, 2026-12-14): what the save had on its shelves, it has after the load,
+        // A PLAYER'S SHELVED BOOKS STAY SHELVED (the public-build review): what the save had on its shelves, it has after the load,
         // re-homed or shelved again in its room where the layout moved -- but for the six Stray Leaves folios FP-11 moved
         // (nowhere their size fits in their room, if no place is free)
         std::printf("  (old save %s: shelved %d before the load, %d after; put right %d before, %d after; %d re-homed, %d shelved "
@@ -5866,6 +5895,12 @@ static int old_saves_load() {
                     rep.layout_changed ? "changed since" : "the same", rep.hashes_renamed, rep.slots_emptied, rep.rehomed, rep.reseated,
                     rep.loosened, rep.hands_cleared, bad1);
     }
+    // ... and with no quick save the title's Continue and New Game Plus rows are not offered
+    game::world_file_delete("mm/quick.sav");
+    CHECK(!title_row_enabled(0));
+    CHECK(!title_row_enabled(2));
+    std::printf("old saves: with no quick save, Continue %s and New Game Plus %s\n", title_row_enabled(0) ? "OFFERED" : "not offered",
+                title_row_enabled(2) ? "OFFERED" : "not offered");
     return g_fail;
 }
 static int slice_from_turning() {

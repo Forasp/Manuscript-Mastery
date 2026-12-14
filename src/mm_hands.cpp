@@ -1681,6 +1681,8 @@ void item_tick_curses(u64) {
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
+#if !defined(MM_PUBLIC_BUILD)   // (the test hooks: never on the public site, docs/hosting.md)
 extern "C" EMSCRIPTEN_KEEPALIVE double mm_debug_home_pass_ms() { return mm::home_pass_last_ms(); }   // (e2e_hands: the hitch)
 extern "C" EMSCRIPTEN_KEEPALIVE int mm_debug_home_pass_count() { return mm::home_pass_count(); }
+#endif  // !MM_PUBLIC_BUILD
 #endif

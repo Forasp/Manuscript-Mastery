@@ -185,6 +185,13 @@ void host_line() {
 
 } // namespace
 
+bool coop_offered() {
+#if defined(MM_PUBLIC_BUILD)
+    return false;
+#else
+    return true;
+#endif
+}
 bool coop_join_open() { return g_open; }
 
 void coop_join_set_open(bool on) {
@@ -241,8 +248,8 @@ bool coop_join_frame(const bliss::InputSystem& in, bool back, bool* admitted) {
 void coop_pause_frame(const bliss::InputSystem& in, bool card_open) {
     if (A_HOST == 0xFFFF) A_HOST = game::game_action_id("HostCoop");
     host_line();
-    if (g_host_line >= 0) game::world_ui_set(g_host_line, bliss::UIF_VISIBLE, card_open ? 1.f : 0.f);
-    if (!card_open || !game::world_net_is_host()) return;
+    if (g_host_line >= 0) game::world_ui_set(g_host_line, bliss::UIF_VISIBLE, card_open && coop_offered() ? 1.f : 0.f);
+    if (!card_open || !coop_offered() || !game::world_net_is_host()) return;
     const int st = game::world_net_status();
     if (st != game::NET_IDLE && st != game::NET_FAILED) return;   // already open (or opening)
     if (pressed(in, A_HOST) || nav(game::NAV_ALT2_V)) {
