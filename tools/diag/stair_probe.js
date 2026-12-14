@@ -37,12 +37,15 @@ const N = 18, RISE = 3.0, GO = 0.30, W = 2.4, R_ = RISE / N, SLOPE = R_ / GO;   
 // one spiral of each kind (author_slice.spiral_ramp): its object, the kit's radius and signed turn a step (deg)
 const SPIRALS = [
   { name: 'Long Stair Stair_Spiral 1', R: 1.6, turn: -22.5, r: 3 / 16 },
-  // (the Chandlery's and the Still Room's iron spirals stand in no room below, under a whole floor tile: buried, walked by
-  // nobody; an earlier trace stopped under that floor. Flett's first is a real iron climb, 0 to 3 m)
+  // (Flett's first is a real iron climb, 0 to 3 m, up into the gallery's well)
   { name: "Flett's Shelves Stair_Spiral_Iron 1", R: 0.9, rho: 0.45, turn: -360 * 0.85 / 14, r: 3 / 14 },
   // the hatch spiral climbs to the Undercroft trapdoor, which a player has opened before he can go up (its open state
   // has no collider): the probe takes the closed leaf away for the walk and puts it back after
   { name: 'Vestibule Stair_Spiral_Iron_Hatch 1', R: 0.9, rho: 0.45, turn: -360 * 0.85 / 14, r: 3 / 14, open: 'Undercroft Trapdoor' },
+  // THE OUTER BAND: the same hatch spiral walked 0.6 m from its column, so his capsule reaches 0.9 m, the treads' edge (the
+  // shaft's walls stand 1.0 m from the column, and the Vestibule's walls over the shaft keep their collision outside it)
+  { name: 'Vestibule Stair_Spiral_Iron_Hatch 1', label: 'Vestibule Stair_Spiral_Iron_Hatch 1 (outer band)', R: 0.9, rho: 0.6,
+    turn: -360 * 0.85 / 14, r: 3 / 14, open: 'Undercroft Trapdoor' },
 ];
 const sleep = ms => new Promise(res => setTimeout(res, ms));
 
@@ -215,7 +218,7 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
         for (const c of out) Module._bliss_object_set_active(c, 0);
         return out;
       }, lid);
-      if (lid !== undefined) { console.log(`  spiral ${sp.name}: "${sp.open}" open for the walk (${lidCols.length} collider(s) off)`); await game.frames(page, 5); }
+      if (lid !== undefined) { console.log(`  spiral ${sp.label || sp.name}: "${sp.open}" open for the walk (${lidCols.length} collider(s) off)`); await game.frames(page, 5); }
       const q = await page.evaluate(e => [0, 1, 2, 3].map(k => Module._bliss_object_get_rot_milli(e, k) / 1000), sid);
       const qrot = v => { const [x, y, z, w] = q, tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
                           return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)]; };
@@ -239,8 +242,8 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
       } catch (e) { /* logged below */ }
       wake.after = await page.evaluate(([pl, st]) => ({ frozen: Module._bliss_region_frozen(pl), parked: Module._bliss_entity_parked(st),
                                                        awake: Module._bliss_region_awake(Module._bliss_region_of(st)) }), [pl, sid]);
-      console.log(`  spiral ${sp.name}: on landing ${JSON.stringify(wake.before)}, after ${Date.now() - wake.t0} ms ${JSON.stringify(wake.after)}`);
-      if (wake.after.frozen) { r.fail(`spiral ${sp.name}: the keeper's region stays frozen after the jump (the probe cannot walk it)`); continue; }
+      console.log(`  spiral ${sp.label || sp.name}: on landing ${JSON.stringify(wake.before)}, after ${Date.now() - wake.t0} ms ${JSON.stringify(wake.after)}`);
+      if (wake.after.frozen) { r.fail(`spiral ${sp.label || sp.name}: the keeper's region stays frozen after the jump (the probe cannot walk it)`); continue; }
       await game.frames(page, 30);
       const head = p => {                                            // the look for the tangent, pulled onto the circle
         const dx = p[0] - so[0], dz = p[2] - so[2], d = Math.hypot(dx, dz) || 1;
@@ -329,11 +332,11 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
         }
       }
       await sleep(300);
-      console.log(`  spiral ${sp.name}: trace (every 5th pulse: d radius, p steps round, up, the ramp's r p):`);
+      console.log(`  spiral ${sp.label || sp.name}: trace (every 5th pulse: d radius, p steps round, up, the ramp's r p):`);
       for (let i = 0; i < trace.length; i += 5) console.log(`    ${trace[i].ms} ms  d ${trace[i].d}  p ${trace[i].p}  up ${trace[i].up}  ramp ${trace[i].ramp}  moved ${trace[i].moved}  off-tangent ${trace[i].offTangent}`);
-      if (stall.left) console.log(`  spiral ${sp.name}: LEFT the spiral at d ${stall.left.d}, p ${stall.left.p}, up ${stall.left.up} (the steering)`);
+      if (stall.left) console.log(`  spiral ${sp.label || sp.name}: LEFT the spiral at d ${stall.left.d}, p ${stall.left.p}, up ${stall.left.up} (the steering)`);
       if (stall.at) {
-        console.log(`  spiral ${sp.name}: STALL at d ${stall.at.d}, p ${stall.at.p}, up ${stall.at.up} (ramp ${stall.at.ramp}); at ${stall.pos}; in game ${stall.inGame}; hands "${stall.hands}"; what is round him:`);
+        console.log(`  spiral ${sp.label || sp.name}: STALL at d ${stall.at.d}, p ${stall.at.p}, up ${stall.at.up} (ramp ${stall.at.ramp}); at ${stall.pos}; in game ${stall.inGame}; hands "${stall.hands}"; what is round him:`);
         for (const x of stall.rays) console.log(`    ${x.dir === 'down' ? `down at ${x.ahead} ahead: top ${x.top}` : `${x.dir} at +${x.h} m: ${x.t === null ? 'clear 1 m' : x.t + ' m'}`}  ${x.hit}`);
       }
       const rows2 = await page.evaluate(() => { window.__sp.on = false; return window.__sp.rows; });
@@ -349,14 +352,14 @@ const sleep = ms => new Promise(res => setTimeout(res, ms));
         if (dy - slope * run > 0.04 && dy > 0.06) lifts.push({ frame: i, up: +dy.toFixed(3), run: +run.toFixed(3), from: +(rows2[i - 1][1] - so[1]).toFixed(3),
                                     deg: +(Math.atan2(rows2[i - 1][2] - so[2], rows2[i - 1][0] - so[0]) * 180 / Math.PI).toFixed(1) });
       }
-      out.spirals.push({ name: sp.name, frames: rows2.length, top: +top2.toFixed(3), lifts, trace, stall });
+      out.spirals.push({ name: sp.label || sp.name, frames: rows2.length, top: +top2.toFixed(3), lifts, trace, stall });
       if (lidCols.length) await page.evaluate(cs => { for (const c of cs) Module._bliss_object_set_active(c, 1); }, lidCols);
-      console.log(`  spiral ${sp.name}: ${rows2.length} frames, reaches ${top2.toFixed(2)} m up`);
+      console.log(`  spiral ${sp.label || sp.name}: ${rows2.length} frames, reaches ${top2.toFixed(2)} m up`);
       for (const j of lifts) console.log(`    up ${(j.up * 100).toFixed(1)} cm over ${(j.run * 100).toFixed(1)} cm at frame ${j.frame}, from ${j.from} m, at ${j.deg} deg`);
-      if (top2 < 3.0 - 0.1) r.fail(`spiral ${sp.name}: the walk reaches ${top2.toFixed(2)} m, not the storey (3 m)`);
-      else r.ok(`spiral ${sp.name}: the keeper walks up to the storey`);
-      if (lifts.length) r.fail(`spiral ${sp.name}: ${lifts.length} frame(s) rise more than 4 cm past the ramp's slope (first ${(lifts[0].up * 100).toFixed(1)} cm from ${lifts[0].from} m)`);
-      else r.ok(`spiral ${sp.name}: smooth (no frame rises more than 4 cm past the ramp's slope)`);
+      if (top2 < 3.0 - 0.1) r.fail(`spiral ${sp.label || sp.name}: the walk reaches ${top2.toFixed(2)} m, not the storey (3 m)`);
+      else r.ok(`spiral ${sp.label || sp.name}: the keeper walks up to the storey`);
+      if (lifts.length) r.fail(`spiral ${sp.label || sp.name}: ${lifts.length} frame(s) rise more than 4 cm past the ramp's slope (first ${(lifts[0].up * 100).toFixed(1)} cm from ${lifts[0].from} m)`);
+      else r.ok(`spiral ${sp.label || sp.name}: smooth (no frame rises more than 4 cm past the ramp's slope)`);
       await page.screenshot({ path: path.join(OUT, `spiral_${sp.name.replace(/[^A-Za-z0-9]+/g, '_')}.png`) });
     }
 

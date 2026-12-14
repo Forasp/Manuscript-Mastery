@@ -368,9 +368,9 @@ def vestibule():
     r.put('SM_Wall_Plaster_2m', -9.0, -6.0 + T / 2, -3.01, 0)         # north side, facing into the shaft
     r.put('SM_Wall_Plaster_2m', -8.0 + T / 2, -7.0, -3.01, -90)       # east side
     r.put('SM_Wall_Plaster_2m', -10.0 - T / 2, -7.0, -3.01, 90)       # west side
-    r.put('SM_Wall_Portal_P1_4m', -9.0, -7.9, -3.0, 180)
+    r.put('SM_Wall_Portal_P1_4m', -9.0, -8.15, -3.0, 180)   # flush with the shaft's other walls, 1.0 m from the spiral's column
     r.portals.append(dict(id='vestibule.undercroft-stair', door='vestibule-undercroft', to='cellar-archive.stair-foot', lock='flag:bag',
-                          pos=[-9.0, -7.9, -3.0], yaw=180, spawn=[-9.0, -6.6, -3.0], spawn_m=1.3,
+                          pos=[-9.0, -8.15, -3.0], yaw=180, spawn=[-9.0, -6.6, -3.0], spawn_m=1.3,
                           note='at the foot of the spiral down; the shaft is 2 x 2 m'))
     # drop room behind the west wall (the hopper), east lobby passage with its lamp and the Long Stair portal
     r.box(-14.15, 0, -10.15, 4, open_sides='EW')
