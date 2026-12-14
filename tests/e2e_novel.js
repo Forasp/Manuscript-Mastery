@@ -466,6 +466,25 @@ const hash = s => {                                          // fact_hash (src/l
         if (upBefore2 && !upAfter2) r.ok('a click on the card\'s Resume closes it');
         else r.fail(`a click on Resume did not close the card (up before ${upBefore2}, after ${upAfter2})`);
         await page.mouse.move(offX, offY); await game.frames(page, 2);   // (the pointer off the card's rows again)
+        // ...and A FAST TAP does too: the press and its release in the same gap between two game frames (a trackpad tap at
+        // a low frame cap, or a slow machine). Both are sent in one script turn, so no frame can run between them; the card
+        // must still close (a press seen only as it is held is lost)
+        await page.keyboard.press('Escape'); await game.frames(page, 4);
+        const upBefore3 = await cardUp();
+        const res3 = await rectOf(ids2['HUD Pause Button 0']);
+        await page.mouse.move(res3.x + res3.w / 2, res3.y + res3.h / 2); await game.frames(page, 4);
+        await page.evaluate(([x, y]) => {
+            const c = document.querySelector('canvas');
+            const at = { clientX: x, clientY: y, button: 0, buttons: 1, pointerId: 1, pointerType: 'mouse', bubbles: true, cancelable: true };
+            c.dispatchEvent(new PointerEvent('pointerdown', at));
+            c.dispatchEvent(new PointerEvent('pointerup', { ...at, buttons: 0 }));
+        }, [res3.x + res3.w / 2, res3.y + res3.h / 2]);
+        await game.frames(page, 6);
+        const upAfter3 = await cardUp();
+        if (upBefore3 && !upAfter3) r.ok('a fast tap on Resume (press and release within one frame) closes the card');
+        else r.fail(`a fast tap on Resume was lost (card up before ${upBefore3}, after ${upAfter3})`);
+        if (upAfter3) { await page.keyboard.press('Escape'); await game.frames(page, 4); }   // (closed, for the steps after)
+        await page.mouse.move(offX, offY); await game.frames(page, 2);
     }
     // ENTER SKIPS the message on screen: H here, with nothing waiting on a hint in the Vestibule's doorway, says so (the
     // difficulty's own line is gone: fixed at New Game, design ruling 2026-11-28)
