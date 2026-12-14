@@ -293,6 +293,10 @@ void world_ui_set_focus(int entity);
 // already went to the UI, so the world never saw a click.
 int  world_ui_hover();
 int  world_ui_pressed();
+// The node a left press landed on since the LAST FRAME, or -1, even if it was released again before
+// this frame (a fast tap at a low frame rate, which world_ui_pressed() no longer shows). Holds for the
+// whole frame. A menu that acts on a press reads world_ui_pressed() >= 0 ? it : world_ui_pressed_since().
+int  world_ui_pressed_since();
 // A UI node's rectangle as last solved, CSS px {x, y, w, h}. False if the
 // node is not a solved UI node.
 bool world_ui_rect(int entity, float* out4);
