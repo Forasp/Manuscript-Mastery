@@ -15,7 +15,9 @@ rm -f "$out/bundle/.bliss-export"
 cp deploy/web/_headers "$out/bundle/_headers"
 python3 -I tools/check_web_bundle.py "$out/bundle" --config deploy/web/cloudflare.config.ts
 cp "$out/report.json" "$shots/export-report.json"
+# the gate (index.html) hands its query on to the game: BLISS_E2E_QUERY (CI: gpu=webgl2) reaches play.html
+entry="index.html${BLISS_E2E_QUERY:+?${BLISS_E2E_QUERY#[?&]}}"
 rc=0
-node bliss/tests/static_boot.js "$out/bundle" --shot "$shots/static_range.png" || rc=1
-node bliss/tests/static_boot.js "$out/bundle" --no-range --shot "$shots/static_no_range.png" || rc=1
+node bliss/tests/static_boot.js "$out/bundle" --entry "$entry" --shot "$shots/static_range.png" || rc=1
+node bliss/tests/static_boot.js "$out/bundle" --entry "$entry" --no-range --shot "$shots/static_no_range.png" || rc=1
 exit $rc

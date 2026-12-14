@@ -305,7 +305,7 @@ async function serveFrom(blissDir, web, projDir) {
     // ---- 1. the project and its scene ----
     phase = 'open';
     const t0 = Date.now();
-    await page.goto(srv.base + '/editor.html?project=' + L.PROJECT + '&nolock=1');
+    await page.goto(L.withQuery(srv.base + '/editor.html?project=' + L.PROJECT + '&nolock=1'));
     // the editor may reload itself booted for the project's caps (openProjectFrom): wait for the project's scene
     await page.waitForFunction(() => typeof PROJ !== 'undefined' && PROJ.name && window.Module && Module._bliss_comp_find &&
       Module.ccall('bliss_comp_find', 'number', ['string'], ['MMRoom']) >= 0 &&

@@ -255,6 +255,12 @@ const LOCK_STUB = () => {
   // a trusted Escape under a lock is the browser's first (registered before any page script): it ends the lock
   addEventListener('keydown', e => { if (e.code === 'Escape' && el) release(); }, true);
 };
+// BLISS_E2E_QUERY: more query for every game and editor page a suite opens (CI: "gpu=webgl2", the engine's WebGL2
+// renderer, ~20x faster than WebGPU on a GPU-less runner's software adapter; .github/workflows/e2e.yml)
+function withQuery(url) {
+  const extra = String(process.env.BLISS_E2E_QUERY || '').replace(/^[?&]+/, '');
+  return extra ? url + (url.includes('?') ? '&' : '?') + extra : url;
+}
 async function watchedPage(browser, base, query, tag, r, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   if (opts.lock) await ctx.addInitScript(LOCK_STUB);
@@ -281,7 +287,7 @@ async function watchedPage(browser, base, query, tag, r, opts = {}) {
   };
   // (nolock=1: no pointer lock, ever, under a driver: design ruling 2026-11-28; opts.lock: lock=1, under LOCK_STUB only)
   const q = query || '';
-  await page.goto(base + '/game.html' + q + (q.includes('?') ? '&' : '?') + (opts.lock ? 'lock=1' : 'nolock=1'));
+  await page.goto(withQuery(base + '/game.html' + q + (q.includes('?') ? '&' : '?') + (opts.lock ? 'lock=1' : 'nolock=1')));
   if (opts.lock) {
     const real = await page.evaluate(() => !window.__pl || /\[native code\]/.test(Element.prototype.requestPointerLock.toString()) ||
                                            /\[native code\]/.test(Document.prototype.exitPointerLock.toString()));
@@ -515,4 +521,4 @@ const game = {
   },
 };
 
-module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, watchedPage, game };
+module.exports = { ROOT, PROJECT, SLICE_ROOMS, OP, arg, flag, reporter, edge, launch, checkWriting, checkPack, readPack, publish, serve, keyHome, withQuery, watchedPage, game };

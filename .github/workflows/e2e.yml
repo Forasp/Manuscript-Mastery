@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: CC-BY-NC-4.0
 # The game's functional browser tests on GitHub-hosted runners (tests/README.md, docs/ci-e2e.md).
 #
-# A runner has no GPU: Microsoft Edge (preinstalled on ubuntu-latest) is given a SOFTWARE WebGPU adapter
-# (Dawn on SwiftShader's Vulkan, BLISS_CHROMIUM_ARGS below). The suites here check behaviour, not speed:
-# GPU memory, GPU peaks and frame timing stay on a machine with a real GPU.
+# A runner has no GPU: Microsoft Edge (preinstalled on ubuntu-latest) gets SwiftShader (a CPU renderer). The
+# game runs on the engine's WebGL2 renderer there (BLISS_E2E_QUERY=gpu=webgl2: ~20x faster than WebGPU on
+# SwiftShader); the WebGPU adapter is still probed and printed. The suites here check behaviour, not speed:
+# WebGPU rendering, GPU memory and peaks, and frame timing stay on a machine with a real GPU.
 #
 #   lfs    — pulls only the runtime LFS files (project/**, not the source models: about 1.05 GB), into a
 #            cache keyed on `git lfs ls-files`. A cached run pulls nothing; a pull over the ceiling stops.
@@ -114,29 +115,41 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # SPIKE ROUND 4 (temporary): boot, and the frame probe on three software renderers
           - name: boot
             run: node tests/e2e_boot.js --shots "$SHOTS"
-            minutes: 40
-          - name: frame-swiftshader
-            run: node tools/ci/frame_probe.js
-            minutes: 40
-          - name: frame-webgl2
-            run: node tools/ci/frame_probe.js --query gpu=webgl2
-            minutes: 40
-          - name: frame-lavapipe
-            run: node tools/ci/frame_probe.js
-            minutes: 40
-            lavapipe: true
-            args: --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --use-angle=vulkan --enable-unsafe-swiftshader
+            minutes: 45
+          - name: hands
+            run: node tests/e2e_hands.js --shots "$SHOTS"
+            minutes: 90
+          - name: novel
+            run: node tests/e2e_novel.js --shots "$SHOTS"
+            minutes: 90
+          - name: coop
+            run: node tests/e2e_coop.js
+            minutes: 90
+          - name: shelving
+            run: node tests/e2e_shelving.js --shots "$SHOTS"
+            minutes: 90
+          - name: editor-rooms
+            run: node tests/e2e_editor_rooms.js --shots "$SHOTS"
+            minutes: 150
+          - name: stair-probe
+            run: node tools/diag/stair_probe.js --out "$SHOTS"
+            minutes: 45
+          - name: static-boot
+            run: bash tools/ci/static_boot.sh "$SHOTS"
+            minutes: 45
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
     env:
       BLISS_CHROMIUM: /usr/bin/microsoft-edge
       # a software WebGPU adapter: Dawn on SwiftShader's Vulkan (the runner has no GPU); WebGL on SwiftShader too
       BLISS_CHROMIUM_ARGS: >-
-        ${{ matrix.args || '--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader
-        --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface' }}
+        --enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=swiftshader --use-webgpu-adapter=swiftshader
+        --use-angle=swiftshader --enable-unsafe-swiftshader --disable-vulkan-surface
+      # the engine's WebGL2 renderer (?gpu=webgl2): on this software adapter a Vestibule frame takes ~0.23 s in
+      # WebGL2 and ~5 s in WebGPU, where a screenshot waits 20-45 s. WebGPU's own rendering is checked locally.
+      BLISS_E2E_QUERY: gpu=webgl2
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       SHOTS: ${{ github.workspace }}/build/ci-shots/${{ matrix.name }}
     steps:
@@ -177,21 +190,6 @@ jobs:
           mkdir -p build && tar -C build -xzf web-build.tgz && rm web-build.tgz
           find build/web build/web-public -type f -exec touch {} +
           ls build/web/bliss | head -40
-      - name: Mesa's lavapipe (a CPU Vulkan driver)
-        if: matrix.lavapipe
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends mesa-vulkan-drivers > /dev/null
-          echo "VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json" >> "$GITHUB_ENV"
-      - name: lavapipe flag sets (the log only)
-        if: matrix.lavapipe
-        env:
-          NODE_PATH: ${{ github.workspace }}/bliss/node_modules
-        run: |
-          node tools/ci/webgpu_probe.js "$BLISS_CHROMIUM_ARGS" \
-            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --use-angle=vulkan --disable-vulkan-surface" \
-            "--enable-unsafe-webgpu --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --use-angle=vulkan --use-vulkan=native" \
-            "--enable-unsafe-webgpu --enable-features=Vulkan --use-vulkan=native --use-gl=angle --use-angle=vulkan --ozone-platform=headless" \
-            | grep -E "== flags|architecture|vendor|ADAPTER|launch failed" || true
       - name: The browser and its WebGPU adapter
         env:
           NODE_PATH: ${{ github.workspace }}/bliss/node_modules
