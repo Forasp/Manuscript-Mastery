@@ -45,7 +45,8 @@ CI has no GPU, so it cannot boot the game itself.
    - `cf deploy --dry-run`, then `cf deploy`, which uploads only the files Cloudflare does not
      already hold;
    - the smoke check (`tools/smoke_web.sh`) against the live site: the right build id, every pack
-     present at its size, Range answered with 206, the headers in effect;
+     present at its size, the headers in effect; a Range request answered 200 instead of 206 is
+     only a warning (Workers static assets serve whole files, and the engine then loads whole packs);
    - if the smoke check fails, the version that was live before is put back at once.
 3. **Every 6 days** a small job only reads the LFS cache, so GitHub does not evict it.
 
