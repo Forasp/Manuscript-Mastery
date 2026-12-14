@@ -134,6 +134,9 @@ jobs:
           - name: static-boot
             run: bash tools/ci/static_boot.sh "$SHOTS"
             minutes: 40
+          - name: frame-probe
+            run: node tools/ci/frame_probe.js && node tools/ci/frame_probe.js --no-publish --query gpu=webgl2
+            minutes: 60
     name: e2e (${{ matrix.name }})
     timeout-minutes: ${{ matrix.minutes }}
     env:
