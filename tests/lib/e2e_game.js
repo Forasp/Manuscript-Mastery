@@ -39,11 +39,16 @@ function edge() {
 async function launch(EDGE) {
   require('./no_real_pointer_lock.js');   // no automated Edge ever takes a REAL pointer lock (the user's mouse)
   const { chromium } = require('playwright');
+  // BLISS_CHROMIUM_ARGS: extra flags, space-separated (CI: a software WebGPU adapter on a GPU-less runner,
+  // .github/workflows/e2e.yml). A flag given there replaces a default of the same name (e.g. --use-angle).
+  const extra = (process.env.BLISS_CHROMIUM_ARGS || '').split(/\s+/).filter(Boolean);
+  const name = a => a.split('=')[0];
   return chromium.launch({
     executablePath: EDGE, headless: true,
     // a page that is not in front keeps its frames (a co-op peer must keep ticking)
     args: ['--allow-insecure-localhost', '--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11',
            '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows']
+      .filter(a => !extra.some(x => name(x) === name(a))).concat(extra)
       .concat(process.platform === 'linux' && process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []),   // a CI container runs as root
   });
 }
